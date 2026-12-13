@@ -102,6 +102,7 @@ export function ZoomImage({
 }) {
   const { open, register, hiddenKey } = useLightbox();
   const item = group[index];
+  const framed = !plain && !item.look;
   return (
     <button
       type="button"
@@ -110,7 +111,13 @@ export function ZoomImage({
         return () => register(item.key, null);
       }}
       onClick={() => open(group, index)}
-      className={cn("gallery-item group", plain ? "relative" : "media-frame", className)}
+      className={cn(
+        "gallery-item group",
+        framed ? "media-frame" : "relative",
+        // Dark lines and text need their light panel on the dark theme; the viewer pads it the same.
+        item.look === "paper" && "rounded-[22px] dark:bg-[#f5f5f7] dark:p-[3%]",
+        className,
+      )}
       style={{ visibility: hiddenKey === item.key ? "hidden" : undefined }}
       aria-label={`Expand ${label} ${index + 1} of ${group.length}: ${item.alt}`}
     >

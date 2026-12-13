@@ -25,8 +25,6 @@ import anna from "@/assets/hermes/case/anna.webp?responsive";
 import associates from "@/assets/hermes/case/associates.webp?responsive";
 import avatarRig from "@/assets/hermes/case/avatar-rig.webp?responsive";
 import feedbackQr from "@/assets/hermes/case/feedback-qr.webp?responsive";
-import flowAnna from "@/assets/hermes/case/flow-anna.webp?responsive";
-import flowJohn from "@/assets/hermes/case/flow-john.webp?responsive";
 import fullscreen from "@/assets/hermes/case/fullscreen.webp?responsive";
 import icons from "@/assets/hermes/case/icons.webp?responsive";
 import interpreter from "@/assets/hermes/case/interpreter.webp?responsive";
@@ -45,6 +43,7 @@ import solution from "@/assets/hermes/case/solution.webp?responsive";
 import survey from "@/assets/hermes/case/survey.webp?responsive";
 import testing from "@/assets/hermes/case/testing.webp?responsive";
 import transcript from "@/assets/hermes/case/transcript.webp?responsive";
+import userFlow from "@/assets/hermes/case/user-flow.webp?responsive";
 import wireframes from "@/assets/hermes/case/wireframes.webp?responsive";
 
 const HERO_ALT = "Hermes logo: six hands fingerspelling H-E-R-M-E-S over an orange smile arrow, on navy";
@@ -54,7 +53,6 @@ const DOCK = [
   { id: "research", label: "Research" },
   { id: "scope", label: "Scope" },
   { id: "design", label: "Design" },
-  { id: "prototype", label: "Prototype" },
   { id: "launch", label: "Launch" },
   { id: "results", label: "Results" },
 ];
@@ -68,17 +66,18 @@ const productBlue = "bg-[#1768c9] text-white";
 const SPLIT_SIZES = "(min-width: 1024px) 620px, 94vw";
 const WIDE_SIZES = "(min-width: 1200px) 1120px, 94vw";
 
-type Shot = { name: string; src: ImageSource; alt: string };
+type Shot = { name: string } & Omit<LightboxItem, "key">;
 /** Images that page together in the lightbox. */
-const group = (id: string, shots: Shot[]): LightboxItem[] => shots.map(({ name, src, alt }) => ({ key: `${id}-${name}`, src, alt }));
+const group = (id: string, shots: Shot[]): LightboxItem[] => shots.map(({ name, ...shot }) => ({ key: `${id}-${name}`, ...shot }));
 
 const ASSOCIATES = group("associates", [
-  { name: "photos", src: associates, alt: "Four photos of Amazon associates in safety vests at work, one of them signing" },
+  { name: "photos", src: associates, look: "cutout", alt: "Four photos of Amazon associates in safety vests at work, one of them signing" },
 ]);
 const SOLUTION = group("solution", [
   {
     name: "session",
     src: solution,
+    look: "cutout",
     alt: "Hermes session on a laptop: an AI avatar signing, with the caption “How are you all doing today?” and a control bar below",
   },
 ]);
@@ -86,32 +85,45 @@ const RESEARCH = group("research", [
   {
     name: "process",
     src: processMap,
+    look: "paper",
     alt: "Process map in five phases: discovery and requirements, North Star flows and low-fidelity designs, reviews, usability testing and iteration, and leadership reviews and handoffs",
   },
   {
     name: "visits",
     src: siteVisits,
+    look: "cutout",
     alt: "Ten photos from site visits: a fulfillment center entrance at night, the GEG2 site sign, a break room with associates, warehouse aisles, a MAVIS cart with a large display, and associates at workstations",
   },
 ]);
+const FLOW = group("flow", [
+  {
+    name: "timeline",
+    src: userFlow,
+    look: "paper",
+    alt: "User flow on a timeline. John sets up a MAVIS cart for Start Up Meetings, or a laptop for trainings and New Hire Orientations, opens the Hermes web app in a browser, is signed in automatically with Midway, starts or joins a session, and picks the session type and audio input. Anna follows the Hermes session: an AI avatar interprets, with closed captions, a transcript and translation. The session can end at any time, and a short feedback survey follows.",
+  },
+]);
 const MAVIS = group("mavis", [
-  { name: "cart", src: mavisCart, alt: "A MAVIS cart on the warehouse floor: a rolling stand with a large display, labeled “MAVIS cart”" },
+  { name: "cart", src: mavisCart, look: "cutout", alt: "A MAVIS cart on the warehouse floor: a large display on a rolling stand, with standing desks beside it" },
 ]);
 const DESIGN = group("design", [
   {
     name: "iterations",
     src: iterations,
+    look: "paper",
     alt: "Screens from three design rounds, labeled First, Second and Third, moving from gray wireframes to the final high-fidelity session and survey screens",
   },
-  { name: "wireframes", src: wireframes, alt: "Grayscale wireframes in three columns labeled Configure, Session and Feedback" },
+  { name: "wireframes", src: wireframes, look: "paper", alt: "Grayscale wireframes in three columns labeled Configure, Session and Feedback" },
   {
     name: "landing",
     src: landing,
+    look: "cutout",
     alt: "Hermes landing page on a laptop: “Welcome to Hermes!” with two options, Start a new session and Join a session",
   },
   {
     name: "setup",
     src: setup,
+    look: "cutout",
     alt: "The Start a session window on a laptop: session type set to Start Up Meeting, captions in English, the built-in mic selected with a live input level meter, a consent checkbox, and a Start session button",
   },
   {
@@ -122,28 +134,33 @@ const DESIGN = group("design", [
   {
     name: "transcript",
     src: transcript,
+    look: "cutout",
     alt: "The session screen with the transcript panel open beside the avatar, each line with a timestamp",
   },
   {
     name: "interpreter",
     src: interpreter,
+    look: "cutout",
     alt: "The Choose your interpreter window, showing five avatars of different backgrounds to pick from",
   },
-  { name: "fullscreen", src: fullscreen, alt: "Full screen mode: the avatar and transcript fill the whole display, with no app header" },
+  { name: "fullscreen", src: fullscreen, look: "cutout", alt: "Full screen mode: the avatar and transcript fill the whole display, with no app header" },
   {
     name: "survey",
     src: survey,
+    look: "cutout",
     alt: "The Help us improve survey: two ratings from 1 to 5, for the overall experience and the quality of interpretation, with Maybe later and Submit buttons",
   },
-  { name: "qr", src: feedbackQr, alt: "Help us improve: a QR code to scan for detailed feedback, with Cancel and Confirm buttons" },
+  { name: "qr", src: feedbackQr, look: "cutout", alt: "Help us improve: a QR code to scan for detailed feedback, with Cancel and Confirm buttons" },
   {
     name: "icons",
     src: icons,
+    look: "paper",
     alt: "Custom icons for transcript, closed captions, settings, full screen and interpreter, each paired with its tooltip, and the finished control bar",
   },
   {
     name: "states",
     src: menuStates,
+    look: "paper",
     alt: "A grid of the caption size and caption language menus in rest, hover, press and focus states, each selected and not selected",
   },
   {
@@ -156,6 +173,7 @@ const LAUNCH = group("launch", [
   {
     name: "testing",
     src: testing,
+    look: "cutout",
     alt: "Two photos from usability sessions in a site training room: associates and the design team at tables, with Hermes on a projector screen",
   },
   {
@@ -172,26 +190,15 @@ const LAUNCH = group("launch", [
 
 /** The session screen's four principles, with where the deck marks each one (percent of the screen). */
 const SESSION_POINTS: Array<{ title: string; text: string; x: number; y: number }> = [
-  { title: "Visibility", text: "The signing avatar comes first, sized for a large shared screen", x: 63.46, y: 28.53 },
-  { title: "Legibility", text: "Large, high-contrast captions, on by default", x: 30.19, y: 77.03 },
-  { title: "Trust", text: "A clear note that the interpretation is AI-generated and may not always be accurate", x: 30.19, y: 92.72 },
+  { title: "Visibility", text: "The signing avatar comes first, sized for a large shared screen", x: 63.46, y: 28.65 },
+  { title: "Legibility", text: "Large, high-contrast captions, on by default", x: 30.19, y: 77.36 },
+  { title: "Trust", text: "A clear note that the interpretation is AI-generated and may not always be accurate", x: 30.19, y: 93.11 },
   {
     title: "User control",
     text: "Transcript, captions and interpreter in one bar. Caption size, language and full screen in Settings.",
     x: 73.08,
-    y: 86.16,
+    y: 86.53,
   },
-];
-
-const FLOW: Array<{ title: string; text: string; who?: { name: string; src: ImageSource } }> = [
-  { title: "Set up", text: "A MAVIS cart, or a laptop for trainings", who: { name: "John", src: flowJohn } },
-  { title: "Open", text: "The Hermes web app, in a browser" },
-  { title: "Sign in", text: "Automatic, with single sign-on" },
-  { title: "Settings", text: "Session type, language and audio input" },
-  { title: "Start or join", text: "A new session, or one already running" },
-  { title: "Session", text: "The avatar signs, with captions and a transcript", who: { name: "Anna", src: flowAnna } },
-  { title: "End", text: "At any time" },
-  { title: "Feedback", text: "A short survey" },
 ];
 
 export default function HermesCaseStudy({ project }: { project: PageCaseStudy }) {
@@ -307,7 +314,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
                 rows={[
                   ["20–40%", "of requests to third-party vendors went unfilled"],
                   ["11–79%", "unfilled, varying by use case"],
-                  ["0%", "fill rate at our Reno, Nevada site"],
+                  ["0%", "fill rate at the Reno, Nevada site"],
                 ]}
               />
             </div>
@@ -348,26 +355,32 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
               />
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ── What Hermes does ── */}
-      <section className="section">
-        <div className="container-x">
           <Split media={<ZoomByName group={SOLUTION} name="session" sizes={SPLIT_SIZES} />}>
             <Heading eyebrow="The solution" title="What Hermes does" />
             <Lead>An AI avatar interprets speech into ASL in real time, with live captions and a transcript.</Lead>
             <Lead>Human interpreters stay the first choice. Hermes covers the meetings they can’t.</Lead>
             <Note>
-              We built it after a build-versus-buy review. Nothing on the market met Amazon’s scale, speed and range of use
-              cases.
+              Hermes was built after a build-versus-buy review. Nothing on the market met Amazon’s scale, speed and range of
+              use cases.
             </Note>
           </Split>
+
+          {/* The prototype from the previous version of this page, where that page had it: the end of the overview. */}
+          <div>
+            <Heading title="Prototype" />
+            <Reveal className="mt-10 md:mt-14" blur={false}>
+              <PrototypeEmbed
+                src={publicUrl("prototypes/hermes-avatar.html")}
+                title="Hermes prototype: a live AI-interpreted session"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── Research ── */}
-      <section id="research" className="section section-alt overflow-hidden">
+      <section id="research" className="section overflow-hidden">
         <Ambient variant="b" />
         <div className="container-x relative">
           <div className="max-w-3xl">
@@ -462,7 +475,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
             <SubHead title="What research changed" />
             <Pairs
               className="mt-6"
-              head={["We started with", "Research showed"]}
+              head={["I started with", "Research showed"]}
               rows={[
                 ["An AI innovation project", "A need for reliable, everyday access"],
                 ["Improving signing quality", "Many associates had no interpretation at all"],
@@ -492,7 +505,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
       </section>
 
       {/* ── Scope: the first use case, the people, the flow, the hardware ── */}
-      <section id="scope" className="section">
+      <section id="scope" className="section section-alt">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -548,30 +561,9 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
 
           <Block>
             <SubHead title="User flow" />
-            <Stagger as="ol" className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-x-6" stagger={0.05}>
-              {FLOW.map((step, i) => (
-                <StaggerItem as="li" key={step.title}>
-                  <div className="flex h-14 items-end">
-                    {step.who && (
-                      <span className="flex items-center gap-2.5">
-                        <Img
-                          src={step.who.src}
-                          alt=""
-                          sizes="48px"
-                          className="h-12 w-12 rounded-full bg-[#f4f4f4] object-cover object-top"
-                        />
-                        <span className="text-[0.92rem] font-semibold text-fg">{step.who.name}</span>
-                      </span>
-                    )}
-                  </div>
-                  <div className="mt-3 border-t-[3px] border-fg pt-4">
-                    <p className="text-[0.92rem] font-semibold tabular-nums text-[var(--brand-blue)]">{i + 1}</p>
-                    <h4 className="mt-1 text-[1.1rem] font-semibold leading-snug tracking-[-0.018em] text-fg">{step.title}</h4>
-                    <p className="t-body mt-1 text-[0.95rem]">{step.text}</p>
-                  </div>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <Reveal blur={false} className="mt-8">
+              <ZoomByName group={FLOW} name="timeline" sizes={WIDE_SIZES} />
+            </Reveal>
           </Block>
 
           <Block>
@@ -598,7 +590,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
       </section>
 
       {/* ── Design: rounds, wireframes, the final screens and the parts behind them ── */}
-      <section id="design" className="section section-alt">
+      <section id="design" className="section">
         <div className="container-x">
           <Split media={<ZoomByName group={DESIGN} name="iterations" sizes={SPLIT_SIZES} />}>
             <Heading eyebrow="Design" title="Three rounds" />
@@ -715,7 +707,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
                   title="Feedback survey"
                   lead="Two quick ratings: the overall experience, and the quality of the interpretation."
                 >
-                  The answers fed accuracy data into the model and into our roadmap.
+                  The answers fed accuracy data into the model and into the roadmap.
                 </ScreenCard>
               </StaggerItem>
               <StaggerItem>
@@ -762,19 +754,6 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
         </div>
       </section>
 
-      {/* ── Prototype (from the previous version of this page) ── */}
-      <section id="prototype" className="section">
-        <div className="container-x">
-          <Heading title="Prototype" />
-          <Reveal className="mt-10 md:mt-14" blur={false}>
-            <PrototypeEmbed
-              src={publicUrl("prototypes/hermes-avatar.html")}
-              title="Hermes prototype: a live AI-interpreted session"
-            />
-          </Reveal>
-        </div>
-      </section>
-
       {/* ── Launch: testing, what it changed, how Hermes shipped ── */}
       <section id="launch" className="section section-alt">
         <div className="container-x">
@@ -797,7 +776,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
             <SubHead title="What testing changed" />
             <Pairs
               className="mt-6"
-              head={["What we learned", "What I changed"]}
+              head={["What I learned", "What I changed"]}
               rows={[
                 ["Speed and simplicity drive adoption", "One setup screen, with defaults preselected"],
                 ["Large screens help people understand", "A layout for MAVIS carts, with a bigger avatar and more spacing"],
@@ -811,7 +790,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
 
           <Block>
             <SubHead title="Captions first, then the avatar">
-              Engineering hit technical limits with the avatar, so we shipped captions and the transcript first. That kept the
+              Engineering hit technical limits with the avatar, so captions and the transcript shipped first. That kept the
               roadmap date without putting an unfinished avatar in front of associates who were already skeptical.
             </SubHead>
             <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6">
@@ -867,7 +846,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
               ]}
             />
             <ListBlock
-              label="What associates told us"
+              label="What associates told me"
               items={["They felt less anxious in meetings", "They felt more confident they weren’t missing safety information"]}
             />
           </div>
@@ -882,7 +861,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
             {[
               [
                 "Let research set the direction",
-                "It moved us from training modules to Start Up Meetings, and showed what not to build yet, like two-way conversation.",
+                "It led me from training modules to Start Up Meetings, and showed me what not to build yet, like two-way conversation.",
               ],
               ["Start where an AI mistake does the least harm", "And be honest about what the AI can’t do yet."],
               ["Cut what doesn’t help people understand", "If a screen or a control didn’t help someone follow the meeting, I removed it."],
@@ -1019,7 +998,7 @@ function Persona({
   return (
     <div>
       <div className="flex items-center gap-5">
-        <Img src={portrait} alt={alt} sizes="112px" className="h-28 w-28 shrink-0 rounded-[24px] bg-[#f4f4f4] object-cover" />
+        <Img src={portrait} alt={alt} sizes="112px" className="h-28 w-28 shrink-0 rounded-[24px] object-cover dark:bg-[#f5f5f7]" />
         <div>
           <h4 className="t-subtitle">{name}</h4>
           <p className="t-body mt-1">{role}</p>

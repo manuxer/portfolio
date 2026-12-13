@@ -134,9 +134,18 @@ function aspectOf(item: LightboxItem, thumb: HTMLElement | null) {
   return 16 / 9;
 }
 
-/** Transform that makes `box` sit exactly on top of `thumb`. */
-function morphFrom(thumb: HTMLElement, box: Box) {
+/** Where the picture sits in its thumbnail; a padded one (paper, in the dark theme) insets it. */
+function pictureRect(thumb: HTMLElement) {
   const r = thumb.getBoundingClientRect();
+  const img = thumb.querySelector("img");
+  if (!img || img.offsetParent !== thumb || !thumb.offsetWidth) return r;
+  const k = r.width / thumb.offsetWidth; // layout offsets leave out the hover zoom on the picture
+  return { left: r.left + img.offsetLeft * k, top: r.top + img.offsetTop * k, width: img.offsetWidth * k, height: img.offsetHeight * k };
+}
+
+/** Transform that makes `box` sit exactly on top of the picture in `thumb`. */
+function morphFrom(thumb: HTMLElement, box: Box) {
+  const r = pictureRect(thumb);
   const scale = r.width / box.w;
   return {
     x: r.left + r.width / 2 - (box.left + box.w / 2),
@@ -461,12 +470,20 @@ function Slide({
   // Show the already-decoded thumbnail instantly, then fade in the sharp one.
   const [preview] = useState(() => thumb?.querySelector("img")?.currentSrc || "");
   const [sharp, setSharp] = useState(false);
+  // A transparent image would show the softer preview round its edges, so the preview goes
+  // once the sharp one has faded in.
+  const [previewDone, setPreviewDone] = useState(false);
+  useEffect(() => {
+    if (!sharp || !item.look) return;
+    const t = window.setTimeout(() => setPreviewDone(true), 600);
+    return () => window.clearTimeout(t);
+  }, [sharp, item.look]);
   const srcSet = srcSetOf(item.src);
 
   return (
     <motion.div
       data-slide
-      className="absolute overflow-hidden bg-white/5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]"
+      className={cn("absolute", !item.look && "overflow-hidden bg-white/5 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]")}
       style={{
         left: box.left + offset,
         top: box.top,
@@ -476,7 +493,15 @@ function Slide({
         opacity,
       }}
     >
-      {preview && <img src={preview} alt="" draggable={false} className="absolute inset-0 h-full w-full" />}
+      {/* A paper image keeps the light panel it was drawn on, padded as on the page; a cutout has no frame. */}
+      {item.look === "paper" && (
+        <div
+          aria-hidden="true"
+          className="absolute rounded-[18px] bg-[#f5f5f7] shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]"
+          style={{ inset: -Math.round(box.w * 0.03) }}
+        />
+      )}
+      {preview && !previewDone && <img src={preview} alt="" draggable={false} className="absolute inset-0 h-full w-full" />}
       <img
         src={srcOf(item.src)}
         srcSet={srcSet}
