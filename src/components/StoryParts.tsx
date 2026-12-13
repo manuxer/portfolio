@@ -1,6 +1,6 @@
 /**
  * Building blocks shared by the long-form case studies (ALICE's CaseStory, the AtoZ page):
- * section headings, labelled cards and images that open in the lightbox.
+ * section headings, labelled cards, comparison tables and images that open in the lightbox.
  */
 import type { ReactNode } from "react";
 import { Maximize2 } from "lucide-react";
@@ -26,6 +26,27 @@ export function Heading({ eyebrow, title, children }: { eyebrow?: string; title:
       {children && (
         <Reveal delay={0.1}>
           <p className="t-lead mt-5">{children}</p>
+        </Reveal>
+      )}
+    </div>
+  );
+}
+
+/** A heading inside a section: an optional eyebrow, an h3 and a short paragraph. */
+export function SubHead({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="max-w-3xl">
+      {eyebrow && (
+        <Reveal>
+          <p className="t-label">{eyebrow}</p>
+        </Reveal>
+      )}
+      <Reveal delay={0.05}>
+        <h3 className={cn("t-subtitle", eyebrow && "mt-3")}>{title}</h3>
+      </Reveal>
+      {children && (
+        <Reveal delay={0.1}>
+          <p className="t-body mt-3">{children}</p>
         </Reveal>
       )}
     </div>
@@ -98,5 +119,48 @@ export function ZoomImage({
         <Maximize2 size={15} strokeWidth={2} />
       </span>
     </button>
+  );
+}
+
+/** On phones each cell is preceded by its column's name (from data-label), styled like t-label. */
+const CELL_LABEL =
+  "max-md:before:mb-1 max-md:before:block max-md:before:text-[0.72rem] max-md:before:font-semibold max-md:before:uppercase max-md:before:tracking-[0.08em] max-md:before:text-fg-3 max-md:before:content-[attr(data-label)]";
+
+/** A two-column comparison as a real table; on phones each row stacks, its column named above it. */
+export function Pairs({ head, rows, className }: { head: [string, string]; rows: Array<[string, string]>; className?: string }) {
+  return (
+    <Reveal blur={false} className={className}>
+      <div className="glass glass-rim overflow-hidden rounded-[24px]">
+        <table className="w-full border-collapse text-left">
+          <thead className="max-md:sr-only">
+            <tr>
+              {head.map((h) => (
+                <th key={h} scope="col" className="t-label w-1/2 px-6 pb-3 pt-5 font-semibold md:px-7">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([a, b], i) => (
+              <tr key={a} className={cn("hairline-t max-md:block max-md:px-6 max-md:py-5", i === 0 && "max-md:border-t-0")}>
+                <td
+                  data-label={head[0]}
+                  className={cn("align-top leading-relaxed text-fg-2 max-md:block md:px-7 md:py-4", CELL_LABEL)}
+                >
+                  {a}
+                </td>
+                <td
+                  data-label={head[1]}
+                  className={cn("align-top font-medium leading-relaxed text-fg max-md:mt-3 max-md:block md:px-7 md:py-4", CELL_LABEL)}
+                >
+                  {b}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Reveal>
   );
 }

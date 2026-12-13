@@ -14,7 +14,7 @@ import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
-import { Heading, SummaryCard, ZoomImage } from "@/components/StoryParts";
+import { Heading, SubHead, SummaryCard, ZoomImage } from "@/components/StoryParts";
 import { WordsReveal } from "@/components/WordsReveal";
 import { nextProjectOf } from "@/data/projects";
 import type { PageCaseStudy } from "@/data/types";
@@ -914,27 +914,6 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
 }
 
 /* ───────────────────────── parts ───────────────────────── */
-
-/** A heading inside a section: an optional eyebrow, an h3 and a short paragraph. */
-function SubHead({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
-  return (
-    <div className="max-w-3xl">
-      {eyebrow && (
-        <Reveal>
-          <p className="t-label">{eyebrow}</p>
-        </Reveal>
-      )}
-      <Reveal delay={0.05}>
-        <h3 className={cn("t-subtitle", eyebrow && "mt-3")}>{title}</h3>
-      </Reveal>
-      {children && (
-        <Reveal delay={0.1}>
-          <p className="t-body mt-3">{children}</p>
-        </Reveal>
-      )}
-    </div>
-  );
-}
 
 function Card({ title, as: H = "h3", children }: { title: string; as?: "h3" | "h4"; children: ReactNode }) {
   return (
