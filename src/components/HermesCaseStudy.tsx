@@ -998,7 +998,7 @@ function Persona({
   return (
     <div>
       <div className="flex items-center gap-5">
-        <Img src={portrait} alt={alt} sizes="112px" className="h-28 w-28 shrink-0 rounded-[24px] object-cover dark:bg-[#f5f5f7]" />
+        <Img src={portrait} alt={alt} sizes="112px" className="h-32 w-32 shrink-0 rounded-[24px] object-contain p-2 dark:bg-[#f5f5f7]" />
         <div>
           <h4 className="t-subtitle">{name}</h4>
           <p className="t-body mt-1">{role}</p>
