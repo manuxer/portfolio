@@ -14,7 +14,7 @@ import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
-import { Heading, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
+import { Heading, Pairs, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
 import { WordsReveal } from "@/components/WordsReveal";
 import { nextProjectOf } from "@/data/projects";
 import type { Point, Story, StoryCaseStudy } from "@/data/types";
@@ -415,49 +415,6 @@ function NumberedList({ items, className }: { items: Point[]; className?: string
         </StaggerItem>
       ))}
     </Stagger>
-  );
-}
-
-/** On phones each cell is preceded by its column's name (from data-label), styled like t-label. */
-const CELL_LABEL =
-  "max-md:before:mb-1 max-md:before:block max-md:before:text-[0.72rem] max-md:before:font-semibold max-md:before:uppercase max-md:before:tracking-[0.08em] max-md:before:text-fg-3 max-md:before:content-[attr(data-label)]";
-
-/** A two-column comparison as a real table; on phones each row stacks, its column named above it. */
-function Pairs({ head, rows, className }: { head: [string, string]; rows: Array<[string, string]>; className?: string }) {
-  return (
-    <Reveal blur={false} className={className}>
-      <div className="glass glass-rim overflow-hidden rounded-[24px]">
-        <table className="w-full border-collapse text-left">
-          <thead className="max-md:sr-only">
-            <tr>
-              {head.map((h) => (
-                <th key={h} scope="col" className="t-label w-1/2 px-6 pb-3 pt-5 font-semibold md:px-7">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([a, b], i) => (
-              <tr key={a} className={cn("hairline-t max-md:block max-md:px-6 max-md:py-5", i === 0 && "max-md:border-t-0")}>
-                <td
-                  data-label={head[0]}
-                  className={cn("align-top leading-relaxed text-fg-2 max-md:block md:px-7 md:py-4", CELL_LABEL)}
-                >
-                  {a}
-                </td>
-                <td
-                  data-label={head[1]}
-                  className={cn("align-top font-medium leading-relaxed text-fg max-md:mt-3 max-md:block md:px-7 md:py-4", CELL_LABEL)}
-                >
-                  {b}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Reveal>
   );
 }
 
