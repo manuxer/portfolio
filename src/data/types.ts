@@ -170,7 +170,7 @@ export interface StoryCaseStudy {
     measures: Array<{ title: string; items: string[] }>;
   };
   keyFeatures: string[];
-  roadmap: { title: string; items: Array<Labelled & { title: string }> };
+  roadmap: { title: string; items: Array<Labelled & { title: string; link?: { to: string; label: string } }> };
   learned: Point[];
 }
 

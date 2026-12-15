@@ -342,6 +342,7 @@ const alice: StoryCaseStudy = {
         label: "Now",
         title: "US requests",
         text: "Accommodations, disability and leave, and personal leave, with document reading and case status in MyHR.",
+        link: { to: "/projects/8", label: "Read the AI-assisted leave case study" },
       },
       {
         label: "Next",

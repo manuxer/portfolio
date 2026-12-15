@@ -1,7 +1,7 @@
 import aliceIntro from "@/assets/alice.png?responsive";
 import asl from "@/assets/hermes/h26.png?responsive";
 import atozCard from "@/assets/atoz/hero.webp?responsive";
-import commsImage from "@/assets/comms-case-status.png?responsive";
+import leaveCard from "@/assets/leave/hero.webp?responsive";
 import uspsCard from "@/assets/legacy/files/USPS/Logo/USPS_logo.png?responsive";
 import mbtaCard from "@/assets/legacy/files/MBTA/img/MBTA-hero.jpeg?responsive";
 import experimentsCard from "@/assets/legacy/files/Experiments/VisualSearch.png?responsive";
@@ -12,6 +12,14 @@ import type { Project, ProjectSummary } from "./types";
 
 /** The Work page, in display order. */
 export const projects: ProjectSummary[] = [
+  {
+    id: 8,
+    title: "AI-assisted leave, from request to resolution",
+    category: "UX | Product design | Research | Gen AI",
+    description:
+      "Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents with Aza in USC, their case tool. A person approves every important decision.",
+    image: leaveCard,
+  },
   {
     id: 9,
     title: "Simplifying disability and leave requests with AI",
@@ -34,14 +42,6 @@ export const projects: ProjectSummary[] = [
     category: "UX | Product design | Research",
     description: "How 1.5 million Amazon employees view and update their own personal information.",
     image: atozCard,
-  },
-  {
-    id: 8,
-    title: "Communication on case status",
-    category: "UX | Product design | Research",
-    description:
-      "Improving communication transparency between case managers and employees in the disability leave process",
-    image: commsImage,
   },
   {
     id: 2,
@@ -93,7 +93,7 @@ export function nextProjectOf(id: number): ProjectSummary {
 export async function loadProject(id: number): Promise<Project | null> {
   switch (id) {
     case 8:
-      return (await import("./case-studies/case-status")).default;
+      return (await import("./case-studies/leave")).default;
     case 9:
       return (await import("./case-studies/alice")).default;
     case 10:

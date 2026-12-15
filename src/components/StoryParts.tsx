@@ -1,13 +1,15 @@
 /**
- * Building blocks shared by the long-form case studies (ALICE's CaseStory, the AtoZ page):
- * section headings, labelled cards, comparison tables and images that open in the lightbox.
+ * Building blocks shared by the long-form case studies (ALICE's CaseStory, the AtoZ and leave
+ * pages): section headings, labelled cards, method lists, numbered points, comparison tables
+ * and images that open in the lightbox.
  */
 import type { ReactNode } from "react";
 import { Maximize2 } from "lucide-react";
+import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import { useLightbox, type LightboxItem } from "@/components/lightbox-context";
-import { Reveal } from "@/components/Reveal";
-import type { Labelled } from "@/data/types";
+import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
+import type { Labelled, Point } from "@/data/types";
 import { useSpecular } from "@/hooks/useSpecular";
 import { cn } from "@/lib/cn";
 
@@ -78,6 +80,61 @@ export function SummaryCard({ item, soft = false }: { item: Labelled; soft?: boo
   );
 }
 
+const display = "font-[family-name:var(--font-display)] font-semibold tracking-[-0.045em] tabular-nums";
+
+/** A research group: its name, an optional head count and detail line, then each method with its count. */
+export function MethodsCard({
+  title,
+  total,
+  detail,
+  methods,
+}: {
+  title: string;
+  total?: number;
+  detail?: string;
+  methods: Array<[method: string, count: number]>;
+}) {
+  const onPointerMove = useSpecular<HTMLDivElement>();
+  return (
+    <div onPointerMove={onPointerMove} className="glass glass-soft glass-rim specular h-full rounded-[26px] p-7">
+      <h3 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-fg">{title}</h3>
+      {total !== undefined && <CountUp value={total} className={cn(display, "mt-4 block text-[3.2rem] leading-none text-fg")} />}
+      {detail && <p className="mt-3 max-w-[40ch] text-[0.97rem] leading-relaxed text-fg-2">{detail}</p>}
+      <dl className="mt-4">
+        {methods.map(([method, count]) => (
+          <div key={method} className="hairline-t flex items-baseline justify-between gap-4 py-3">
+            <dt className="text-[0.97rem] text-fg-2">{method}</dt>
+            <dd>
+              <CountUp value={count} className={cn(display, "text-[1.35rem] text-fg")} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** Numbered points: the number, the title and its text, in three columns on wider screens. */
+export function NumberedList({ items, className }: { items: Point[]; className?: string }) {
+  return (
+    <Stagger as="ol" className={cn("border-b border-[var(--hairline)]", className)} stagger={0.06}>
+      {items.map((item, i) => (
+        <StaggerItem
+          as="li"
+          key={item.title}
+          className="hairline-t grid gap-2 py-6 md:grid-cols-[64px_minmax(0,0.9fr)_minmax(0,1.3fr)] md:gap-8 md:py-7"
+        >
+          <span className="font-[family-name:var(--font-display)] text-[0.95rem] font-semibold tabular-nums text-fg-3">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 className="text-[1.2rem] font-semibold tracking-[-0.022em] text-fg">{item.title}</h3>
+          <p className="t-body">{item.text}</p>
+        </StaggerItem>
+      ))}
+    </Stagger>
+  );
+}
+
 /**
  * One image of a group that opens in the lightbox (which pages through the group). `plain`
  * drops the framed card, for images with their own shape, such as phone screens.
@@ -90,6 +147,7 @@ export function ZoomImage({
   plain = false,
   className,
   imgClassName,
+  children,
 }: {
   group: LightboxItem[];
   index: number;
@@ -99,6 +157,8 @@ export function ZoomImage({
   plain?: boolean;
   className?: string;
   imgClassName?: string;
+  /** Drawn over the image, inside the button, so it hides with the image while the viewer is open. */
+  children?: ReactNode;
 }) {
   const { open, register, hiddenKey } = useLightbox();
   const item = group[index];
@@ -125,6 +185,7 @@ export function ZoomImage({
       <span className="hover-chip glass glass-soft absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full text-fg">
         <Maximize2 size={15} strokeWidth={2} />
       </span>
+      {children}
     </button>
   );
 }
