@@ -25,6 +25,7 @@ export function CaseHero({
   overlay,
   caption,
   className,
+  imgClassName,
 }: {
   id: number;
   image: ImageSource;
@@ -34,6 +35,8 @@ export function CaseHero({
   /** Text laid over the media but outside the morphing element. */
   caption?: ReactNode;
   className?: string;
+  /** Added to the image, e.g. to keep the key part in view on narrow screens. */
+  imgClassName?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -48,7 +51,7 @@ export function CaseHero({
           style={{ viewTransitionName: mediaTransitionName(id) }}
         >
           <motion.div className="absolute inset-0" style={{ scale, y }}>
-            <Img src={image} alt={alt} sizes={HERO_SIZES} priority className="h-full w-full object-cover" />
+            <Img src={image} alt={alt} sizes={HERO_SIZES} priority className={cn("h-full w-full object-cover", imgClassName)} />
           </motion.div>
           {overlay}
         </div>
@@ -224,7 +227,8 @@ export function AcceptanceLegend({ levels }: { levels: Array<Pick<AcceptanceLeve
   );
 }
 
-function Acceptance({ levels }: { levels: AcceptanceLevel[] }) {
+/** The split as a bar, then a card for each group: its share, what it was like and what people said. */
+export function Acceptance({ levels }: { levels: AcceptanceLevel[] }) {
   return (
     <div>
       <AcceptanceBar levels={levels} />

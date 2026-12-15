@@ -2,6 +2,7 @@ import aliceIntro from "@/assets/alice.png?responsive";
 import asl from "@/assets/hermes/h26.png?responsive";
 import atozCard from "@/assets/atoz/hero.webp?responsive";
 import commsImage from "@/assets/comms-case-status.png?responsive";
+import leaveCard from "@/assets/leave/hero.webp?responsive";
 import uspsCard from "@/assets/legacy/files/USPS/Logo/USPS_logo.png?responsive";
 import mbtaCard from "@/assets/legacy/files/MBTA/img/MBTA-hero.jpeg?responsive";
 import experimentsCard from "@/assets/legacy/files/Experiments/VisualSearch.png?responsive";
@@ -42,6 +43,14 @@ export const projects: ProjectSummary[] = [
     description:
       "Improving communication transparency between case managers and employees in the disability leave process",
     image: commsImage,
+  },
+  {
+    id: 12,
+    title: "AI-assisted leave, from request to resolution",
+    category: "UX | Product design | Research | Gen AI",
+    description:
+      "Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents with Aza in USC, their case tool. A person approves every important decision.",
+    image: leaveCard,
   },
   {
     id: 2,
@@ -100,6 +109,8 @@ export async function loadProject(id: number): Promise<Project | null> {
       return (await import("./case-studies/atoz")).default;
     case 11:
       return (await import("./case-studies/hermes")).default;
+    case 12:
+      return (await import("./case-studies/leave")).default;
     case 1:
     case 2:
     case 3:

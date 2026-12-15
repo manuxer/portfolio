@@ -14,11 +14,10 @@ import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
-import { Heading, Pairs, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
+import { Heading, MethodsCard, NumberedList, Pairs, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
 import { WordsReveal } from "@/components/WordsReveal";
 import { nextProjectOf } from "@/data/projects";
-import type { Point, Story, StoryCaseStudy } from "@/data/types";
-import { useSpecular } from "@/hooks/useSpecular";
+import type { Story, StoryCaseStudy } from "@/data/types";
 import { useTitle } from "@/hooks/useTitle";
 import { cn } from "@/lib/cn";
 
@@ -378,45 +377,6 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
 }
 
 /* ───────────────────────── parts ───────────────────────── */
-
-function MethodsCard({ title, methods }: { title: string; methods: Array<[string, number]> }) {
-  const onPointerMove = useSpecular<HTMLDivElement>();
-  return (
-    <div onPointerMove={onPointerMove} className="glass glass-soft glass-rim specular h-full rounded-[26px] p-7">
-      <h3 className="text-[1.15rem] font-semibold tracking-[-0.02em] text-fg">{title}</h3>
-      <dl className="mt-4">
-        {methods.map(([method, count]) => (
-          <div key={method} className="hairline-t flex items-baseline justify-between gap-4 py-3">
-            <dt className="text-[0.97rem] text-fg-2">{method}</dt>
-            <dd>
-              <CountUp value={count} className={cn(display, "text-[1.35rem] text-fg")} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
-function NumberedList({ items, className }: { items: Point[]; className?: string }) {
-  return (
-    <Stagger as="ol" className={cn("border-b border-[var(--hairline)]", className)} stagger={0.06}>
-      {items.map((item, i) => (
-        <StaggerItem
-          as="li"
-          key={item.title}
-          className="hairline-t grid gap-2 py-6 md:grid-cols-[64px_minmax(0,0.9fr)_minmax(0,1.3fr)] md:gap-8 md:py-7"
-        >
-          <span className="font-[family-name:var(--font-display)] text-[0.95rem] font-semibold tabular-nums text-fg-3">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 className="text-[1.2rem] font-semibold tracking-[-0.022em] text-fg">{item.title}</h3>
-          <p className="t-body">{item.text}</p>
-        </StaggerItem>
-      ))}
-    </Stagger>
-  );
-}
 
 const SCREEN_SIZES = "(min-width: 1024px) 300px, (min-width: 768px) 28vw, 72vw";
 
