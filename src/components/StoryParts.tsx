@@ -147,6 +147,7 @@ export function ZoomImage({
   plain = false,
   className,
   imgClassName,
+  children,
 }: {
   group: LightboxItem[];
   index: number;
@@ -156,6 +157,8 @@ export function ZoomImage({
   plain?: boolean;
   className?: string;
   imgClassName?: string;
+  /** Drawn over the image, inside the button, so it hides with the image while the viewer is open. */
+  children?: ReactNode;
 }) {
   const { open, register, hiddenKey } = useLightbox();
   const item = group[index];
@@ -182,6 +185,7 @@ export function ZoomImage({
       <span className="hover-chip glass glass-soft absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full text-fg">
         <Maximize2 size={15} strokeWidth={2} />
       </span>
+      {children}
     </button>
   );
 }

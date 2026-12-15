@@ -424,6 +424,15 @@ interface Screen {
   shape: Shape;
   title?: string;
   text?: string;
+  /** Numbered pins for the list beside the screen, in its order. */
+  marks?: Mark[];
+}
+
+/** Where a pin's tip sits, in percent of the screen's width and height, and which way it points. */
+interface Mark {
+  x: number;
+  y: number;
+  point: "left" | "right";
 }
 
 const SHAPES: Record<Shape, { tile: string; img: string; sizes: string; cutout?: boolean }> = {
@@ -554,6 +563,14 @@ const EXPLAINED = screens("explain", [
     src: uscReco,
     shape: "desk",
     alt: "USC with the Aza panel: a Review documents request, a status line, a finding that the dates don’t match with a recommendation, Adjudicate leave and Send follow up email buttons, sources, and the medical letter with extracted fields outlined",
+    marks: [
+      { x: 17.6, y: 27.7, point: "right" }, // the Review documents request
+      { x: 0.7, y: 33.9, point: "right" }, // the status line
+      { x: 0.7, y: 47.5, point: "right" }, // the finding and recommendation
+      { x: 0.7, y: 68.2, point: "right" }, // the two action buttons
+      { x: 0.7, y: 75.9, point: "right" }, // sources and feedback
+      { x: 64.4, y: 32, point: "left" }, // the first outlined field on the letter
+    ],
   },
 ]);
 
@@ -1206,7 +1223,13 @@ function Tile({ screen, group, index, className }: { screen: Screen; group: Ligh
   return (
     <Reveal blur={false} delay={Math.min(index, 4) * 0.06} className={cn("flex shrink-0 snap-center", shape.tile, className)}>
       <figure className="flex w-full flex-col">
-        <div className="grid flex-1 place-items-center rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6">
+        {/* Pins can hang off the screen's left edge, so a screen with pins gets more room there. */}
+        <div
+          className={cn(
+            "grid flex-1 place-items-center rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6",
+            screen.marks && "pl-8 md:pl-10",
+          )}
+        >
           <ZoomImage
             group={group}
             index={index}
@@ -1219,7 +1242,9 @@ function Tile({ screen, group, index, className }: { screen: Screen; group: Ligh
                 ? "drop-shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
                 : "rounded-[12px] shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
             }
-          />
+          >
+            {screen.marks && <Pins marks={screen.marks} />}
+          </ZoomImage>
         </div>
         {screen.title && (
           <figcaption className="mt-5 px-1">
@@ -1229,5 +1254,33 @@ function Tile({ screen, group, index, className }: { screen: Screen; group: Ligh
         )}
       </figure>
     </Reveal>
+  );
+}
+
+/**
+ * Numbered pins over a screen. Each is a circle with one sharp corner, turned so the corner
+ * points at its spot; the overlay scales with the image when the tile is hovered. Pins grow and
+ * shrink with the screen, within limits. Screen readers get the list instead.
+ */
+function Pins({ marks }: { marks: Mark[] }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 @container transition-transform duration-1000 ease-[var(--ease-out)] group-hover:scale-[1.015]"
+    >
+      {marks.map((mark, i) => (
+        <span
+          key={i}
+          className={cn(
+            "absolute grid size-[clamp(14px,3.6cqw,22px)] -translate-y-1/2 rotate-45 place-items-center bg-[#1d1d1f] text-white shadow-[0_0_0_2px_#fff,0_0_8px_rgba(0,0,0,0.28)]",
+            // The tip lands on (x, y): it sits 0.71 of the pin's width from its center.
+            mark.point === "right" ? "-translate-x-[120.71%] rounded-[50%_0_50%_50%]" : "translate-x-[20.71%] rounded-[50%_50%_50%_0]",
+          )}
+          style={{ left: `${mark.x}%`, top: `${mark.y}%` }}
+        >
+          <span className="-rotate-45 text-[length:clamp(8px,2.1cqw,12px)] font-semibold leading-none tabular-nums">{i + 1}</span>
+        </span>
+      ))}
+    </span>
   );
 }
