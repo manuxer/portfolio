@@ -172,7 +172,7 @@ const ACCEPTANCE: AcceptanceLevel[] = [
 ];
 
 const AZA_STATS: Stat[] = [
-  { value: 330, suffix: "K", label: "users since the September 2024 launch" },
+  { value: 330, suffix: "K", label: "users since launch in 3 months" },
   { value: 1, suffix: "M+", label: "questions asked" },
   { value: 60, label: "countries" },
   { value: 16, label: "plugins across 15 platforms" },
