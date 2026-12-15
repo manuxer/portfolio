@@ -5,7 +5,8 @@
  * next-project card and section dock with the other case studies.
  */
 import { useMemo } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { Link } from "react-router";
+import { ArrowDown, ArrowRight, ChevronRight } from "lucide-react";
 import { Ambient } from "@/components/Aurora";
 import { AcceptanceBar, AcceptanceLegend, CaseHero, KeyFeatures, MetaCard, NextProject, TechChips } from "@/components/CaseStudyParts";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -349,6 +350,12 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
                     <p className="t-label">{item.label}</p>
                     <h3 className="mt-3 text-[1.2rem] font-semibold tracking-[-0.022em] text-fg">{item.title}</h3>
                     <p className="t-body mt-2">{item.text}</p>
+                    {item.link && (
+                      <Link to={item.link.to} viewTransition className="link-chevron mt-3 text-[0.95rem]">
+                        {item.link.label}
+                        <ChevronRight size={16} aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </StaggerItem>
               ))}

@@ -1,5 +1,5 @@
 /**
- * The AI leave case study (/projects/12): employees ask for leave in the A to Z Assistant (AZA)
+ * The AI leave case study (/projects/8): employees ask for leave in the A to Z Assistant (AZA)
  * and case managers review documents with Aza in USC. It follows ALICE's layout (/projects/9)
  * and its parts: the hero, meta card, summary cards, method lists, the AI acceptance split,
  * numbered principles, screen tiles that open in the lightbox, the When / The AI table, key
@@ -38,7 +38,7 @@ import johnFace from "@/assets/leave/john-face.webp?responsive";
 import lockPending from "@/assets/leave/lock-pending.webp?responsive";
 import maria from "@/assets/leave/maria.webp?responsive";
 import mariaFace from "@/assets/leave/maria-face.webp?responsive";
-import resolutionPhones from "@/assets/leave/resolution-phones.webp?responsive";
+import resolved from "@/assets/leave/resolved.webp?responsive";
 import sms from "@/assets/leave/sms.webp?responsive";
 import uscAction from "@/assets/leave/usc-action.webp?responsive";
 import uscReco from "@/assets/leave/usc-reco.webp?responsive";
@@ -416,7 +416,7 @@ const TOOLS = ["Figma", "Gen AI", "Conversation design", "Document extraction", 
 /**
  * How a screen sits on its tile. Phone screens are 248px wide; wider screens fill the tile.
  */
-type Shape = "phone" | "wide" | "half" | "desk" | "tall";
+type Shape = "phone" | "wide" | "half" | "desk";
 
 interface Screen {
   src: ImageSource;
@@ -431,12 +431,15 @@ const SHAPES: Record<Shape, { tile: string; img: string; sizes: string; cutout?:
   wide: { tile: "w-[86vw] max-w-[468px]", img: "w-[420px]", sizes: "(min-width: 768px) 420px, 78vw" },
   half: { tile: "w-full", img: "w-full", sizes: "(min-width: 1200px) 520px, (min-width: 768px) 44vw, 86vw" },
   desk: { tile: "w-full", img: "w-full max-w-[920px]", sizes: "(min-width: 1200px) 920px, 88vw" },
-  tall: { tile: "w-full max-w-[348px]", img: "w-full max-w-[300px]", sizes: "300px" },
 };
 
-/** The prototype videos sit on the same panel as the screens; the phone ones match a phone tile. */
+/**
+ * The prototype videos sit on the same panel as the screens. John's phone matches a phone tile;
+ * the My HR panel is drawn at the same text size, so it is a little wider.
+ */
 const VIDEO_PANEL = "rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6";
 const PHONE_VIDEO = "mx-auto w-[280px] max-w-full md:w-[296px] lg:mx-0";
+const PANEL_VIDEO = "mx-auto w-[352px] max-w-full md:w-[368px] lg:mx-0";
 
 const screens = (id: string, items: Screen[]) => ({
   items,
@@ -556,9 +559,9 @@ const EXPLAINED = screens("explain", [
 
 const RESOLVED = screens("resolved", [
   {
-    src: resolutionPhones,
-    shape: "tall",
-    alt: "Lock screen notification saying John’s My HR request was closed, and his request details with every stage resolved",
+    src: resolved,
+    shape: "phone",
+    alt: "AtoZ request details for John’s intermittent leave request, closed, with all five stages complete",
   },
 ]);
 
@@ -857,7 +860,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                     height={856}
                     name="the AZA status video"
                     label="Prototype video: John asks AZA for the status of his intermittent leave request, and AZA answers with the case number, its progress and a link to view the request in My HR"
-                    className={PHONE_VIDEO}
+                    className={PANEL_VIDEO}
                     frameClassName={VIDEO_PANEL}
                     videoClassName="rounded-[4.4%/2.25%] shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
                   />
