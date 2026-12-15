@@ -14,6 +14,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
+import { LoopVideo } from "@/components/LoopVideo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
 import { Heading, MethodsCard, NumberedList, Pairs, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
@@ -24,8 +25,6 @@ import { useTitle } from "@/hooks/useTitle";
 import { cn } from "@/lib/cn";
 import type { ImageSource } from "@/lib/image";
 import azaAnatomy from "@/assets/leave/aza-anatomy.webp?responsive";
-import chatStatus from "@/assets/leave/chat-status.webp?responsive";
-import chatTyping from "@/assets/leave/chat-typing.webp?responsive";
 import detailsProgress from "@/assets/leave/details-progress.webp?responsive";
 import email from "@/assets/leave/email.webp?responsive";
 import homeTile from "@/assets/leave/home-tile.webp?responsive";
@@ -42,10 +41,14 @@ import mariaFace from "@/assets/leave/maria-face.webp?responsive";
 import resolutionPhones from "@/assets/leave/resolution-phones.webp?responsive";
 import sms from "@/assets/leave/sms.webp?responsive";
 import uscAction from "@/assets/leave/usc-action.webp?responsive";
-import uscDraft from "@/assets/leave/usc-draft.webp?responsive";
 import uscReco from "@/assets/leave/usc-reco.webp?responsive";
-import uscReview from "@/assets/leave/usc-review.webp?responsive";
 import uscTask from "@/assets/leave/usc-task.webp?responsive";
+import askPoster from "@/assets/leave/play-ask-poster.webp";
+import askVideo from "@/assets/leave/play-ask.mp4";
+import johnPoster from "@/assets/leave/play-john-poster.webp";
+import johnVideo from "@/assets/leave/play-john.mp4";
+import reviewPoster from "@/assets/leave/play-review-poster.webp";
+import reviewVideo from "@/assets/leave/play-review.mp4";
 
 const DOCK = [
   { id: "overview", label: "Overview" },
@@ -411,10 +414,9 @@ const TOOLS = ["Figma", "Gen AI", "Conversation design", "Document extraction", 
 /* ───────────────────────── screens ───────────────────────── */
 
 /**
- * How a screen sits on its tile. Phone screens are 248px wide (the chat captures carry their
- * own margin and shadow, so they are drawn a little wider to match); wider screens fill the tile.
+ * How a screen sits on its tile. Phone screens are 248px wide; wider screens fill the tile.
  */
-type Shape = "phone" | "chat" | "wide" | "half" | "desk" | "tall";
+type Shape = "phone" | "wide" | "half" | "desk" | "tall";
 
 interface Screen {
   src: ImageSource;
@@ -426,12 +428,15 @@ interface Screen {
 
 const SHAPES: Record<Shape, { tile: string; img: string; sizes: string; cutout?: boolean }> = {
   phone: { tile: "w-[280px] md:w-[296px]", img: "w-[248px]", sizes: "248px", cutout: true },
-  chat: { tile: "w-[291px] md:w-[307px]", img: "w-[259px]", sizes: "259px", cutout: true },
   wide: { tile: "w-[86vw] max-w-[468px]", img: "w-[420px]", sizes: "(min-width: 768px) 420px, 78vw" },
   half: { tile: "w-full", img: "w-full", sizes: "(min-width: 1200px) 520px, (min-width: 768px) 44vw, 86vw" },
   desk: { tile: "w-full", img: "w-full max-w-[920px]", sizes: "(min-width: 1200px) 920px, 88vw" },
   tall: { tile: "w-full max-w-[348px]", img: "w-full max-w-[300px]", sizes: "300px" },
 };
+
+/** The prototype videos sit on the same panel as the screens; the phone ones match a phone tile. */
+const VIDEO_PANEL = "rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6";
+const PHONE_VIDEO = "mx-auto w-[280px] max-w-full md:w-[296px] lg:mx-0";
 
 const screens = (id: string, items: Screen[]) => ({
   items,
@@ -524,23 +529,6 @@ const UPDATES = screens("updates", [
   },
 ]);
 
-const ASK = screens("ask", [
-  {
-    src: chatTyping,
-    shape: "chat",
-    title: "He asks in his own words",
-    text: "“I want to know the status of my request”",
-    alt: "My HR in AZA: John asks for the status of his intermittent leave request and AZA is typing",
-  },
-  {
-    src: chatStatus,
-    shape: "chat",
-    title: "AZA answers from the record",
-    text: "Stage, estimated date and a link",
-    alt: "AZA answers with the request, its case number and its progress, plus a link to view the request",
-  },
-]);
-
 const REVIEW = screens("review", [
   {
     src: uscAction,
@@ -556,27 +544,13 @@ const REVIEW = screens("review", [
     text: "Aza starts with the case loaded",
     alt: "USC case view for John’s leave request with an Ask Aza box and a Review documents task with a Review button",
   },
-  {
-    src: uscReco,
-    shape: "desk",
-    title: "Finding, then recommendation",
-    text: "Both dates are shown, and the next steps are buttons Maria chooses",
-    alt: "Aza reports that the dates don’t match and recommends adjudicating as pending approval and sending a follow-up email, with buttons for each action",
-  },
-  {
-    src: uscDraft,
-    shape: "desk",
-    title: "Draft in Maria’s name",
-    text: "Aza asks “Do you want me to send this email?”",
-    alt: "Aza drafts an email to John explaining the date mismatch, signed by Maria, and asks whether to send it",
-  },
 ]);
 
 const EXPLAINED = screens("explain", [
   {
-    src: uscReview,
+    src: uscReco,
     shape: "desk",
-    alt: "USC with the Aza panel beside John’s medical letter, with the fields Aza read outlined on the letter",
+    alt: "USC with the Aza panel: a Review documents request, a status line, a finding that the dates don’t match with a recommendation, Adjudicate leave and Send follow up email buttons, sources, and the medical letter with extracted fields outlined",
   },
 ]);
 
@@ -821,7 +795,22 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Story 1: the request */}
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Intermittent leave" title="From one sentence to a submitted request" />
-              <Steps items={INTAKE_STEPS} className="mt-10" />
+              <div className="mt-10 grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+                <Reveal blur={false}>
+                  <LoopVideo
+                    src={johnVideo}
+                    poster={johnPoster}
+                    width={376}
+                    height={812}
+                    name="John’s request video"
+                    label="Prototype video: John opens Ask A to Z and asks for time off. AZA asks him to describe his situation, then for a supporting document. He uploads his doctor’s letter, AZA identifies an intermittent leave and shows a summary, John confirms it and taps Submit request, and AZA shows the submitted request with a link to My HR"
+                    className={PHONE_VIDEO}
+                    frameClassName={VIDEO_PANEL}
+                    videoClassName="rounded-[5%/2.3%] shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
+                  />
+                </Reveal>
+                <Steps items={INTAKE_STEPS} stacked />
+              </div>
               <TileRow className="mt-12">
                 {INTAKE.items.map((s, i) => (
                   <Tile key={s.alt} screen={s} group={INTAKE.group} index={i} />
@@ -860,11 +849,19 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Asking AZA" title="John can ask AZA where his request stands" />
               <div className="mt-12 grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
-                <TileRow className="lg:flex-nowrap lg:justify-start">
-                  {ASK.items.map((s, i) => (
-                    <Tile key={s.alt} screen={s} group={ASK.group} index={i} />
-                  ))}
-                </TileRow>
+                <Reveal blur={false}>
+                  <LoopVideo
+                    src={askVideo}
+                    poster={askPoster}
+                    width={434}
+                    height={856}
+                    name="the AZA status video"
+                    label="Prototype video: John asks AZA for the status of his intermittent leave request, and AZA answers with the case number, its progress and a link to view the request in My HR"
+                    className={PHONE_VIDEO}
+                    frameClassName={VIDEO_PANEL}
+                    videoClassName="rounded-[4.4%/2.25%] shadow-[0_10px_24px_rgba(0,0,0,0.12)]"
+                  />
+                </Reveal>
                 <Stagger as="ul" className="grid gap-x-10 border-b border-[var(--hairline)] sm:grid-cols-2 lg:grid-cols-1" stagger={0.06}>
                   {ASK_POINTS.map((p) => (
                     <StaggerItem as="li" key={p.title} className="hairline-t py-5">
@@ -884,15 +881,22 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
               </StoryHead>
               <Steps items={REVIEW_STEPS} className="mt-10" />
               <div className="mt-12 grid gap-6 md:grid-cols-2">
-                {REVIEW.items.slice(0, 2).map((s, i) => (
+                {REVIEW.items.map((s, i) => (
                   <Tile key={s.alt} screen={s} group={REVIEW.group} index={i} />
                 ))}
               </div>
-              <div className="mt-6 space-y-6">
-                {REVIEW.items.slice(2).map((s, i) => (
-                  <Tile key={s.alt} screen={s} group={REVIEW.group} index={i + 2} />
-                ))}
-              </div>
+              <Reveal blur={false} className="mt-6">
+                <LoopVideo
+                  src={reviewVideo}
+                  poster={reviewPoster}
+                  width={1600}
+                  height={1160}
+                  name="Maria’s review video"
+                  label="Prototype video: Maria clicks Review documents and Aza verifies John’s letter. It finds that the dates don’t match the case and recommends pending approval and a follow-up email. Maria chooses Adjudicate leave, Aza drafts the email to John, and Maria sends it"
+                  frameClassName={cn(VIDEO_PANEL, "grid place-items-center")}
+                  videoClassName="max-w-[920px] rounded-[12px] shadow-[0_10px_28px_rgba(0,0,0,0.12)]"
+                />
+              </Reveal>
             </div>
 
             {/* Story 2: explainable AI */}
@@ -1159,10 +1163,10 @@ function StoryHead({ face, label, title, children }: { face?: ImageSource; label
   );
 }
 
-/** A story's numbered steps, side by side on wider screens. */
-function Steps({ items, className }: { items: Point[]; className?: string }) {
+/** A story's numbered steps, side by side on wider screens, or one under another beside a video. */
+function Steps({ items, stacked, className }: { items: Point[]; stacked?: boolean; className?: string }) {
   return (
-    <Stagger as="ol" className={cn("grid gap-8 md:grid-cols-3 md:gap-10", className)}>
+    <Stagger as="ol" className={cn("grid gap-8", !stacked && "md:grid-cols-3 md:gap-10", className)}>
       {items.map((s, i) => (
         <StaggerItem as="li" key={s.title} className="hairline-t pt-6">
           <span className="font-[family-name:var(--font-display)] text-[0.95rem] font-semibold tabular-nums text-fg-3">

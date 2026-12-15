@@ -3,8 +3,7 @@
  * AtoZ app. Its copy and layout live here, built from the site's own parts: the scroll-zoom
  * hero, meta card, reveals, lightbox, next-project card and section dock.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Ambient } from "@/components/Aurora";
 import { CaseHero, CheckBadge, MetaCard, NextProject, TechChips } from "@/components/CaseStudyParts";
@@ -12,6 +11,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
+import { LoopVideo } from "@/components/LoopVideo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
 import { Heading, SubHead, SummaryCard, ZoomImage } from "@/components/StoryParts";
@@ -651,6 +651,8 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                 poster={prototypePoster}
                 width={720}
                 height={1752}
+                className="mx-auto w-full max-w-[300px]"
+                videoClassName={cn("bg-[var(--bg-2)] shadow-[var(--shadow-card)]", SCREEN_SHAPE)}
                 label="Prototype video: from Profile, tap Manage personal information, choose Names, tap Edit next to the preferred name, change Anthony to Tony, tap Save, see Tony Stark on the Names screen, then go back to Profile"
               />
             </Reveal>
@@ -1043,60 +1045,5 @@ function Decision({
         </Stagger>
       </div>
     </div>
-  );
-}
-
-/**
- * The prototype video: muted and looping, playing only while it's on screen. With reduced
- * motion it waits for the viewer; the button under it pauses or plays it.
- */
-function LoopVideo({ src, poster, width, height, label }: { src: string; poster: string; width: number; height: number; label: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const reduced = useReducedMotion();
-  const [choice, setChoice] = useState<"auto" | "play" | "pause">("auto");
-  const [visible, setVisible] = useState(false);
-  const wantsPlay = choice === "play" || (choice === "auto" && !reduced);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (wantsPlay && visible) el.play().catch(() => {});
-    else el.pause();
-  }, [wantsPlay, visible]);
-
-  return (
-    <figure className="mx-auto w-full max-w-[300px]">
-      <video
-        ref={ref}
-        src={src}
-        poster={poster}
-        width={width}
-        height={height}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={label}
-        className={cn("block h-auto w-full bg-[var(--bg-2)] shadow-[var(--shadow-card)]", SCREEN_SHAPE)}
-      />
-      <div className="mt-4 flex justify-center">
-        <button
-          type="button"
-          onClick={() => setChoice(wantsPlay ? "pause" : "play")}
-          className="btn btn-sm btn-glass glass glass-soft"
-          aria-label={wantsPlay ? "Pause the prototype video" : "Play the prototype video"}
-        >
-          {wantsPlay ? "Pause" : "Play"}
-        </button>
-      </div>
-    </figure>
   );
 }
