@@ -25,7 +25,7 @@ export const projects: ProjectSummary[] = [
     title: "Simplifying disability and leave requests with AI",
     category: "UX | Product design | Research | Gen AI",
     description:
-      "A conversational Gen AI system for streamlining disability and leave services intake, based on research with employees and ops associates",
+      "A conversational AI system for streamlining disability and leave services intake, based on research with employees and ops associates",
     image: aliceIntro,
   },
   {
