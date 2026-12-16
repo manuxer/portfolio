@@ -78,7 +78,7 @@ const SUMMARY: Labelled[] = [
   },
   {
     label: "The result",
-    text: "The Day-1 ready rate went from 40% to 85%, and status questions to HR fell by 25% per new hire.",
+    text: "The Day-1 ready rate went from 40% to 85%, and status questions to HR fell by 45% per new hire.",
   },
 ];
 
@@ -196,8 +196,8 @@ const EMMA_POINTS: Point[] = [
 
 const RESULT_STATS: Stat[] = [
   { value: 0, label: "missed start dates from unfinished steps, in the pilot across 12 hires" },
-  { value: 25, suffix: "%", label: "fewer status questions to HR per new hire" },
-  { value: 15, suffix: "%", label: "fewer emails from managers chasing progress" },
+  { value: 45, suffix: "%", label: "fewer status questions to HR per new hire" },
+  { value: 65, suffix: "%", label: "fewer emails from managers chasing progress" },
   { value: 95, suffix: "%", label: "of new hires felt ready for Day 1 in the pre-start survey" },
 ];
 
