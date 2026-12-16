@@ -18,7 +18,7 @@ const alice: StoryCaseStudy = {
   id: 9,
   title: "Simplifying disability and leave requests with AI",
   product: "ALICE",
-  category: "UX | Product design | Research | Gen AI",
+  category: "UX | Product design | Research | AI",
   description:
     "ALICE is an AI assistant in Amazon’s A to Z app. Employees describe their situation in their own words, and ALICE turns it into the right request, then lets them check everything before it’s sent.",
   hero: aliceIntro,

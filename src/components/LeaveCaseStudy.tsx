@@ -409,7 +409,7 @@ const LEARNED: Point[] = [
   { title: "Design the person’s role too", text: "The best results came when the AI supported Maria’s judgment." },
 ];
 
-const TOOLS = ["Figma", "Gen AI", "Conversation design", "Document extraction", "User research", "Accessibility", "Service design"];
+const TOOLS = ["Figma", "AI", "Conversation design", "Document extraction", "User research", "Accessibility", "Service design"];
 
 /* ───────────────────────── screens ───────────────────────── */
 
@@ -599,7 +599,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
           <div className="grid gap-10 lg:grid-cols-3 lg:gap-16">
             <div className="lg:col-span-2">
               <Reveal>
-                <p className="t-eyebrow">UX | Product design | Research | Gen AI</p>
+                <p className="t-eyebrow">UX | Product design | Research | AI</p>
               </Reveal>
               <Reveal delay={0.05}>
                 <p className="t-label mt-6 !text-fg">A to Z Assistant and Aza in USC</p>
