@@ -1226,7 +1226,7 @@ function Tile({ screen, group, index, className }: { screen: Screen; group: Ligh
         {/* Pins can hang off the screen's left edge, so a screen with pins gets more room there. */}
         <div
           className={cn(
-            "grid flex-1 place-items-center rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6",
+            "grid flex-1 grid-cols-1 place-items-center rounded-[28px] bg-[var(--bg-2)] p-4 md:p-6",
             screen.marks && "pl-8 md:pl-10",
           )}
         >

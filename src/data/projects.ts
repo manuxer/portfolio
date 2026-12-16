@@ -2,6 +2,7 @@ import aliceIntro from "@/assets/alice.png?responsive";
 import asl from "@/assets/hermes/h26.png?responsive";
 import atozCard from "@/assets/atoz/hero.webp?responsive";
 import leaveCard from "@/assets/leave/hero.webp?responsive";
+import joiningCard from "@/assets/joining/hero.webp?responsive";
 import uspsCard from "@/assets/legacy/files/USPS/Logo/USPS_logo.png?responsive";
 import poLocatorCard from "@/assets/usps/po-locator/po-banner.webp?responsive";
 import postalStoreCard from "@/assets/usps/postal-store/usps-van-in-box.webp?responsive";
@@ -44,6 +45,13 @@ export const projects: ProjectSummary[] = [
     category: "UX | Product design | Research",
     description: "How 1.5 million Amazon employees view and update their own personal information.",
     image: atozCard,
+  },
+  {
+    id: 14,
+    title: "Joining Amazon, from offer to Day 1",
+    category: "UX | Product design | Research",
+    description: "How I redesigned the weeks between a job offer and Day 1 at Amazon, for new hires and their managers.",
+    image: joiningCard,
   },
   {
     id: 2,
@@ -121,6 +129,8 @@ export async function loadProject(id: number): Promise<Project | null> {
       return (await import("./case-studies/po-locator")).default;
     case 13:
       return (await import("./case-studies/postal-store")).default;
+    case 14:
+      return (await import("./case-studies/joining")).default;
     case 1:
     case 2:
     case 3:
