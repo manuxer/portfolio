@@ -78,12 +78,14 @@ const list: LegacyProject[] = [
         title: "PO Locator - Find USPS® Locations",
         description: "A tool to find USPS Locations on USPS.com (or send directions) and hours of operation.",
         image: legacy("/files/USPS/PO_Locator/img/po-banner.png"),
+        projectId: 12,
       },
       {
         title: "USPS® Online Postal Store",
         description:
           "Online Postal Store - Order stamps, shipping supplies, and unique items only available from the United States Postal Service.",
         image: legacy("/files/USPS/usps_ux/usps-store.png"),
+        projectId: 13,
       },
     ],
   },

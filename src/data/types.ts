@@ -189,6 +189,8 @@ export interface SubProject {
   description: string;
   image: ImageSource;
   isPasswordProtected?: boolean;
+  /** The project's own case study on this site; the card links to it. */
+  projectId?: number;
 }
 
 export interface LegacyProject {
