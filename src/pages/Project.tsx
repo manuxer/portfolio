@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Lock } from "lucide-react";
+import { ChevronRight, Lock } from "lucide-react";
 import { Ambient } from "@/components/Aurora";
 import {
   CaseHero,
@@ -375,16 +375,27 @@ function SubProjectCard({ sub, onLocked }: { sub: SubProject; onLocked: () => vo
       <div className="p-5 text-left">
         <h4 className="font-semibold tracking-[-0.018em] text-fg">{sub.title}</h4>
         <p className="mt-1.5 text-[0.95rem] text-fg-2">{sub.description}</p>
+        {sub.projectId !== undefined && (
+          <span className="link-chevron mt-3">
+            View case study <ChevronRight size={17} strokeWidth={2.2} className="nudge-x" />
+          </span>
+        )}
       </div>
     </>
   );
 
+  const lift =
+    "surface-card group block overflow-hidden transition-[box-shadow,transform] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.98]";
+
+  if (sub.projectId !== undefined) {
+    return (
+      <Link to={`/projects/${sub.projectId}`} className={lift}>
+        {body}
+      </Link>
+    );
+  }
   return sub.isPasswordProtected ? (
-    <button
-      type="button"
-      onClick={onLocked}
-      className="surface-card group block overflow-hidden transition-[box-shadow,transform] duration-500 ease-[var(--ease-spring)] hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] active:scale-[0.98]"
-    >
+    <button type="button" onClick={onLocked} className={lift}>
       {body}
     </button>
   ) : (

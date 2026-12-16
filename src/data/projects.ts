@@ -3,6 +3,8 @@ import asl from "@/assets/hermes/h26.png?responsive";
 import atozCard from "@/assets/atoz/hero.webp?responsive";
 import leaveCard from "@/assets/leave/hero.webp?responsive";
 import uspsCard from "@/assets/legacy/files/USPS/Logo/USPS_logo.png?responsive";
+import poLocatorCard from "@/assets/usps/po-locator/po-banner.webp?responsive";
+import postalStoreCard from "@/assets/usps/postal-store/usps-van-in-box.webp?responsive";
 import mbtaCard from "@/assets/legacy/files/MBTA/img/MBTA-hero.jpeg?responsive";
 import experimentsCard from "@/assets/legacy/files/Experiments/VisualSearch.png?responsive";
 import userworksCard from "@/assets/legacy/img/UW.png?responsive";
@@ -49,6 +51,21 @@ export const projects: ProjectSummary[] = [
     category: "UX | Research",
     description: "Usability analysis and redesign of the Postal Service website",
     image: uspsCard,
+  },
+  {
+    id: 12,
+    title: "PO Locator - Find USPS® Locations",
+    category: "UX | Research",
+    description: "A tool to find USPS Locations on USPS.com (or send directions) and hours of operation.",
+    image: poLocatorCard,
+  },
+  {
+    id: 13,
+    title: "USPS® Online Postal Store",
+    category: "UX | Research",
+    description:
+      "Online Postal Store - Order stamps, shipping supplies, and unique items only available from the United States Postal Service.",
+    image: postalStoreCard,
   },
   {
     id: 3,
@@ -100,6 +117,10 @@ export async function loadProject(id: number): Promise<Project | null> {
       return (await import("./case-studies/atoz")).default;
     case 11:
       return (await import("./case-studies/hermes")).default;
+    case 12:
+      return (await import("./case-studies/po-locator")).default;
+    case 13:
+      return (await import("./case-studies/postal-store")).default;
     case 1:
     case 2:
     case 3:
