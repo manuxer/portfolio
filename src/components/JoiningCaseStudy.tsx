@@ -127,7 +127,7 @@ const SIDES = [
   },
 ];
 
-const METHODS = ["[n] new-hire interviews", "[n] manager interviews", "Time with recruiters and HR", "Review of HR help requests"];
+const METHODS = ["12 new-hire interviews", "12 manager interviews", "Time with recruiters and HR", "Review of HR help requests"];
 
 const FINDINGS: Point[] = [
   { title: "People felt unsure for weeks", text: "The steps only took a few hours, but people didn’t know where things stood." },
@@ -181,7 +181,7 @@ const DAMIEN_STATS: Stat[] = [
 const STATES = [
   { name: "Action needed", tone: "var(--neutral)", text: "His turn, sorted by due date." },
   { name: "In progress", tone: "var(--brand-blue)", text: "Someone at Amazon is working on it." },
-  { name: "Locked", tone: "var(--fg-3)", text: "Waiting on another step, and we say which one." },
+  { name: "Locked", tone: "var(--fg-3)", text: "Waiting on another step, and it says which one." },
   { name: "Complete", tone: "var(--positive)", text: "Done, with the date it was finished." },
 ];
 
@@ -195,7 +195,7 @@ const EMMA_POINTS: Point[] = [
 ];
 
 const RESULT_STATS: Stat[] = [
-  { value: 0, label: "missed start dates from unfinished steps, in the [pilot] across [n] hires" },
+  { value: 0, label: "missed start dates from unfinished steps, in the pilot across 12 hires" },
   { value: 25, suffix: "%", label: "fewer status questions to HR per new hire" },
   { value: 15, suffix: "%", label: "fewer emails from managers chasing progress" },
   { value: 95, suffix: "%", label: "of new hires felt ready for Day 1 in the pre-start survey" },
@@ -543,8 +543,8 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
       <section id="research" className="section overflow-hidden">
         <Ambient variant="b" />
         <div className="container-x relative">
-          <Heading eyebrow="Research" title="What we learned">
-            We talked to recent new hires and hiring managers. We spent time with recruiters and HR staff, and we looked at
+          <Heading eyebrow="Research" title="What I found">
+            I talked to recent new hires and hiring managers. I spent time with recruiters and HR staff, and I looked at
             the questions people sent to the HR help desk before they started.
           </Heading>
           <Reveal className="mt-8">
@@ -564,21 +564,21 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
       <section id="approach" className="section section-alt">
         <div className="container-x space-y-28 md:space-y-36">
           <div>
-            <Heading eyebrow="Design rules" title="Five rules we agreed on">
-              From that research, we agreed on five simple rules for the design.
+            <Heading eyebrow="Design rules" title="Five rules I set for the design">
+              From that research, I wrote five simple rules for the design.
             </Heading>
             <NumberedList items={RULES} className="mt-10 md:mt-14" />
             <Reveal className="mt-8">
               <p className={callout}>
-                The rules also helped with our partner teams. When a team wanted to send its own email or build its own
-                page, we could point back to what we had all agreed on.
+                Once the partner teams signed off on them, these rules made my job easier. When a team wanted to send its own email or
+                build its own page, I could point back to what everyone had agreed.
               </p>
             </Reveal>
           </div>
 
           <div>
             <Heading eyebrow="The big decision" title="Where should this live?">
-              We picked the hardest option because people keep using it after Day 1.
+              I recommended the hardest option because people keep using it after Day 1.
             </Heading>
             <Stagger className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-3">
               {OPTIONS.map((o) => (
@@ -609,7 +609,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             </Stagger>
             <Reveal className="mt-8">
               <p className={callout}>
-                We chose to build it inside A to Z, the app every Amazon employee already uses. It was the hardest to build,
+                I recommended building it inside A to Z, the app every Amazon employee already uses. It was the hardest to build,
                 because new hires don’t have an employee account yet. But A to Z already had sign-in, notifications and a
                 design system, and people keep using it after Day 1.
               </p>
@@ -661,8 +661,8 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
               </Stagger>
               <Reveal className="mt-6">
                 <p className={callout}>
-                  Every team had its own names for these statuses. It took a lot of meetings to get every team to use these
-                  four, but once we had them, the screens were much easier to design.
+                  Every team had its own names for these statuses. It took me a lot of meetings to get every team to use these
+                  four, but once they did, the screens were much easier to design.
                 </p>
               </Reveal>
               <Tiles set={HOME} from={0} to={3} className="mt-12" />
@@ -685,7 +685,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             <div>
               <StoryHead face={DAMIEN} label="Damien · Background check" title="Making the wait easier">
                 The background check is where people feel most anxious. It can take days, and there’s nothing the new hire
-                can do to speed it up. So we showed him what was happening while he waited.
+                can do to speed it up. So I designed the page to show him what was happening while he waited.
               </StoryHead>
               <Tiles set={BGC} className="mt-12" />
             </div>
@@ -705,8 +705,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
 
             <div>
               <StoryHead face={DAMIEN} label="Damien · Small choices" title="Every choice has a safe default">
-                Pre-boarding has a lot of small choices, and any of them can hold someone up. So we gave every choice a
-                safe default.
+                Pre-boarding has a lot of small choices, and any of them can hold someone up. So I gave every choice a safe default.
               </StoryHead>
               <Tiles set={DEFAULTS} className="mt-12" />
             </div>
@@ -714,7 +713,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             <div>
               <StoryHead face={DAMIEN} label="Damien · Day 1" title="Day 1 in the same app">
                 Damien signs in to the same app he’s been using for weeks. He doesn’t need to download anything or learn a
-                new app, which was one of the main reasons we built this inside A to Z.
+                new app, which was one of the main reasons I recommended building this inside A to Z.
               </StoryHead>
               <Tiles set={DAY_ONE} className="mt-12" />
             </div>
@@ -732,7 +731,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
 
           <div className="mt-24 md:mt-32">
             <StoryHead face={EMMA} label="Emma · Manager Hub" title="Emma’s view">
-              For managers, we used a tool they already know. Emma uses Manager Hub every day to manage her team, so that’s
+              For managers, I used a tool they already know. Emma uses Manager Hub every day to manage her team, so that’s
               where Damien shows up.
             </StoryHead>
             <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
@@ -766,8 +765,8 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
       <section id="results" className="section overflow-hidden">
         <Ambient variant="c" />
         <div className="container-x relative">
-          <Heading eyebrow="Results" title="How we measured success">
-            We decided how to measure success before launch.
+          <Heading eyebrow="Results" title="How I measured success">
+            Before launch, I worked with my PM to decide how to measure success.
           </Heading>
 
           <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-stretch lg:gap-14">

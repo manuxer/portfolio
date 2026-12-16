@@ -18,7 +18,7 @@ export const projects: ProjectSummary[] = [
   {
     id: 8,
     title: "AI-assisted leave, from request to resolution",
-    category: "UX | Product design | Research | Gen AI",
+    category: "UX | Product design | Research | AI",
     description:
       "Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents with Aza in USC, their case tool. A person approves every important decision.",
     image: leaveCard,
@@ -26,7 +26,7 @@ export const projects: ProjectSummary[] = [
   {
     id: 9,
     title: "Simplifying disability and leave requests with AI",
-    category: "UX | Product design | Research | Gen AI",
+    category: "UX | Product design | Research | AI",
     description:
       "A conversational AI system for streamlining disability and leave services intake, based on research with employees and ops associates",
     image: aliceIntro,

@@ -28,7 +28,7 @@ const experience: Role[] = [
     highlights: [
       "Designed and launched 10+ major technology products and workflows across Amazon services delivering measurable impact on efficiency, accessibility, and customer satisfaction",
       "Scaled self-service product adoption across 55 countries (87% in the first month), reduced manual dependency by thousands of tickets monthly",
-      "Led AI & Accessibility innovation, an AI-powered solution to help People with Disabilities (PWDs), and GenAI document extraction and analysis solutions that reduced decision times by 30%",
+      "Led AI & Accessibility innovation, an AI-powered solution to help People with Disabilities (PWDs), and AI document extraction and analysis solutions that reduced decision times by 30%",
       "Conducted user research and usability testing with diverse user populations to inform design decisions, ensuring global inclusivity",
     ],
   },
