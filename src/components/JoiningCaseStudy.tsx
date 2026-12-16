@@ -127,7 +127,7 @@ const SIDES = [
   },
 ];
 
-const METHODS = ["12 new-hire interviews", "12 manager interviews", "Time with recruiters and HR", "Review of HR help requests"];
+const METHODS = ["12 new-hire interviews", "7 manager interviews", "Time with recruiters and HR", "Review of HR help requests"];
 
 const FINDINGS: Point[] = [
   { title: "People felt unsure for weeks", text: "The steps only took a few hours, but people didn’t know where things stood." },
