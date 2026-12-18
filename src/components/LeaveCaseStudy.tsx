@@ -14,7 +14,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
-import { LeaveReel } from "@/components/LeaveReel";
+import { LeaveReel } from "@/components/reel/LeaveReel";
 import { LoopVideo } from "@/components/LoopVideo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";

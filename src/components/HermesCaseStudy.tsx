@@ -11,6 +11,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
 import { PrototypeEmbed } from "@/components/PrototypeEmbed";
+import { HermesReel } from "@/components/reel/HermesReel";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
 import { Heading, Pairs, SubHead, SummaryCard, ZoomImage } from "@/components/StoryParts";
@@ -264,6 +265,13 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* ── Reel: the whole case in about a minute and a half ── */}
+      <section id="reel" className="relative pb-20 md:pb-28">
+        <div className="container-x">
+          <HermesReel />
         </div>
       </section>
 

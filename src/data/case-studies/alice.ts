@@ -11,6 +11,7 @@ import jane09 from "@/assets/alice/story/jane_09.webp?responsive";
 import portraitJohn from "@/assets/alice/story/portrait_john.webp?responsive";
 import portraitSam from "@/assets/alice/story/portrait_sam.webp?responsive";
 import portraitJane from "@/assets/alice/story/portrait_jane.webp?responsive";
+import { AliceReel } from "@/components/reel/AliceReel";
 import type { StoryCaseStudy } from "../types";
 
 const alice: StoryCaseStudy = {
@@ -370,6 +371,7 @@ const alice: StoryCaseStudy = {
       text: "With AI, deciding what a good answer looks like is part of the design work.",
     },
   ],
+  Reel: AliceReel,
 };
 
 export default alice;
