@@ -14,6 +14,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
+import { LeaveReel } from "@/components/LeaveReel";
 import { LoopVideo } from "@/components/LoopVideo";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { SectionDock } from "@/components/SectionDock";
@@ -632,6 +633,13 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* ── Reel: the whole case in about a minute and a half ── */}
+      <section id="reel" className="relative pb-20 md:pb-28">
+        <div className="container-x">
+          <LeaveReel />
         </div>
       </section>
 
