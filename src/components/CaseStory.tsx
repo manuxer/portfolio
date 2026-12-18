@@ -75,6 +75,15 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
         </div>
       </section>
 
+      {/* ── Reel: the whole case in about a minute ── */}
+      {project.Reel && (
+        <section id="reel" className="relative pb-20 md:pb-28">
+          <div className="container-x">
+            <project.Reel project={project} />
+          </div>
+        </section>
+      )}
+
       {/* ── Overview: the problem ── */}
       <section id="overview" className="section section-alt">
         <div className="container-x">

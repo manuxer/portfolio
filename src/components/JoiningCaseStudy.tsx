@@ -13,6 +13,7 @@ import { CountUp } from "@/components/CountUp";
 import { Img } from "@/components/Img";
 import type { LightboxItem } from "@/components/lightbox-context";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
+import { JoiningReel } from "@/components/reel/JoiningReel";
 import { SectionDock } from "@/components/SectionDock";
 import { Heading, NumberedList, SubBlock, SummaryCard, ZoomImage } from "@/components/StoryParts";
 import { WordsReveal } from "@/components/WordsReveal";
@@ -486,6 +487,13 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
               </StaggerItem>
             ))}
           </Stagger>
+        </div>
+      </section>
+
+      {/* ── Reel: the whole case in about a minute ── */}
+      <section id="reel" className="relative pb-20 md:pb-28">
+        <div className="container-x">
+          <JoiningReel />
         </div>
       </section>
 

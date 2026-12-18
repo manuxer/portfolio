@@ -172,6 +172,8 @@ export interface StoryCaseStudy {
   keyFeatures: string[];
   roadmap: { title: string; items: Array<Labelled & { title: string; link?: { to: string; label: string } }> };
   learned: Point[];
+  /** A short reel of the case, shown under the summary. */
+  Reel?: ComponentType<{ project: StoryCaseStudy }>;
 }
 
 /** A case study with its own page component: its copy and layout live in that component. */
