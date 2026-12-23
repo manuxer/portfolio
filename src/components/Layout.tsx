@@ -7,7 +7,7 @@ import { NavProgress } from "@/components/NavProgress";
 import { LightboxProvider } from "@/components/Lightbox";
 import { endIntro, introWillPlay } from "@/lib/intro";
 
-// The first-load logo intro (GSAP) is its own chunk, fetched only when it will play.
+// The first-load intro (GSAP) is its own chunk, fetched only when it will play.
 const Intro = lazy(() =>
   import("@/intro/Intro").catch(() => {
     endIntro();

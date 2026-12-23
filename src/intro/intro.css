@@ -1,69 +1,351 @@
-/* First-load logo intro (Intro.tsx). Page-level states (scroll lock, hidden header
-   logo, pre-paint cover) live inline in index.html so they apply before any script. */
+/* The canvas around the page while the first-load intro designs it. Sizes and positions on the
+   artboard are set by timeline.ts; the 10% margins here are what its ZOOM of 0.8 leaves free. */
 
-.intro {
+:root {
+  --intro-desk: #ebebf0;
+}
+:root[data-theme="dark"] {
+  --intro-desk: #161618;
+}
+
+.intro-desk,
+.intro-front {
+  --blue: #3f69b2;
+  --line: #5b81c1;
+  --red: #db5240;
+  --paper-edge: rgb(0 0 0 / 0.07);
+  --dot: rgb(29 29 31 / 0.17);
   position: fixed;
   inset: 0;
-  z-index: 100; /* above the header (z-50) */
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1;
+}
+
+[data-theme="dark"] :is(.intro-desk, .intro-front) {
+  --paper-edge: rgb(255 255 255 / 0.16);
+  --dot: rgb(255 255 255 / 0.15);
+}
+
+/* Covers the rest of the page; the intro lifts the hero above it. */
+.intro-desk {
+  z-index: 0;
+  background: var(--bg);
+}
+
+.intro-dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--dot) 1px, transparent 1.4px) 50% 50% / 24px 24px var(--intro-desk);
+}
+
+.intro-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  box-shadow:
+    0 0 0 1px var(--paper-edge),
+    0 40px 90px -30px rgb(0 0 0 / calc(0.28 * var(--lift, 1)));
+}
+
+.intro-front {
+  z-index: 2147483000;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.intro-label {
+  position: absolute;
+  left: 10%;
+  bottom: calc(90% + 9px);
+  font-weight: 600;
+  color: var(--line);
+}
+.intro-label span {
+  margin-left: 0.35em;
+  font-weight: 450;
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.intro-toolbar {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  translate: -50% 50%;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--paper-edge),
+    0 10px 30px -10px rgb(0 0 0 / 0.25);
+  color: var(--fg-2);
+}
+.intro-toolbar > span {
   display: grid;
   place-items: center;
-  overflow: hidden;
-  cursor: default;
-  -webkit-tap-highlight-color: transparent;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  transition:
+    background-color 0.16s,
+    color 0.16s;
+}
+.intro-toolbar[data-tool="move"] > [data-name="move"],
+.intro-toolbar[data-tool="frame"] > [data-name="frame"],
+.intro-toolbar[data-tool="text"] > [data-name="text"],
+.intro-toolbar[data-tool="fill"] > [data-name="fill"],
+.intro-toolbar[data-tool="shape"] > [data-name="shape"] {
+  background: var(--blue);
+  color: #fff;
 }
 
-.intro-bg {
+.intro-present {
   position: absolute;
-  inset: 0;
-  background: var(--intro-bg, #000);
+  right: 10%;
+  top: 5%;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding-inline: 14px 16px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Soft brand-coloured light that breathes in behind the logo (painted by backdrop.ts). */
-.intro-ambient {
+.intro-skip {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
+  right: 10%;
+  bottom: 5%;
+  translate: 0 50%;
+  padding-block: 10px;
+  color: var(--fg-2);
+  font-weight: 500;
+  cursor: pointer;
 }
 
-/* The 3D stage fills the overlay; its canvas draws the same backdrop, so only the logo shows. */
-.intro-3d {
+/* On a phone the toolbar moves over to leave room for Skip. */
+@media (max-width: 639px) {
+  .intro-toolbar {
+    left: 10%;
+    translate: 0 50%;
+  }
+}
+
+/* What is selected, with its size under the corner being dragged. */
+.intro-outline {
   position: absolute;
-  inset: 0;
+  visibility: hidden;
+  box-shadow: 0 0 0 1.5px var(--line);
 }
-
-/* Untransformed box the stage is measured against; the stage inside it moves. */
-.intro-frame {
-  position: relative;
-}
-
-.intro-stage {
+.intro-outline > i {
   position: absolute;
-  inset: 0;
-  transform-origin: 0 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--line);
+}
+.intro-outline > i:nth-of-type(1) {
+  left: 0;
+  top: 0;
+}
+.intro-outline > i:nth-of-type(2) {
+  left: 100%;
+  top: 0;
+}
+.intro-outline > i:nth-of-type(3) {
+  left: 0;
+  top: 100%;
+}
+.intro-outline > i:nth-of-type(4) {
+  left: 100%;
+  top: 100%;
+}
+.intro-outline > span {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.intro-outline > span:empty {
+  display: none;
 }
 
-/* Every layer shares the stage box and viewBox, so all parts share one coordinate system. */
-.intro-layer,
-.intro-stage svg {
+.intro-caret {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--line);
+  visibility: hidden;
 }
 
-.intro-canvas {
+/* The gradient handle: a line with the brand colours as stops. */
+.intro-ramp {
   position: absolute;
-  inset: 0;
-  display: block;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18);
+  visibility: hidden;
+}
+.intro-ramp > i {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin: -7.5px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.16),
+    0 2px 6px rgb(0 0 0 / 0.2);
+}
+.intro-ramp > i:nth-of-type(1) {
+  left: 0;
+  background: var(--brand-red);
+}
+.intro-ramp > i:nth-of-type(2) {
+  left: 33.3%;
+  background: var(--brand-yellow);
+}
+.intro-ramp > i:nth-of-type(3) {
+  left: 66.6%;
+  background: var(--brand-green);
+}
+.intro-ramp > i:nth-of-type(4) {
+  left: 100%;
+  background: var(--brand-blue);
+}
+
+.intro-guide {
+  position: absolute;
+  background: var(--red);
+  visibility: hidden;
+}
+.intro-gap {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 650;
+  visibility: hidden;
+}
+
+/* The edges of the three sweeps that draw the avatar; the mask is his own picture. */
+.intro-scan {
+  --edge: linear-gradient(#5b81c1, #5b81c1);
+  background: var(--edge), var(--edge), var(--edge);
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  background-position: 0 -9px;
+  mask: right bottom / contain no-repeat;
+  opacity: 0.85;
   pointer-events: none;
-  /* Invisible through the warm-up but not 0, so the page already composites it (a first
-     composite can stall); Act 1 fades it in. */
-  opacity: 0.001;
 }
 
-.intro-flat {
+.intro-bar {
+  position: absolute;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fg) 13%, transparent);
+  transform-origin: 0 50%;
+}
+
+.intro-cursor {
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  visibility: hidden;
+}
+.intro-cursor svg {
+  display: block;
+  overflow: visible;
+  fill: var(--blue);
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.28));
+  transition: fill 0.25s;
+}
+.intro-tag {
+  position: absolute;
+  left: 20px;
+  top: 23px;
+  display: grid;
+  overflow: hidden;
+  border-radius: 5px 13px 13px 13px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px -2px rgb(0 0 0 / 0.25);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+.intro-tag > span {
+  grid-area: 1 / 1;
+  padding: 6.5px 10px;
+  text-align: center;
+  transition: transform 0.35s var(--ease-spring);
+}
+.intro-tag > span:last-child,
+[data-who="you"] .intro-tag > span:first-child {
+  transform: translateY(-110%);
+}
+[data-who="you"] .intro-tag > span:last-child {
+  transform: none;
+}
+[data-who="you"] .intro-tag {
+  background: var(--brand-yellow);
+  color: #1d1d1f;
+}
+[data-who="you"] svg {
+  fill: var(--brand-yellow);
+  stroke: #1d1d1f;
+}
+.intro-ring {
+  position: absolute;
+  left: 3px;
+  top: 2px;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
   opacity: 0;
+}
+
+/* The name is typed in the text colour first; --painted (0 to 100) is how far the gradient has come. */
+html.intro-active [data-intro="title"] .text-gradient-brand {
+  --plain: linear-gradient(
+    90deg,
+    transparent calc(var(--painted, 100) * 1%),
+    var(--fg) calc(var(--painted, 100) * 1% + 4%)
+  );
+  background-image: var(--plain), linear-gradient(100deg, var(--g1), var(--g2) 30%, var(--g3) 60%, var(--g4) 85%, var(--g1));
+  background-size:
+    100% 100%,
+    220% 100%;
 }

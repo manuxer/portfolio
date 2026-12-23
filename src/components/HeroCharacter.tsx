@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import {
   motion,
   useMotionTemplate,
@@ -8,7 +8,6 @@ import {
   type MotionValue,
 } from "motion/react";
 import character from "@/assets/hero-character.webp?w=1100&format=webp&quality=86&imagetools";
-import { enterOpacity, INTRO_PAGE, takeIntroCadence, useIntroHold } from "@/lib/intro";
 
 const tiltSpring = { stiffness: 150, damping: 20, mass: 0.7 };
 
@@ -16,13 +15,12 @@ const tiltSpring = { stiffness: 150, damping: 20, mass: 0.7 };
  * TEMPORARY (trial build): the 3D character beside the hero text, standing in
  * front of a frosted-glass slab. Pointer movement tilts the scene in depth and
  * slides a gloss highlight across the character (masked to its silhouette).
- * To remove: delete <HeroCharacter /> in pages/Home.tsx, this file and
- * assets/hero-character.webp.
+ * On the first load the intro draws the character in (`staged`), so there is no entrance then.
+ * To remove: delete <HeroCharacter /> in pages/Home.tsx, this file, the hero-character
+ * pictures in assets, and the avatar's part of src/intro/timeline.ts.
  */
-export function HeroCharacter({ opacity }: { opacity: MotionValue<number> }) {
+export function HeroCharacter({ opacity, staged }: { opacity: MotionValue<number>; staged: boolean }) {
   const reduced = useReducedMotion();
-  const held = useIntroHold();
-  const afterIntro = useRef(takeIntroCadence()).current;
   const rotateX = useSpring(0, tiltSpring);
   const rotateY = useSpring(0, tiltSpring);
   const gx = useMotionValue(28);
@@ -71,17 +69,18 @@ export function HeroCharacter({ opacity }: { opacity: MotionValue<number> }) {
           <motion.div
             className="relative h-full w-full [transform-style:preserve-3d]"
             style={{ rotateX, rotateY }}
-            initial={{ opacity: enterOpacity, y: afterIntro ? INTRO_PAGE.rise : 48 }}
-            animate={held ? undefined : { opacity: 1, y: 0 }}
+            initial={staged ? false : { opacity: 0, y: 48 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 90, damping: 20, delay: 0.35 }}
           >
             {/* Frosted-glass slab behind the character; its base runs past the fold. */}
             <div
+              data-intro="glass"
               className="glass glass-rim absolute -bottom-12 left-[10%] right-0 top-[30%] rounded-[44px] [transform:translateZ(-60px)]"
               style={{ ["--glass-blur" as string]: "28px" }}
             />
             {/* The character, in front of the glass. */}
-            <div className="absolute inset-0 [transform:translateZ(50px)]">
+            <div data-intro="avatar" className="absolute inset-0 [transform:translateZ(50px)]">
               <img
                 src={character}
                 alt=""

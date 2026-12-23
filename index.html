@@ -51,14 +51,13 @@
       })();
     </script>
 
-    <!-- First-load logo intro (src/intro): decide before first paint, cover the page
-         until the intro takes over. Without JavaScript none of this applies. -->
+    <!-- First-load intro (src/intro): decide before first paint, and cover the page until the
+         intro takes over. Without JavaScript none of this applies. -->
     <style>
       html.intro-pending,
       html.intro-active {
         overflow: hidden;
         scrollbar-gutter: stable; /* no layout shift when scrolling unlocks */
-        background: #fbfbfd; /* the gutter matches the stage */
       }
       html.intro-pending::after {
         content: "";
@@ -67,13 +66,12 @@
         z-index: 2147483000;
         background: #fbfbfd;
       }
+      html.intro-pending[data-theme="dark"]::after {
+        background: #000;
+      }
       html.intro-pending .site-nav,
       html.intro-active .site-nav {
         opacity: 0;
-      }
-      html.intro-pending .site-logo,
-      html.intro-active .site-logo {
-        visibility: hidden;
       }
     </style>
     <script>
@@ -82,9 +80,11 @@
         try {
           var base = "%BASE_URL%".replace(/\/$/, "");
           var path = location.pathname.replace(/\/(index\.html)?$/, "");
-          // Landing page only, once per session; ?intro replays it on any visit (for review).
-          var replay = /[?&]intro\b/.test(location.search);
+          // Landing page only, once per session. ?intro replays it on any visit (for review), and
+          // embedded previews (npm run build:embed) play it on every load.
+          var replay = base === "." || /[?&]intro\b/.test(location.search);
           if (!replay && (path !== base || sessionStorage.getItem("manuxer:intro"))) return;
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           root.classList.add("intro-pending");
           // If the intro never takes over (slow network, failed script), show the page.
           setTimeout(function () {
