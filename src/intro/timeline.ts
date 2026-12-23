@@ -9,7 +9,7 @@ const ZOOM = 0.8;
 const PACE = 1.12;
 /** How long to wait for the web font, in milliseconds, before measuring the headline without it. */
 const FONT_WAIT = 700;
-/** If frames take longer than this on average, in milliseconds, go straight to the page. */
+/** If most frames take longer than this, in milliseconds, go straight to the page. */
 const SLOW_FRAME = 70;
 
 interface Point {
@@ -459,19 +459,16 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
   };
 
   /** On a computer that can't keep up, a slow-motion intro would only be in the way. */
-  let last = 0;
+  let last = performance.now();
   let frames = 0;
-  let spent = 0;
+  let slow = 0;
   const watch = () => {
     const now = performance.now();
-    const gap = now - last;
+    if (now - last > SLOW_FRAME) slow++;
     last = now;
-    if (gap > 1000) return; // the first frame, or back from another tab
-    spent += gap;
     if (++frames < 15) return;
-    if (spent / frames > SLOW_FRAME) return end();
-    frames = 0;
-    spent = 0;
+    if (slow > frames / 2) return end(); // a single stall, or a visit to another tab, doesn't count
+    frames = slow = 0;
   };
   gsap.ticker.add(watch);
 
