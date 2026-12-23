@@ -44,6 +44,7 @@ function Hero() {
     >
       <Aurora />
       <div className="aurora-fade" aria-hidden="true" />
+      {/* TEMPORARY: character render; remove this line to take it out. */}
       <HeroCharacter opacity={opacity} staged={staged} />
 
       {/* Desktop: text on the left, character on the right. */}

@@ -28,16 +28,15 @@
     <script>
       (function () {
         var root = document.documentElement;
-        // A host page (e.g. a preview wrapper) may inject body{background:#fff;color:#000;…} and
-        // img{max-width:100%}, which beat the site's layered styles; drop them so its own apply.
+        // A host page (e.g. a preview wrapper) may inject body{background:#fff;color:#000;…},
+        // which beats the site's layered styles; drop that rule so the site's own theme applies.
         try {
           for (var s = 0; s < document.styleSheets.length; s++) {
             var sheet = document.styleSheets[s];
             if (!sheet.ownerNode || sheet.ownerNode.tagName !== "STYLE") continue;
             for (var r = sheet.cssRules.length - 1; r >= 0; r--) {
               var rule = sheet.cssRules[r];
-              var body = rule.selectorText === "body" && /background:\s*(#fff|rgb\(255, 255, 255\))/.test(rule.cssText);
-              if (body || (rule.selectorText === "img" && rule.style.maxWidth)) sheet.deleteRule(r);
+              if (rule.selectorText === "body" && /background:\s*(#fff|rgb\(255, 255, 255\))/.test(rule.cssText)) sheet.deleteRule(r);
             }
           }
         } catch (e) {}

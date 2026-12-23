@@ -252,6 +252,18 @@
   visibility: hidden;
 }
 
+/* The edges of the three sweeps that draw the avatar; the mask is his own picture. */
+.intro-scan {
+  --edge: linear-gradient(#5b81c1, #5b81c1);
+  background: var(--edge), var(--edge), var(--edge);
+  background-repeat: no-repeat;
+  background-size: 100% 4px;
+  background-position: 0 -9px;
+  mask: right bottom / contain no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
 .intro-bar {
   position: absolute;
   border-radius: 999px;

@@ -788,43 +788,6 @@
     background: linear-gradient(to bottom, transparent, var(--bg));
   }
 
-  /* The hero avatar: a frame with the render's proportions, fitted to the bottom right. The
-     drawing and the shadow reach past it, leaving room for a wave and for the blur. */
-  .hero-avatar {
-    position: absolute;
-    inset: 0;
-    container-type: size;
-  }
-  .hero-avatar-frame {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: min(100cqw, 100cqh * 1225 / 1284);
-    aspect-ratio: 1225 / 1284;
-  }
-  .hero-avatar-frame > * {
-    position: absolute;
-    max-width: none;
-  }
-  .hero-avatar-still {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55));
-  }
-  .hero-avatar-live {
-    left: calc(-110 / 1225 * 100%);
-    bottom: 0;
-    width: calc(1351 / 1225 * 100%);
-    height: calc(1324 / 1284 * 100%);
-  }
-  .hero-avatar-shadow {
-    left: calc(-140 / 1225 * 100%);
-    bottom: 0;
-    width: calc(1505 / 1225 * 100%);
-    height: calc(1424 / 1284 * 100%);
-  }
-
   /* Rotating brand glow behind the contact panel (Siri-style halo). */
   .halo {
     position: absolute;

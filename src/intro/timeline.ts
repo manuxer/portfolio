@@ -1,6 +1,6 @@
 import gsap from "gsap";
-import { whenAvatarReady } from "@/components/avatar/stage";
-import type { AvatarHandle } from "@/components/avatar/start";
+import clayModel from "@/assets/hero-character-clay.webp";
+import lineDrawing from "@/assets/hero-character-lines.webp";
 import { INTRO_SESSION_KEY } from "@/lib/intro";
 
 /** The page's size on the canvas while it is being designed. intro.css leaves the same margins. */
@@ -42,6 +42,27 @@ function characterEdges(title: HTMLElement) {
   return edges;
 }
 
+/** A copy of the avatar in the same place, or another picture of him, which then has no shadow. */
+function copyOf(figure: HTMLElement, src?: string) {
+  const copy = document.createElement("div");
+  copy.className = figure.className;
+  const picture = figure.querySelector("img")!.cloneNode() as HTMLImageElement;
+  if (src) {
+    picture.src = src;
+    picture.style.filter = "none";
+  }
+  copy.append(picture);
+  return copy;
+}
+
+/** Thin lines that ride on the edge of each sweep, only where he is. */
+function scanOf(figure: HTMLElement) {
+  const scan = document.createElement("div");
+  scan.className = `intro-scan ${figure.className}`;
+  scan.style.maskImage = `url("${figure.querySelector("img")!.src}")`;
+  return scan;
+}
+
 /**
  * Plays the intro on the real hero, inside `ui`, the canvas around it (Intro.tsx). Calls `onEnd`
  * when the page is the visitor's. Returns a cleanup that puts everything back the way it was.
@@ -68,19 +89,39 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
   const hand: Point = { x: W * 0.62, y: H + 60 };
   /** Where the visitor's own pointer is, once it has moved. */
   let pointer: Point | null = null;
-  let avatar: AvatarHandle | null = null;
   let timeline: gsap.core.Timeline | null = null;
   let skipped = false;
-  let stopWaiting = () => {};
   let over = false;
 
-  /** How far down the avatar has been drawn, in lines, clay and colour (1.1 is all of him). */
+  // The avatar, on screens wide enough for him. While he is drawn there is a line drawing and a clay
+  // model of him too, and a copy underneath whose only visible part is his shadow.
+  const figure = hero.querySelector<HTMLElement>('[data-intro="avatar"]');
+  const extra = figure?.getClientRects().length
+    ? {
+        shadow: copyOf(figure),
+        lines: copyOf(figure, lineDrawing),
+        clay: copyOf(figure, clayModel),
+        scan: scanOf(figure),
+      }
+    : null;
+  if (figure && extra) {
+    figure.before(extra.shadow, extra.lines, extra.clay);
+    figure.after(extra.scan);
+    figure.querySelector("img")!.style.filter = "none";
+  }
+  /** How far down each of the three has come, 0 to 1. */
   const sweep = { lines: 0, clay: 0, colour: 0 };
-  const figure = hero.querySelector<HTMLElement>(".hero-avatar-frame")!;
   const drawAvatar = () => {
-    if (avatar) avatar.behaviour.reveal = sweep.colour < 1.1 ? [sweep.lines, sweep.clay, sweep.colour] : null;
-    // Until he is ready to move, his still image arrives the same way, without the drawing stages.
-    figure.style.clipPath = avatar || sweep.colour >= 1.1 ? "" : `inset(-10% -20% ${100 - sweep.colour * 100}% -20%)`;
+    if (!figure || !extra) return;
+    const { offsetWidth: w, offsetHeight: h } = figure;
+    const { naturalWidth, naturalHeight } = figure.querySelector("img")!;
+    // The picture sits at the bottom of its box; the sweeps run over the picture.
+    const tall = Math.min(h, (w * naturalHeight) / (naturalWidth || Infinity)) || h;
+    const [line, model, colour] = [sweep.lines, sweep.clay, sweep.colour].map((p) => h - tall + tall * p);
+    extra.lines.style.clipPath = `inset(${model}px 0 ${h - line}px 0)`;
+    extra.clay.style.clipPath = `inset(${colour}px 0 ${h - model}px 0)`;
+    figure.style.clipPath = `inset(0 0 ${h - colour}px 0)`;
+    extra.scan.style.backgroundPosition = [line, model, colour].map((y) => `0 ${y > h - tall ? y - 2 : -9}px`).join();
   };
 
   const ctx = gsap.context(() => {
@@ -106,9 +147,8 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
     const name = title.querySelector<HTMLElement>("span")!;
     const lines = [...piece("lead").children] as HTMLElement[];
     const [work, touch] = [...piece("buttons").children] as HTMLElement[];
-    const glass = piece("glass");
-    const hasAvatar = glass.getClientRects().length > 0; // hidden on narrower screens
-    const glassFull = onCanvas(glass.getBoundingClientRect());
+    const glass = hero.querySelector<HTMLElement>('[data-intro="glass"]');
+    const glassFull = glass && extra ? onCanvas(glass.getBoundingClientRect()) : null;
     gsap.set([work, touch], { transition: "none" });
 
     const board: Box = { x: (W * (1 - ZOOM)) / 2, y: (H * (1 - ZOOM)) / 2, w: W * ZOOM, h: H * ZOOM };
@@ -153,25 +193,16 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
     gsap.set([work, touch], { visibility: "hidden", color: "transparent" });
     gsap.set(work, { borderRadius: 4 });
     part("size").textContent = `${Math.round(W)} × ${Math.round(H)}`;
-    if (hasAvatar) {
+    if (extra) {
       gsap.set(glass, { visibility: "hidden" });
-      gsap.set(piece("shadow"), { opacity: 0 });
+      gsap.set(extra.shadow, { opacity: 0 });
       drawAvatar();
-      stopWaiting = whenAvatarReady((ready) => {
-        avatar = ready;
-        avatar.behaviour.led = true;
-        drawAvatar();
-        avatar.draw();
-      });
     }
 
     // ── Things the cursor can do ──
     const tl = gsap.timeline();
     timeline = tl;
-    const follow = () => {
-      gsap.set(cursor, { x: hand.x, y: hand.y });
-      avatar?.behaviour.look(hand.x, hand.y, performance.now());
-    };
+    const follow = () => gsap.set(cursor, { x: hand.x, y: hand.y });
     const select = ({ x, y, w, h }: Box, size = "") => {
       Object.assign(outline.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
       badge.textContent = size;
@@ -277,7 +308,7 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
 
     // ── The avatar, in front of a sheet of glass ──
     let t = 2.5;
-    if (hasAvatar) {
+    if (extra && glassFull) {
       const glassBox: Box = { ...glassFull, h: board.y + board.h - glassFull.y }; // it runs on past the fold
       go(glassBox, t, 0.34);
       tool("shape", t + 0.18);
@@ -285,10 +316,10 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
       drag(glassBox, t + 0.36, 0.34, (x, y) => gsap.set(glass, { clipPath: cut(x, (y * glassBox.h) / glassFull.h) }));
       tl.to(glass, { clipPath: "inset(-12% -12% -12% -12%)", duration: 0.2 }, t + 0.71);
       hide(["outline"], t + 0.82);
-      tl.to(sweep, { lines: 1.1, duration: 0.8, ease: "power1.inOut", onUpdate: drawAvatar }, t + 0.54)
-        .to(sweep, { clay: 1.1, duration: 0.7, ease: "power1.inOut", onUpdate: drawAvatar }, t + 0.98)
-        .to(sweep, { colour: 1.1, duration: 0.7, ease: "power1.inOut", onUpdate: drawAvatar }, t + 1.32)
-        .to(piece("shadow"), { opacity: 1, duration: 0.5 }, t + 1.6);
+      tl.to(sweep, { lines: 1, duration: 0.8, ease: "power1.inOut", onUpdate: drawAvatar }, t + 0.54)
+        .to(sweep, { clay: 1, duration: 0.7, ease: "power1.inOut", onUpdate: drawAvatar }, t + 0.98)
+        .to(sweep, { colour: 1, duration: 0.7, ease: "power1.inOut", onUpdate: drawAvatar }, t + 1.32)
+        .to(extra.shadow, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, t + 1.7);
       t += 0.74;
     }
 
@@ -377,7 +408,6 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
       )
       .fromTo(logos, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, "present+=.62")
       .to(piece("cue"), { opacity: 1, duration: 0.5 }, "present+=.8")
-      .call(() => avatar?.behaviour.hello(performance.now()), undefined, "present+=.62")
       .call(handOver, undefined, "present+=.34")
       .set(front, { pointerEvents: "none" }, "present+=.9")
       .call(end, undefined, "present+=1.45")
@@ -410,11 +440,6 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
     cleanup();
     ui.hidden = true; // React removes it a moment later
     onEnd();
-    if (!avatar) return;
-    const now = performance.now();
-    if (pointer) avatar.behaviour.look(pointer.x, pointer.y, now);
-    else avatar.behaviour.rest();
-    avatar.behaviour.hello(now); // unless he is already waving
   };
 
   /** Runs through what is left to design in a moment, then presents it. */
@@ -467,16 +492,14 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
   function cleanup() {
     gsap.ticker.remove(watch);
     listeners.abort();
-    stopWaiting();
     ctx.revert();
     // Whatever the timeline changed along the way goes too, so the page keeps no trace of it.
     const touched = [hero, piece("title"), piece("title").children, piece("lead").children, piece("buttons").children];
-    gsap.set([...touched, piece("cue"), piece("shadow"), light, logos, nav, figure, root], { clearProps: "all" });
-    gsap.set(piece("glass"), { clearProps: "visibility,clipPath" }); // its position belongs to HeroCharacter
-    if (avatar) {
-      avatar.behaviour.led = false;
-      avatar.behaviour.reveal = null;
-    }
+    gsap.set([...touched, piece("cue"), light, logos, nav, root], { clearProps: "all" });
+    if (!figure || !extra) return;
+    gsap.set(piece("glass"), { clearProps: "visibility,clipPath" }); // the rest belongs to HeroCharacter
+    figure.style.clipPath = figure.querySelector("img")!.style.filter = "";
+    Object.values(extra).forEach((copy) => copy.remove());
   }
 
   window.scrollTo(0, 0);

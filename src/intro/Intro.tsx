@@ -3,9 +3,9 @@
  *
  * On a blank canvas, a cursor called Manu draws an artboard the size of the visitor's window, types
  * the headline, drags the brand gradient across the name, draws a button and duplicates it, and
- * sketches the avatar, who goes from line drawing to clay to full colour and starts watching the
- * cursor. A click on Present zooms the artboard up until it is the page. The cursor's label turns
- * into "You", it flies to the visitor's own pointer, and the avatar follows it there and waves.
+ * draws the avatar, who goes from line drawing to clay to full colour. A click on Present zooms the
+ * artboard up until it is the page. The cursor's label turns into "You" and it flies to the
+ * visitor's own pointer.
  *
  * The artboard is the real hero, scaled down, so there is nothing to swap at the end. This file is
  * the canvas around it; timeline.ts moves everything. See README.md.
