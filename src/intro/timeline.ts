@@ -489,14 +489,20 @@ export function playIntro(ui: HTMLElement, onEnd: () => void) {
   function cleanup() {
     gsap.ticker.remove(watch);
     listeners.abort();
+    // Resetting a style must not set off the element's own transition: the button labels would blink.
+    const still = [hero, nav].filter((el) => el !== null);
+    still.forEach((el) => el.classList.add("intro-still"));
     ctx.revert();
     // Whatever the timeline changed along the way goes too, so the page keeps no trace of it.
     const touched = [hero, piece("title"), piece("title").children, piece("lead").children, piece("buttons").children];
     gsap.set([...touched, piece("cue"), light, logos, nav, root], { clearProps: "all" });
-    if (!figure || !extra) return;
-    gsap.set(piece("glass"), { clearProps: "visibility,clipPath" }); // the rest belongs to HeroCharacter
-    figure.style.clipPath = figure.querySelector("img")!.style.filter = "";
-    Object.values(extra).forEach((copy) => copy.remove());
+    if (figure && extra) {
+      gsap.set(piece("glass"), { clearProps: "visibility,clipPath" }); // the rest belongs to HeroCharacter
+      figure.style.clipPath = figure.querySelector("img")!.style.filter = "";
+      Object.values(extra).forEach((copy) => copy.remove());
+    }
+    void root.offsetWidth; // applies all of that before transitions are back on
+    still.forEach((el) => el.classList.remove("intro-still"));
   }
 
   window.scrollTo(0, 0);

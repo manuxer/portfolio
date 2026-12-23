@@ -8,6 +8,12 @@
   --intro-desk: #161618;
 }
 
+/* On the hero and the header while the intro resets what it changed on them. */
+.intro-still,
+.intro-still * {
+  transition: none !important;
+}
+
 .intro-desk,
 .intro-front {
   --blue: #3f69b2;
