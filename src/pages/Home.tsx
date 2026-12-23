@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Ambient, Aurora } from "@/components/Aurora";
@@ -13,8 +13,14 @@ import { WordsReveal } from "@/components/WordsReveal";
 import { featured } from "@/data/projects";
 import { useTilt } from "@/hooks/useTilt";
 import { useTitle } from "@/hooks/useTitle";
-import { INTRO_PAGE, markIntroCadenceUsed, takeIntroCadence } from "@/lib/intro";
+import { heroIsStaged, markHeroShown } from "@/lib/intro";
 import { MAILTO } from "@/lib/site";
+
+const headline = "t-display whitespace-nowrap lg:!text-[clamp(3.4rem,1rem+6.4vw,7.5rem)]";
+const name = "text-gradient-brand pr-[0.05em]";
+
+/** Stands in for Reveal when the first-load intro brings the content in itself. */
+const InPlace = ({ children }: { children: ReactNode }) => <div>{children}</div>;
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -24,39 +30,50 @@ function Hero() {
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
   const opacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
-  // After the first-load intro the hero rises in on the intro's quicker cadence (known before
-  // mount, so start positions use it too): headline → subtext → CTA → rest. Only the first time.
-  const afterIntro = useRef(takeIntroCadence()).current;
-  useEffect(markIntroCadenceUsed, []);
-  const { rise, stagger } = INTRO_PAGE;
+  // On the first load the intro designs this section in front of the visitor (src/intro finds the
+  // pieces by their data-intro names), so it renders finished. After that it has its own entrance.
+  const staged = useRef(heroIsStaged()).current;
+  useEffect(markHeroShown, []);
+  const Enter = staged ? InPlace : Reveal;
 
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32">
+    <section
+      ref={ref}
+      data-intro="hero"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32"
+    >
       <Aurora />
       <div className="aurora-fade" aria-hidden="true" />
-      {/* TEMPORARY: character render; remove this line to take it out. */}
-      <HeroCharacter opacity={opacity} />
+      <HeroCharacter opacity={opacity} staged={staged} />
 
       {/* Desktop: text on the left, character on the right. */}
       <motion.div style={{ y, scale, opacity }} className="container-x relative z-10 text-center lg:text-left">
         <div className="lg:max-w-[52%]">
-          <WordsReveal
-            as="h1"
-            // One line; a touch smaller on desktop so it fits beside the character.
-            className="t-display whitespace-nowrap lg:!text-[clamp(3.4rem,1rem+6.4vw,7.5rem)]"
-            delay={afterIntro ? 0 : 0.15}
-            stagger={afterIntro ? stagger : 0.09}
-            rise={afterIntro ? rise : undefined}
-            text={[{ text: "I am" }, { text: "Manu", className: "text-gradient-brand pr-[0.05em]" }]}
-          />
-          <Reveal delay={afterIntro ? stagger * 2 : 0.55} y={afterIntro ? rise : undefined}>
-            <p className="t-lead mx-auto mt-6 max-w-[30ch] md:mt-8 lg:mx-0 lg:max-w-none">
+          {/* One line; a touch smaller on desktop so it fits beside the character. */}
+          {staged ? (
+            <h1 className={headline} data-intro="title">
+              I am <span className={`inline-block ${name}`}>Manu</span>
+            </h1>
+          ) : (
+            <WordsReveal
+              as="h1"
+              className={headline}
+              delay={0.15}
+              stagger={0.09}
+              text={[{ text: "I am" }, { text: "Manu", className: name }]}
+            />
+          )}
+          <Enter delay={0.55}>
+            <p className="t-lead mx-auto mt-6 max-w-[30ch] md:mt-8 lg:mx-0 lg:max-w-none" data-intro="lead">
               <span className="block text-fg">Product designer</span>
               <span className="mt-1 block">Designing systems that simplify human complexity</span>
             </p>
-          </Reveal>
-          <Reveal delay={afterIntro ? stagger * 3 : 0.7} y={afterIntro ? rise : undefined}>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-12 lg:justify-start">
+          </Enter>
+          <Enter delay={0.7}>
+            <div
+              className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-12 lg:justify-start"
+              data-intro="buttons"
+            >
               <ButtonLink to="/projects" size="lg">
                 View work <ArrowRight size={18} className="nudge-x" />
               </ButtonLink>
@@ -64,25 +81,27 @@ function Hero() {
                 Get in touch
               </ButtonAnchor>
             </div>
-          </Reveal>
-          <Reveal delay={afterIntro ? stagger * 4 : 0.82} y={afterIntro ? rise : undefined} blur={false}>
+          </Enter>
+          <Enter delay={0.82} blur={false}>
             <LogoCarousel className="mt-12 md:mt-14" />
-          </Reveal>
+          </Enter>
         </div>
       </motion.div>
 
-      <motion.button
-        type="button"
-        onClick={() => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" })}
-        style={{ opacity: cueOpacity }}
-        initial={{ y: -6 }}
-        animate={{ y: 4 }}
-        transition={{ duration: 1.6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-        className="glass glass-soft absolute bottom-8 left-1/2 z-10 -ml-5 grid h-10 w-10 place-items-center rounded-full text-fg-2"
-        aria-label="Scroll to featured projects"
-      >
-        <ChevronDown size={18} />
-      </motion.button>
+      <div className="absolute bottom-8 left-1/2 z-10 -ml-5" data-intro="cue">
+        <motion.button
+          type="button"
+          onClick={() => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" })}
+          style={{ opacity: cueOpacity }}
+          initial={{ y: -6 }}
+          animate={{ y: 4 }}
+          transition={{ duration: 1.6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+          className="glass glass-soft grid h-10 w-10 place-items-center rounded-full text-fg-2"
+          aria-label="Scroll to featured projects"
+        >
+          <ChevronDown size={18} />
+        </motion.button>
+      </div>
     </section>
   );
 }

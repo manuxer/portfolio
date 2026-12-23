@@ -3,7 +3,7 @@
 A rebuild of [manuxer.com](https://manuxer.com) (source: `manuxer/manuxer`) with the same pages, content, and
 assets, redesigned around Apple-style motion and a glass material system.
 
-**Stack:** Vite 7 · React 19 · TypeScript · Tailwind CSS 4 · Motion 12 · React Router 7 · vite-imagetools
+**Stack:** Vite 7 · React 19 · TypeScript · Tailwind CSS 4 · Motion 12 · React Router 7 · vite-imagetools · GSAP (intro)
 
 ## Structure
 
@@ -23,12 +23,18 @@ src/
   assets/            original images, untouched
   data/              project list + one module per case study (lazy-loaded)
   components/        Navbar, ProjectCard, Lightbox, Gallery, SectionDock, Aurora, …
+    avatar/          the interactive avatar on the home page (see its README)
+  intro/             the first-load intro (see its README)
   pages/             route modules
   styles/index.css   design tokens, glass material, view-transition choreography
 ```
 
 ## Motion & material
 
+- **First-load intro.** Once per session, the home page gets designed in front of the visitor on a blank
+  canvas: headline, colour, avatar, buttons, then Present. Add `?intro` to the address to replay it.
+- **Avatar.** He waves on load, looks at the pointer wherever it goes, and rests after five seconds without
+  movement.
 - **Shared-element transitions.** A project card's image morphs into the case-study hero, using the
   View Transitions API through React Router's `viewTransition` links.
 - **Glass.** Backdrop blur + saturation, a specular rim, and a pointer-tracked sheen (`.glass`, `.glass-rim`,

@@ -1,103 +1,108 @@
-import { useRef, type PointerEvent } from "react";
-import {
-  motion,
-  useMotionTemplate,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  type MotionValue,
-} from "motion/react";
-import character from "@/assets/hero-character.webp?w=1100&format=webp&quality=86&imagetools";
-import { enterOpacity, INTRO_PAGE, takeIntroCadence, useIntroHold } from "@/lib/intro";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useSpring, type MotionValue } from "motion/react";
+import rest from "@/assets/hero/avatar-rest.webp?w=1225&format=webp&quality=86&imagetools";
+import shadow from "@/assets/hero/avatar-shadow.webp";
+import { setAvatar } from "@/components/avatar/stage";
+import { cn } from "@/lib/cn";
+import { introIsOn } from "@/lib/intro";
 
-const tiltSpring = { stiffness: 150, damping: 20, mass: 0.7 };
+const drift = { stiffness: 60, damping: 20 };
 
 /**
- * TEMPORARY (trial build): the 3D character beside the hero text, standing in
- * front of a frosted-glass slab. Pointer movement tilts the scene in depth and
- * slides a gloss highlight across the character (masked to its silhouette).
- * To remove: delete <HeroCharacter /> in pages/Home.tsx, this file and
- * assets/hero-character.webp.
+ * The avatar beside the hero text, in front of a frosted-glass slab. He looks at the pointer
+ * wherever it goes, waves when the page loads, then rests with his hands down (see
+ * components/avatar). A still of the resting pose shows until he is ready, and stays for
+ * visitors who prefer reduced motion or have no WebGL.
  */
-export function HeroCharacter({ opacity }: { opacity: MotionValue<number> }) {
+export function HeroCharacter({ opacity, staged }: { opacity: MotionValue<number>; staged: boolean }) {
   const reduced = useReducedMotion();
-  const held = useIntroHold();
-  const afterIntro = useRef(takeIntroCadence()).current;
-  const rotateX = useSpring(0, tiltSpring);
-  const rotateY = useSpring(0, tiltSpring);
-  const gx = useMotionValue(28);
-  const gy = useMotionValue(22);
-  const gloss = useMotionTemplate`radial-gradient(60% 45% at ${gx}% ${gy}%, rgb(255 255 255 / 0.5), transparent 70%), linear-gradient(118deg, transparent 38%, rgb(255 255 255 / 0.22) 48%, transparent 58%)`;
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [live, setLive] = useState(false);
+  const x = useSpring(0, drift);
+  const y = useSpring(0, drift);
 
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduced || event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width;
-    const py = (event.clientY - rect.top) / rect.height;
-    rotateY.set((px - 0.5) * 10);
-    rotateX.set((0.5 - py) * 6);
-    gx.set(px * 100);
-    gy.set(py * 100);
-  };
-  const onPointerLeave = () => {
-    rotateX.set(0);
-    rotateY.set(0);
-  };
+  useEffect(() => {
+    if (reduced) return;
+    // Only drawn beside the text on wide screens, so only loaded there.
+    const wide = matchMedia("(min-width: 1024px)");
+    const stop = new AbortController();
+    let dispose = () => {};
+    let started = false;
+    const begin = async () => {
+      if (started || !wide.matches || !canvas.current) return;
+      started = true;
+      try {
+        const { startAvatar } = await import("@/components/avatar/start");
+        const avatar = await startAvatar(canvas.current, stop.signal, () => {
+          setAvatar(null);
+          setLive(false);
+        });
+        if (!avatar) return;
+        dispose = avatar.dispose;
+        if (stop.signal.aborted) return dispose();
+        setAvatar(avatar);
+        setLive(true);
+        // The first-load intro decides when he waves; without it, he does once he has risen into place.
+        if (!introIsOn()) avatar.behaviour.hello(performance.now() + 500);
+      } catch {
+        // The still image stays.
+      }
+    };
+    void begin();
+    wide.addEventListener("change", begin, { signal: stop.signal });
+    return () => {
+      stop.abort();
+      dispose();
+      setAvatar(null);
+      setLive(false);
+    };
+  }, [reduced]);
 
-  const mask = {
-    WebkitMaskImage: `url(${character})`,
-    maskImage: `url(${character})`,
-    WebkitMaskSize: "contain",
-    maskSize: "contain",
-    WebkitMaskRepeat: "no-repeat",
-    maskRepeat: "no-repeat",
-    WebkitMaskPosition: "right bottom",
-    maskPosition: "right bottom",
-  } as const;
+  // The glass behind him leans away from the pointer a little, for depth.
+  useEffect(() => {
+    if (reduced) return;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      x.set((event.clientX / innerWidth - 0.5) * -18);
+      y.set((event.clientY / innerHeight - 0.5) * -10);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduced, x, y]);
 
   return (
     // Fills the hero from below the nav down to the fold, on the right of the text.
-    <motion.div
-      aria-hidden="true"
-      style={{ opacity }}
-      className="pointer-events-none absolute inset-0 hidden lg:block"
-    >
+    <motion.div aria-hidden="true" style={{ opacity }} className="pointer-events-none absolute inset-0 hidden lg:block">
       <div className="container-x relative h-full">
-        <div
-          onPointerMove={onPointerMove}
-          onPointerLeave={onPointerLeave}
-          className="pointer-events-auto absolute bottom-0 right-0 top-[88px] w-[50%] [perspective:1400px]"
+        <motion.div
+          className="absolute bottom-0 right-0 top-[88px] w-[50%]"
+          data-intro="avatar"
+          initial={staged ? false : { opacity: 0, y: 48 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: "spring", stiffness: 90, damping: 20, delay: 0.35 }}
         >
+          {/* Frosted-glass slab behind him; its base runs past the fold. */}
           <motion.div
-            className="relative h-full w-full [transform-style:preserve-3d]"
-            style={{ rotateX, rotateY }}
-            initial={{ opacity: enterOpacity, y: afterIntro ? INTRO_PAGE.rise : 48 }}
-            animate={held ? undefined : { opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 90, damping: 20, delay: 0.35 }}
-          >
-            {/* Frosted-glass slab behind the character; its base runs past the fold. */}
-            <div
-              className="glass glass-rim absolute -bottom-12 left-[10%] right-0 top-[30%] rounded-[44px] [transform:translateZ(-60px)]"
-              style={{ ["--glass-blur" as string]: "28px" }}
-            />
-            {/* The character, in front of the glass. */}
-            <div className="absolute inset-0 [transform:translateZ(50px)]">
+            className="glass glass-rim absolute -bottom-12 left-[10%] right-0 top-[30%] rounded-[44px]"
+            data-intro="glass"
+            style={{ x, y, ["--glass-blur" as string]: "28px" }}
+          />
+          <div className="hero-avatar">
+            <div className="hero-avatar-frame">
+              <img src={shadow} alt="" data-intro="shadow" className="hero-avatar-shadow" draggable={false} />
               <img
-                src={character}
+                src={rest}
                 alt=""
                 draggable={false}
                 decoding="async"
                 fetchPriority="high"
-                className="absolute inset-0 h-full w-full object-contain object-right-bottom [filter:drop-shadow(0_0_1px_rgb(255_255_255/0.55))_drop-shadow(0_40px_50px_rgb(0_0_0/0.35))]"
+                data-intro="still"
+                className={cn("hero-avatar-still", live && "invisible")}
               />
-              {/* Glassy gloss, clipped to the character's silhouette. */}
-              <motion.div
-                className="absolute inset-0 mix-blend-screen"
-                style={{ ...mask, background: gloss, opacity: 0.55 }}
-              />
+              <canvas ref={canvas} className={cn("hero-avatar-live", !live && "invisible")} />
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </motion.div>
   );
