@@ -60,7 +60,7 @@ const SCENES: Scene[] = [
     media: ({ box, reduced }) => (
       <HeroShot
         src={hero}
-        alt="Hermes logo: six hands fingerspelling H-E-R-M-E-S over an orange smile arrow, on navy"
+        alt="Amazon’s logo with the name fingerspelled in American Sign Language: six hands over the orange smile arrow, on navy"
         crop={false}
         box={box}
         reduced={reduced}

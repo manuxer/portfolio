@@ -209,13 +209,13 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
       >
         <div className="absolute inset-0 flex flex-col p-4 sm:p-6 lg:p-8">
           {/* Progress: one bar per scene, grouped and named by chapter. */}
-          <div className="flex gap-2 lg:gap-3">
+          <div className="flex gap-1.5 sm:gap-2 lg:gap-3">
             {chapters.map((ch) => {
               const current = !ended && ch.scenes.includes(index);
               return (
                 <div
                   key={`${ch.name}-${ch.scenes[0]}`}
-                  className="min-w-0"
+                  className="lg:min-w-0"
                   style={{ flexGrow: ch.scenes.reduce((sum, i) => sum + realLength(scenes[i]), 0), flexBasis: 0 }}
                 >
                   <button
@@ -228,7 +228,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                   >
                     {ch.name}
                   </button>
-                  <div className="flex gap-1 lg:mt-2.5">
+                  <div className="flex gap-0.5 sm:gap-1 lg:mt-2.5">
                     {ch.scenes.map((i) => (
                       <button
                         key={i}
@@ -236,7 +236,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                         onClick={() => goTo(i)}
                         aria-label={`Go to part ${i + 1}: ${scenes[i].title}`}
                         aria-current={i === index ? "step" : undefined}
-                        className="group -my-1 flex h-6 min-w-0 items-center"
+                        className="group -my-1 flex h-6 min-w-0 items-center min-[390px]:min-w-6"
                         style={{ flexGrow: realLength(scenes[i]), flexBasis: 0 }}
                       >
                         <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/20 transition-colors group-hover:bg-white/30">

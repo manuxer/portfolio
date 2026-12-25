@@ -379,7 +379,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
               <div className="media-frame">
                 <Img
                   src={photoAssociate}
-                  alt="Fulfillment center associate scanning a cart of packages"
+                  alt="Fulfillment center associate in a face mask and safety vest at a tall cart of packages"
                   sizes="(min-width: 1200px) 640px, 54vw"
                   className="block aspect-[1470/880] h-full w-full object-cover"
                 />

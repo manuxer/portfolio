@@ -226,14 +226,18 @@ export function NextProject({ next }: { next: ProjectSummary }) {
           >
             <div
               className={cn("card-media aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]", next.logo && "bg-white")}
-              style={{ viewTransitionName: mediaTransitionName(next.id) }}
+              style={{ viewTransitionName: mediaTransitionName(next.id), backgroundColor: next.whole }}
             >
-              {/* A logo stays whole, in the space above the caption. */}
+              {/* A logo or a word stays whole, in the space above the caption. */}
               <Img
                 src={next.image}
                 alt=""
                 sizes={HERO_SIZES}
-                className={cn("w-full", next.logo ? "h-[70%] object-contain" : "h-full object-cover")}
+                className={cn(
+                  "w-full",
+                  next.logo ? "h-[70%] object-contain" : "h-full object-cover",
+                  next.whole && "max-sm:h-[70%] max-sm:scale-[1.2] max-sm:object-contain",
+                )}
               />
             </div>
             {/* Frosted caption: the artwork stays visible but never fights the type. */}

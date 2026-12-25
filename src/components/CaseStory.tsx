@@ -171,7 +171,7 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
                 </span>
               </Reveal>
               <Reveal blur={false} delay={0.15}>
-                <div className="surface-card p-7 md:p-9">
+                <div className="surface-card p-7 max-[359px]:p-5 md:p-9">
                   <p className="t-label">{mainIdea.fieldsLabel}</p>
                   <dl className="mt-4">
                     {mainIdea.fields.map(([label, value]) => (

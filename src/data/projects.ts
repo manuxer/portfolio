@@ -37,6 +37,7 @@ export const projects: ProjectSummary[] = [
     description:
       "An AI-powered sign language interpretation service supporting workplace accessibility for Amazon’s global operations.",
     image: asl,
+    whole: "#222f3e",
   },
   {
     id: 10,

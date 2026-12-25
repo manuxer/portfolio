@@ -47,7 +47,7 @@ import transcript from "@/assets/hermes/case/transcript.webp?responsive";
 import userFlow from "@/assets/hermes/case/user-flow.webp?responsive";
 import wireframes from "@/assets/hermes/case/wireframes.webp?responsive";
 
-const HERO_ALT = "Hermes logo: six hands fingerspelling H-E-R-M-E-S over an orange smile arrow, on navy";
+const HERO_ALT = "Amazon’s logo with the name fingerspelled in American Sign Language: six hands over the orange smile arrow, on navy";
 
 const DOCK = [
   { id: "overview", label: "Overview" },
@@ -72,7 +72,7 @@ type Shot = { name: string } & Omit<LightboxItem, "key">;
 const group = (id: string, shots: Shot[]): LightboxItem[] => shots.map(({ name, ...shot }) => ({ key: `${id}-${name}`, ...shot }));
 
 const ASSOCIATES = group("associates", [
-  { name: "photos", src: associates, look: "cutout", alt: "Four photos of Amazon associates in safety vests at work, one of them signing" },
+  { name: "photos", src: associates, look: "cutout", alt: "Four photos of Amazon associates in safety vests: one signing with both hands, one under a neon sign of signing hands, one with a hearing access badge on the vest, and two signing to each other" },
 ]);
 const SOLUTION = group("solution", [
   {
@@ -208,7 +208,14 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
 
   return (
     <article>
-      <CaseHero id={project.id} image={project.hero} alt={HERO_ALT} />
+      {/* The hands spell a word, so upright screens show all six instead of filling the frame. */}
+      <CaseHero
+        id={project.id}
+        image={project.hero}
+        alt={HERO_ALT}
+        className="bg-[#222f3e]"
+        imgClassName="portrait:scale-[1.2] portrait:object-contain"
+      />
 
       {/* ── Header and the short version ── */}
       <section className="relative pb-20 pt-14 md:pb-28 md:pt-20">

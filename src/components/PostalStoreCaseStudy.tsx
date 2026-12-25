@@ -129,7 +129,7 @@ const FINDINGS = gallery("findings", {
   },
   landingVersions: {
     src: fnr2d,
-    alt: "Three versions of the Postal Store landing page on a phone with fewer icons",
+    alt: "The Postal Store landing page on a phone, before and after: eight icons, then six with a search field above them",
     look: "cutout",
   },
 });
@@ -146,7 +146,7 @@ const ISSUES = gallery("issues", {
   },
   pagination: {
     src: fnr6d,
-    alt: "Cards and envelopes results with the pagination circled at the bottom, noted: users need to scroll to the bottom to find the pagination",
+    alt: "Cards and envelopes results with the empty space above them circled, noted: users need to scroll to the bottom to find the pagination",
     look: "paper",
   },
   paginationFix: {
@@ -160,7 +160,7 @@ const ISSUES = gallery("issues", {
   },
   boxesFix: {
     src: fnr6f,
-    alt: "A box drawn as a diagram, and a photo of an open box holding objects",
+    alt: "Two open boxes: one with its flaps folded out, and one full of blue balls beside a closed Priority Mail box",
     look: "paper",
   },
   formats: {

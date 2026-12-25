@@ -472,7 +472,7 @@ const INTAKE = screens("intake", [
     shape: "phone",
     title: "Describe the situation",
     text: "John explains what he needs in his own words",
-    alt: "John asks to request time off, AZA asks him to describe his situation, and John explains he needs time off for weekly medical appointments after surgery",
+    alt: "John asks to request time off, AZA asks what type of leave he needs or what his situation is, and John says he needs time off once a week for medical appointments for his surgery",
   },
   {
     src: intakeUpload,

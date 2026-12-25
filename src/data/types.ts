@@ -9,6 +9,8 @@ export interface ProjectSummary {
   image: ImageSource;
   /** The image is a logo: it's shown whole, on white, instead of filling its frame. */
   logo?: boolean;
+  /** The image spells a word. A frame too narrow for it shows it whole, on this color. */
+  whole?: string;
   /** What the card's link says, for projects that aren't case studies. */
   link?: string;
 }
