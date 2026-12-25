@@ -3,6 +3,7 @@ import { motion, useInView, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { Ambient, Aurora } from "@/components/Aurora";
 import { ButtonAnchor } from "@/components/Button";
+import { TechChips } from "@/components/CaseStudyParts";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
@@ -18,49 +19,64 @@ interface Role {
   highlights?: string[];
 }
 
+// The same facts as public/Manu_Resume.pdf, which the page offers as a download: change both together.
 const experience: Role[] = [
   {
-    title: "Lead UX/Product Designer",
-    period: "Oct 2021 - Present",
+    title: "Lead Product Designer",
+    period: "Oct 2021 – Jan 2026",
     company: "Amazon",
     summary:
-      "Led strategy and design execution across enterprise products serving 1.5M+ users translating complexity into clarity, influencing impact on a global scale. Delivered intuitive, inclusive, and scalable solutions that improved productivity and accessibility across Amazon operations.",
+      "AI assistants, self-service and mobile experiences, and data platforms at global scale, used by more than 1.5M people in 55+ countries.",
     highlights: [
-      "Designed and launched 10+ major technology products and workflows across Amazon services delivering measurable impact on efficiency, accessibility, and customer satisfaction",
-      "Scaled self-service product adoption across 55 countries (87% in the first month), reduced manual dependency by thousands of tickets monthly",
-      "Led AI & Accessibility innovation, an AI-powered solution to help People with Disabilities (PWDs), and AI document extraction and analysis solutions that reduced decision times by 30%",
-      "Conducted user research and usability testing with diverse user populations to inform design decisions, ensuring global inclusivity",
+      "Designed the interaction model for AZA, an AI assistant that orchestrates 17+ expert sub-agents across millions of queries in 60 countries. Its confirmation loops and human-in-the-loop escalation became the org’s template for agentic UX.",
+      "Redesigned a high-stakes request workflow with explainable AI: conversational intake with ALICE, and document extraction that people confirm first. Document review time fell by 35–45% and case handling time by 25–30%.",
+      "Founded and led Hermes, a 0-to-1 AI sign language interpretation platform for Deaf and Hard-of-Hearing users, from field research to pilots that reached over 90% meeting coverage.",
+      "Redesigned a global self-service platform end to end, replacing a legacy third-party system. In the first month it reached 87% self-service adoption and 65K+ profile updates.",
+      "Moved a native mobile app from status checking to proactive updates, with push notifications and home-screen tiles. One tile cut related contacts by about 70%.",
+      "Unified 5+ builder tools in FPDS, the data platform behind 9,000+ apps, into one experience with shared privacy and data-access patterns.",
+      "Extended Stencil, the org’s design system, with WCAG 2.2 AA components and patterns adopted across 10+ AI and enterprise products.",
+      "Mentored 10+ designers, and shaped roadmaps through PRFAQs and executive reviews.",
     ],
   },
   {
     title: "User Experience Specialist",
-    period: "May 2019 - Oct 2021",
+    period: "May 2019 – Oct 2021",
     company: "UserWorks",
-    summary:
-      "Delivered research-driven UX consulting across healthcare, education, and enterprise systems - conducting user research, usability and accessibility evaluations. Influenced data-informed design decisions that improved USPS.com 2.3B+ user sessions/year.",
+    summary: "UX research and design consulting for clients such as USPS.com, BrainScope and MassDOT.",
+    highlights: [
+      "Led research and redesign recommendations for USPS.com (2.3B+ sessions a year) through accessibility audits, heuristic evaluations, and usability testing.",
+      "Delivered interaction models, prototypes, and inclusive design recommendations for healthcare, government, and education clients.",
+    ],
   },
   {
     title: "UX Consultant & Product Designer",
-    period: "Mar 2016 - Jan 2018",
+    period: "Mar 2016 – Jan 2018",
     company: "Deloitte",
     summary:
-      "Led end-to-end product design for Standard Chartered Bank's \"Straight2Bank\" platform - that improved transaction efficiency, aligned roadmap strategy, and unlocked 4,000+ hours of productivity.",
+      "Led design for Straight2Bank, Standard Chartered’s global B2B banking platform. Reusable patterns and a design system freed up about 4,000 hours of productivity. Facilitated client workshops and design sprints that aligned stakeholders on product vision and roadmap.",
   },
   {
-    title: "UX Consultant & Product Designer",
-    period: "Aug 2011 - Mar 2016",
+    title: "Senior UX Designer",
+    period: "Aug 2011 – Mar 2016",
     company: "Infosys",
     summary:
-      "Led product design for NetBenefits at Fidelity - improving customer engagement by 35% and elevated design consistency across products.",
+      "Redesigned Fidelity’s NetBenefits, raising customer engagement by 35% through clearer information architecture and pattern-driven UI. Led eDelivery and a shared component library.",
   },
 ];
 
 const skills = [
-  { title: "Design", body: "Product Design, Interaction Design, Visual Design, Accessible Design" },
-  { title: "User Experience", body: "Prototyping, Journey Mapping, Storyboarding, Information Architecture" },
-  { title: "User Research", body: "User Interviews, Usability Testing, Surveys, A/B Testing, Data Synthesis & Analysis" },
-  { title: "Tools", body: "Figma, Adobe Suite, AI design products" },
+  {
+    title: "Product and interaction design",
+    body: "Interaction models, information architecture, native mobile and web, prototyping, motion",
+  },
+  { title: "AI and agentic UX", body: "Multi-agent and conversational UX, human-in-the-loop, explainability, trust" },
+  { title: "Vibe coding and AI prototyping", body: "Working prototypes in real code to test interaction concepts early" },
+  { title: "Systems and platforms", body: "Design systems and tokens, platform and data UX, multi-surface patterns" },
+  { title: "Research and accessibility", body: "Contextual inquiry, usability testing, WCAG 2.2 AA, inclusive design" },
+  { title: "Leadership", body: "North-star vision, PRFAQs, executive storytelling, mentoring, critique" },
 ];
+
+const tools = ["Figma", "Figma Make", "Claude Code", "Cursor", "Sketch", "Adobe CC", "HTML/CSS/JS"];
 
 /** Spec-sheet row: label on the left, content on the right. */
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -152,24 +168,25 @@ export function Component() {
           <WordsReveal as="h1" className="t-headline" text="Resume" />
           <Reveal delay={0.2}>
             <p className="t-lead mx-auto mt-6 max-w-2xl">
-              My professional background, experience in building 0-1 human-first products
+              My professional background and experience building human-first products from 0 to 1
             </p>
           </Reveal>
           <Reveal delay={0.32}>
             <ButtonAnchor href={publicUrl("Manu_Resume.pdf")} size="lg" newTab className="group mt-10">
-              <Download size={18} className="nudge-down" /> Download
+              <Download size={18} className="nudge-down" /> Download PDF
             </ButtonAnchor>
           </Reveal>
         </div>
       </section>
 
-      <section className="pb-6 pt-16 md:pt-24">
+      {/* Clips the glow behind the skills, which runs the full width of the window. */}
+      <section className="overflow-x-clip pb-6 pt-16 md:pt-24">
         <div className="container-narrow space-y-16 md:space-y-24">
           <Reveal>
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <h2 className="t-title">Manu</h2>
-                <p className="t-lead mt-2">UX & Product Designer</p>
+                <p className="t-lead mt-2">Lead Product Designer</p>
               </div>
               <div className="flex flex-col gap-1.5 md:items-end">
                 <a href={MAILTO} className="link-underline self-start text-fg md:self-end">
@@ -190,15 +207,15 @@ export function Component() {
           <Block title="About">
             <Reveal>
               <p className="t-body-lg !text-fg">
-                A successful Product and UX design leader with 14 years of design experience who thrives in ambiguity -
-                transforming complex systems into intuitive, inclusive, and scalable experiences. Driving AI,
-                accessibility, and enterprise design strategies that simplify workflows and shape human-first digital
-                ecosystems.
+                Lead product designer with 14+ years of turning complex, high-stakes systems into simple products people
+                trust. At Amazon, I led design for agentic AI, global self-service, and 0-to-1 accessibility products,
+                taking work from PRFAQ and north-star vision to shipped, measured outcomes. I’m hands-on, prototyping in
+                Figma and in code.
               </p>
             </Reveal>
           </Block>
 
-          <Block title="Work Experience">
+          <Block title="Experience">
             <Timeline />
           </Block>
 
@@ -206,14 +223,14 @@ export function Component() {
             <Reveal>
               <div className="flex flex-col justify-between gap-1 md:flex-row md:items-baseline md:gap-6">
                 <h3 className="text-[1.25rem] font-semibold tracking-[-0.022em]">M.S. Human-Computer Interaction</h3>
-                <p className="shrink-0 text-[0.95rem] tabular-nums text-fg-3">2018 - 2019</p>
+                <p className="shrink-0 text-[0.95rem] tabular-nums text-fg-3">2018–2019</p>
               </div>
               <p className="t-body mt-1">University of Maryland, Baltimore County (UMBC)</p>
             </Reveal>
           </Block>
 
           <div className="relative">
-            <div className="pointer-events-none absolute inset-x-0 -inset-y-24 overflow-hidden md:-inset-x-24">
+            <div className="pointer-events-none absolute -inset-y-24 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
               <Ambient variant="b" />
             </div>
             <Block title="Skills">
@@ -227,6 +244,10 @@ export function Component() {
               </Stagger>
             </Block>
           </div>
+
+          <Block title="Tools">
+            <TechChips items={tools} />
+          </Block>
 
           <Block title="References">
             <Reveal>

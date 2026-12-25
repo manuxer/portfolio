@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Ambient, Aurora } from "@/components/Aurora";
 import { ButtonAnchor, ButtonLink } from "@/components/Button";
@@ -24,6 +24,7 @@ const InPlace = ({ children }: { children: ReactNode }) => <div>{children}</div>
 
 function Hero() {
   const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // As the page scrolls, the headline recedes: it drifts, shrinks and dims.
   const y = useTransform(scrollYProgress, [0, 1], [0, 140]);
@@ -44,13 +45,12 @@ function Hero() {
     >
       <Aurora />
       <div className="aurora-fade" aria-hidden="true" />
-      {/* TEMPORARY: character render; remove this line to take it out. */}
       <HeroCharacter opacity={opacity} staged={staged} />
 
-      {/* Desktop: text on the left, character on the right. */}
+      {/* Desktop: text on the left, the avatar on the right. */}
       <motion.div style={{ y, scale, opacity }} className="container-x relative z-10 text-center lg:text-left">
         <div className="lg:max-w-[52%]">
-          {/* One line; a touch smaller on desktop so it fits beside the character. */}
+          {/* One line; a touch smaller on desktop so it fits beside the avatar. */}
           {staged ? (
             <h1 className={headline} data-intro="title">
               I am <span className={`inline-block ${name}`}>Manu</span>
@@ -84,24 +84,30 @@ function Hero() {
             </div>
           </Enter>
           <Enter delay={0.82} blur={false}>
-            <LogoCarousel className="mt-12 md:mt-14" />
+            {/* On desktop the row ends before the avatar's sleeve. */}
+            <LogoCarousel className="mt-12 md:mt-14 lg:max-w-[90%]" />
           </Enter>
         </div>
       </motion.div>
 
-      <div className="absolute bottom-8 left-1/2 z-10 -ml-5" data-intro="cue">
-        <motion.button
-          type="button"
-          onClick={() => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" })}
-          style={{ opacity: cueOpacity }}
-          initial={{ y: -6 }}
-          animate={{ y: 4 }}
-          transition={{ duration: 1.6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-          className="glass glass-soft grid h-10 w-10 place-items-center rounded-full text-fg-2"
-          aria-label="Scroll to featured projects"
-        >
-          <ChevronDown size={18} />
-        </motion.button>
+      {/* Under the text: centred on phones, at its left edge on desktop, clear of the avatar's arm. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10" data-intro="cue">
+        <div className="container-x flex justify-center lg:justify-start">
+          <motion.button
+            type="button"
+            onClick={() =>
+              document.getElementById("featured")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+            }
+            style={{ opacity: cueOpacity }}
+            initial={{ y: -6 }}
+            animate={{ y: 4 }}
+            transition={{ duration: 1.6, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+            className="glass glass-soft pointer-events-auto grid h-10 w-10 place-items-center rounded-full text-fg-2"
+            aria-label="Scroll to featured projects"
+          >
+            <ChevronDown size={18} />
+          </motion.button>
+        </div>
       </div>
     </section>
   );
@@ -159,8 +165,8 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="t-body-lg mt-6">
-                Product, User experience, and Interaction designer currently working at Amazon, specializing in
-                enterprise products that impact over 1.5M users.
+                I’m a product, user experience, and interaction designer. At Amazon, I led design for AI, self-service,
+                and accessibility products used by more than 1.5M people in 55+ countries.
               </p>
             </Reveal>
             <Reveal delay={0.16}>
