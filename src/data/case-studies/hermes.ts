@@ -5,7 +5,7 @@ import type { PageCaseStudy } from "../types";
 const hermes: PageCaseStudy = {
   kind: "page",
   id: 11,
-  title: "AI Sign Language Interpretation Platform",
+  title: "AI sign language interpretation platform",
   hero: asl,
   Page: HermesCaseStudy,
 };

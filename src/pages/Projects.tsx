@@ -28,7 +28,7 @@ export function Component() {
         <div className="container-x">
           <div className="project-grid">
             {projects.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={i} />
+              <ProjectCard key={project.id} project={project} index={i} heading="h2" />
             ))}
           </div>
         </div>

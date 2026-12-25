@@ -5,7 +5,7 @@ import type { PageCaseStudy } from "../types";
 const poLocator: PageCaseStudy = {
   kind: "page",
   id: 12,
-  title: "PO Locator - Find USPS® Locations",
+  title: "PO Locator: find USPS® locations",
   hero,
   Page: PoLocatorCaseStudy,
 };
