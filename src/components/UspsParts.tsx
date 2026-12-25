@@ -333,24 +333,24 @@ export function ResearchSection({
             <ListCard title="Discovery" items={discovery} />
           </StaggerItem>
           <StaggerItem className="h-full">
-            <ListCard title="User Surveys" items={surveys} />
+            <ListCard title="User surveys" items={surveys} />
           </StaggerItem>
           <StaggerItem className="h-full">
-            <ListCard title="User Interviews" items={interviews} />
+            <ListCard title="User interviews" items={interviews} />
           </StaggerItem>
         </Stagger>
 
         <div className="mt-20 md:mt-24">
           <Reveal>
-            <h3 className="t-subtitle">User Surveys</h3>
+            <h3 className="t-subtitle">User surveys</h3>
           </Reveal>
           <div className="mt-8">{surveyImages}</div>
         </div>
 
         <div className="mt-20 grid gap-8 md:mt-24 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
           <Reveal>
-            <p className="t-label">User Interviews</p>
-            <h3 className="t-subtitle mt-3">Session Structure</h3>
+            <p className="t-label">User interviews</p>
+            <h3 className="t-subtitle mt-3">Session structure</h3>
           </Reveal>
           <Numbered items={session} />
         </div>
@@ -373,7 +373,7 @@ export function UserGroupsSection({
   return (
     <section id="users" className="section">
       <div className="container-x">
-        <Heading title="User Groups" />
+        <Heading title="User groups" />
         {lines.map((line, i) => (
           <Reveal key={line} delay={0.1 + i * 0.05}>
             <p className={cn("t-lead max-w-3xl", i === 0 ? "mt-5" : "mt-3")}>{line}</p>
@@ -424,7 +424,7 @@ export function DeliverySection<K extends string>({ gallery: g, name }: { galler
   return (
     <section id="delivery" className="section section-alt">
       <div className="container-x">
-        <Heading title="Final report delivery with recommended designs handoff" />
+        <Heading title="Final report and design handoff" />
         <Figure gallery={g} name={name} sizes={SIZES.full} className="mt-10 md:mt-12" />
       </div>
     </section>

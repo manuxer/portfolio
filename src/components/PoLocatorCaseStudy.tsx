@@ -163,21 +163,21 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
       <StudyHeader
         project={project}
         heroAlt={HERO_ALT}
-        lead="USPS PO Locator is a tool to find USPS Locations (or send directions) and hours of operation."
+        lead="PO Locator is a tool on USPS.com to find USPS® locations, get directions and check hours of operation."
         meta={[
           ["Client", "USPS", "USPS.com"],
           ["My role", "UX Designer"],
-          ["Research", "24 usability test sessions", "Remote, with Consumers and Business users"],
+          ["Research", "24 usability test sessions", "Remote, with consumers and business users"],
           ["Delivered", "Findings and recommendations report", "With recommended designs"],
         ]}
         summary={[
           {
             label: "Goal",
-            text: "Obtain user impressions and feedback on the current PO Locator and PO Locator redesign concepts.",
+            text: "Obtain user impressions and feedback on the current PO Locator and the redesign concepts.",
           },
           {
             label: "Research",
-            text: "24 usability test sessions were conducted remotely with Consumers and Business users of USPS.com.",
+            text: "24 usability test sessions were conducted remotely with consumers and business users of USPS.com.",
           },
           { label: "Key finding", text: "The map was seen as the least useful component." },
         ]}
@@ -191,13 +191,11 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
               <Heading title="Overview" />
               <Reveal delay={0.1}>
                 <p className="t-body-lg mt-6">
-                  When you search for a Post Office, you can use filter options to narrow your search results, so the
-                  location details page will show you which of those services are available in person at a specific
-                  facility.
+                  When you search for a Post Office, you can use filters to narrow the results. The location details
+                  page then shows which of those services are available in person at that facility.
                 </p>
                 <p className="t-body-lg mt-4">
-                  This tool/application was evaluated using usability testing methods with the help of actual USPS end
-                  customers.
+                  The tool was evaluated through usability testing with actual USPS customers.
                 </p>
               </Reveal>
             </div>
@@ -207,10 +205,10 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
           <HighlightsBlock
             title="Highlights of the tool"
             items={[
-              "Enables customers to look up USPS Locations (or send directions) and hours of operation.",
-              "Customers can use their current location for finding Post Office locations around them.",
-              "Customers can fill in their City and State or just their ZIP Code™ to find PO locations.",
-              "Filter locations according to services listed for various locations.",
+              "Customers can look up USPS® locations, directions and hours of operation",
+              "They can use their current location to find Post Office locations nearby",
+              "They can enter their city and state, or just their ZIP Code™",
+              "Locations can be filtered by the services they offer",
             ]}
           >
             <Figure gallery={OVERVIEW} name="landing" sizes={SIZES.full} credit />
@@ -221,35 +219,35 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
       <ObjectivesSection
         objectives={[
           {
-            text: "Obtain user impressions and feedback on the current PO Locator and PO Locator redesign concepts, including:",
-            sub: ["Likes/dislikes", "Points of confusion", "Unmet business needs", "Desired additions/changes"],
+            text: "Obtain user impressions and feedback on the current PO Locator and the redesign concepts, including:",
+            sub: ["Likes and dislikes", "Points of confusion", "Unmet business needs", "Desired additions and changes"],
           },
-          "Compare USPS® PO Locator with competitor/alternate locator tools",
-          "Employ user research methods to achieve a deep understanding of what USPS users need, want, and prefer",
-          "Identify areas in which users' expectations for the application are misaligned",
-          "Develop and prioritize design recommendations to optimize improvement and maximize user satisfaction",
+          "Compare USPS® PO Locator with competing and alternative locator tools",
+          "Employ user research methods to gain a deep understanding of what USPS users need, want, and prefer",
+          "Identify areas where the application doesn’t match users’ expectations",
+          "Develop and prioritize design recommendations that improve user satisfaction",
         ]}
         process={[
-          "Recruit a diverse sample of USPS customers with a best available mix of age, geographic location, business size and business industry",
-          "Prepare testing materials for research, testing and other deliverables",
-          "Conduct/Moderate/Observe user interviews to gather both quantitative and qualitative data",
+          "Recruit a diverse sample of USPS customers with the best available mix of age, location, business size and industry",
+          "Prepare materials for research, testing and other deliverables",
+          "Conduct, moderate and observe user interviews to gather quantitative and qualitative data",
           "Gather feedback from USPS users on the changes needed to the application",
-          "Identify opportunities for improving the PO Locator Application on USPS.com",
-          "Analyze data in order to aid in the prioritization of PO locator issues",
-          "Make any necessary recommendations and updates to the application through prototypes",
-          "Present findings and recommendation report and deliver prototypes",
-          "Communicate design decisions with developers for feasibility and workarounds",
+          "Identify opportunities to improve PO Locator on USPS.com",
+          "Analyze the data to prioritize PO Locator issues",
+          "Recommend changes and update the application through prototypes",
+          "Present the findings and recommendations report and deliver prototypes",
+          "Discuss design decisions with developers to check feasibility and find workarounds",
         ]}
       />
 
       <ResearchSection
         illustration={<Figure gallery={RESEARCH} name="illustration" sizes={SIZES.full} />}
         discovery={[
-          "Familiarization with the PO Locator application and project timelines",
-          "Heuristic evaluation of PO Locator screens and user journey",
-          "Stakeholder interviews - USPS Product & Business Owners",
+          "Getting familiar with PO Locator and the project timelines",
+          "Heuristic evaluation of the PO Locator screens and user journey",
+          "Stakeholder interviews with USPS product and business owners",
         ]}
-        surveys={["Web-based surveys targeted to USPS users", "Recruiting test participants with a good mix according to requirements"]}
+        surveys={["Web-based surveys for USPS users", "Recruiting a good mix of test participants, based on the requirements"]}
         surveyImages={
           <div className="grid gap-4 md:grid-cols-2 md:gap-5">
             <Figure gallery={RESEARCH} name="surveys1" sizes={SIZES.half} />
@@ -258,31 +256,31 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
         }
         interviews={[
           "Moderated, structured interviews with USPS users",
-          "Conducted via telephone & web conference",
-          "Moderators followed standardized interview guide tailored for each user group",
+          "Conducted by phone and web conference",
+          "Moderators followed a standardized interview guide, tailored to each user group",
         ]}
         session={[
-          "Confirm participant background",
-          "Discussion of participants’ use of locators, and expectations for PO Locator",
-          "Exploration and discussion of the current PO Locator and Special Hours treatment",
-          "Exploration and discussion of the PO Locator redesign concept prototype",
-          "As time allowed, exploration and discussion of an alternative online locator application (Australia Post, Home Depot, Apple, REI, or Williams-Sonoma)",
+          "Confirming each participant’s background",
+          "Discussing how participants use locators and what they expect from PO Locator",
+          "Exploring and discussing the current PO Locator and how it shows special hours",
+          "Exploring and discussing the prototype of the PO Locator redesign concept",
+          "As time allowed, exploring and discussing another online locator (Australia Post, Home Depot, Apple, REI, or Williams-Sonoma)",
         ]}
       />
 
       <UserGroupsSection
-        lines={["During the Discovery phase, major user groups were identified as Consumers and Business users"]}
+        lines={["The discovery phase identified two major user groups: consumers and business users."]}
         sessions={24}
-        sessionsText="usability test sessions were conducted remotely with Consumers and Business users of USPS.com"
+        sessionsText="usability test sessions were conducted remotely with consumers and business users of USPS.com"
         image={<Figure gallery={USERS} name="groups" sizes={SIZES.full} />}
       />
 
       {/* ── The current application ── */}
       <section id="current" className="section section-alt">
         <div className="container-x">
-          <Heading title="Current Application - PO Locator" />
+          <Heading title="The current PO Locator" />
           <div className="mt-12 space-y-20 md:mt-16 md:space-y-24">
-            <Row title="Navigation" text={["Participants were first asked to locate PO Locator tool from USPS homepage"]} stack>
+            <Row title="Navigation" text={["Participants were first asked to find PO Locator from the USPS homepage."]} stack>
               <div className="grid items-start gap-6 md:grid-cols-[minmax(0,0.3fr)_minmax(0,1fr)] md:gap-8">
                 <Figure
                   gallery={CURRENT}
@@ -295,15 +293,15 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
               </div>
             </Row>
             <Row
-              title="PO Locator Landing"
-              text={["Participants were then asked to search for a Post Office location and use filter options depending on scenarios"]}
+              title="Landing page"
+              text={["Participants were then asked to search for a Post Office location and use filters, depending on the scenario."]}
               stack
             >
               <Figure gallery={CURRENT} name="landing" sizes={SIZES.full} />
             </Row>
             <Row
-              title="PO Locator Results"
-              text={["Participants searched using a zip code and navigated to a specific Post Office location screen"]}
+              title="Results"
+              text={["Participants searched with a ZIP Code™ and opened the details of a specific Post Office location."]}
               stack
             >
               <Figure gallery={CURRENT} name="results" sizes={SIZES.full} />
@@ -315,13 +313,13 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
       {/* ── Findings and recommendations ── */}
       <section id="findings" className="section">
         <div className="container-x">
-          <Heading title="Detailed Findings and Recommendations" />
+          <Heading title="Detailed findings and recommendations" />
           <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
             <FindingGroup>
-              <Row tone="finding" label="Finding" title="Interactions between map and results were insufficient">
+              <Row tone="finding" label="Finding" title="Interactions between the map and the results were insufficient">
                 <Figure gallery={FINDINGS} name="finding1" sizes={SIZES.row} />
               </Row>
-              <Row tone="recommendation" label="Recommendation" title="Show numbers for pins that correspond to the results">
+              <Row tone="recommendation" label="Recommendation" title="Number the pins to match the results">
                 <Figure gallery={FINDINGS} name="recommend1b" sizes={SIZES.row} />
               </Row>
               <Row
@@ -334,37 +332,37 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Highlight map pin when hovered on result"
-                text={["Highlighting the pins while hovering on a result helps users visually associate the two"]}
+                title="Highlight the map pin when hovering over a result"
+                text={["Highlighting the pin helps users connect it with the result."]}
               >
                 <Figure gallery={FINDINGS} name="suggest3" sizes={SIZES.row} />
               </Row>
             </FindingGroup>
 
             <FindingGroup>
-              <Row tone="finding" label="Finding" title="Difficult to Use the Map on Mobile">
+              <Row tone="finding" label="Finding" title="The map was difficult to use on mobile">
                 <Phones gallery={FINDINGS} names={["finding2a", "finding2b", "finding2c"]} />
               </Row>
               <Row
                 tone="recommendation"
                 label="Recommendation"
                 text={[
-                  "Consider overlaying search terms over the map so that they are visible. Also consider adding a “tab” or other area near the bottom that a user can tap and hold to scroll the page.",
+                  "Consider overlaying the search terms on the map so that they stay visible. Also consider adding a “tab” or other area near the bottom that a user can tap and hold to scroll the page.",
                 ]}
               />
             </FindingGroup>
 
             <FindingGroup>
-              <Row tone="finding" label="Finding" title="20 miles default was too far">
+              <Row tone="finding" label="Finding" title="The 20-mile default was too far">
                 <Figure gallery={FINDINGS} name="finding4" sizes={SIZES.row} />
               </Row>
               <Row
                 tone="recommendation"
                 label="Recommendations"
                 points={[
-                  "Add a 5-mile radius option. There was no 5-mile radius option",
+                  "Add a 5-mile radius option, which was missing",
                   "Consider changing the default to 5 or 10 miles",
-                  "Have the system change to the next farther distance if no results are found with the default (until results are found)",
+                  "When the default finds nothing, move on to the next larger distance until there are results",
                 ]}
               />
             </FindingGroup>
@@ -377,13 +375,13 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
                 tone="recommendation"
                 label="Recommendations"
                 points={[
-                  "Include the option to view and apply filters from the Results List page",
-                  "Show a filter applied tag and an “Apply” button/link to confirm selected filters",
+                  "Include the option to view and apply filters from the results list",
+                  "Show a tag for each applied filter, and an “Apply” button to confirm the selected filters",
                 ]}
               >
                 <Figure gallery={FINDINGS} name="recommend5" sizes={SIZES.row} />
               </Row>
-              <Row tone="recommendation" label="Recommendation" title="Show a filter applied tag to confirm selected filters.">
+              <Row tone="recommendation" label="Recommendation" title="Show a tag for each applied filter to confirm the selection">
                 <Figure gallery={FINDINGS} name="suggest2" sizes={SIZES.row} />
               </Row>
             </FindingGroup>
@@ -394,9 +392,9 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
       {/* ── Ratings and suggestions ── */}
       <section id="ratings" className="section section-alt">
         <div className="container-x">
-          <Heading title="Customer ratings">Participant Ratings on the Current PO Locator</Heading>
+          <Heading title="Customer ratings">How participants rated the current PO Locator</Heading>
           <Reveal className="mt-10 md:mt-12">
-            <p className="t-label">Average</p>
+            <p className="t-label">Average rating</p>
           </Reveal>
           <Stagger className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {RATINGS.map(([value, label]) => {
@@ -416,7 +414,7 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
             })}
           </Stagger>
           <Reveal className="mt-8">
-            <p className="t-body-lg">The map was seen as the least useful component</p>
+            <p className="t-body-lg">The map was seen as the least useful component.</p>
           </Reveal>
 
           <div className="mt-24 md:mt-32">
@@ -424,21 +422,21 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
             <div className="mt-12 space-y-16 md:mt-16 md:space-y-20">
               <Row
                 label="Navigation"
-                title="Customer suggested adding other sort options to the results, rather than just by distance"
-                text={["For example, open now (vs. closed), latest hours they are open, or number of days open"]}
+                title="Customers suggested more ways to sort the results than distance"
+                text={["For example, by which locations are open now, how late they stay open, or how many days they are open."]}
               >
                 <Figure gallery={SUGGESTIONS} name="sort" sizes={SIZES.row} />
               </Row>
               <Row
-                label="Redesigned Recommendation"
-                title="Participants compared current PO Locator and Redesign mockup to provide feedback"
+                label="Redesign"
+                title="Participants compared the current PO Locator with the redesign mockup and gave feedback"
               >
                 <Figure gallery={SUGGESTIONS} name="redesign" sizes={SIZES.row} />
               </Row>
               <Row
                 label="Map"
-                title="Have the map update when the user zooms out to show additional locations (like Google)"
-                text={["Auto-suggest would be a nice addition to PO Locator when entering an address"]}
+                title="Have the map update when the user zooms out, to show more locations (as Google Maps does)"
+                text={["Suggestions while entering an address would be a nice addition to PO Locator."]}
               >
                 <Figure gallery={SUGGESTIONS} name="map" sizes={SIZES.row} />
               </Row>
@@ -450,12 +448,12 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
       {/* ── The final recommendation ── */}
       <section id="recommendation" className="section">
         <div className="container-x">
-          <Heading title="Final UX Recommendation" />
+          <Heading title="Final UX recommendation" />
           <Row
             tone="recommendation"
             label="Map"
-            title="Use Google Maps instead of ESRI"
-            points={["Most customers use google maps", "A lot of features could be achieved using Google Map APIs"]}
+            title="Use Google Maps instead of Esri"
+            points={["Most customers use Google Maps", "Many of the features could be built with the Google Maps APIs"]}
             className="mt-12 md:mt-16"
           >
             <Figure gallery={FINAL} name="googleMaps" sizes={SIZES.row} />

@@ -66,7 +66,7 @@ const DOCK = [
   { id: "findings", label: "Findings" },
   { id: "store-issues", label: "Store issues" },
   { id: "checkout", label: "Guest checkout" },
-  { id: "subscriptions", label: "Stamp subscription" },
+  { id: "subscriptions", label: "Stamp Subscriptions" },
 ];
 
 const OVERVIEW = gallery("overview", {
@@ -251,15 +251,15 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
         meta={[
           ["Client", "USPS", "USPS.com"],
           ["My role", "UX Designer"],
-          ["Research", "28 usability test sessions", "Remote, with Consumers and Business users across the US"],
-          ["Platforms", "Mobile and Desktop"],
+          ["Research", "28 usability test sessions", "Remote, with consumers and business users across the US"],
+          ["Platforms", "Mobile and desktop"],
           ["Delivered", "Findings and recommendations report", "With recommended designs"],
         ]}
         summary={[
-          { label: "Goal", text: "Test the Guest Checkout experience to find customer pain points." },
+          { label: "Goal", text: "Test the guest checkout experience to find customer pain points." },
           {
             label: "Research",
-            text: "28 usability test sessions were conducted remotely with Consumers and Business users across the US.",
+            text: "28 usability test sessions were conducted remotely with consumers and business users across the US.",
           },
           { label: "Key finding", text: "Customers struggled to find Stamp Subscriptions." },
         ]}
@@ -272,7 +272,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
           <Reveal delay={0.1}>
             <p className="t-body-lg mt-6 max-w-3xl">
               Customers can order stamps, shipping supplies, and unique items only available from the United States
-              Postal Service®
+              Postal Service®.
             </p>
           </Reveal>
           <Figure gallery={OVERVIEW} name="overview" sizes={SIZES.full} credit className="mt-10 md:mt-12" />
@@ -280,10 +280,10 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
           <HighlightsBlock
             title="Highlights of the site"
             items={[
-              "Enables customers to Shop by Category on the page.",
-              "Customers can either use their account or use Guest Checkout.",
-              "Customers can subscribe for Stamps.",
-              "Free shipping supplies for customers.",
+              "Customers can shop by category",
+              "They can use their account or check out as a guest",
+              "They can subscribe to stamps",
+              "They can order free shipping supplies",
             ]}
             aside={<Figure gallery={OVERVIEW} name="mobile" sizes={SIZES.half} className="mx-auto w-full max-w-[520px]" />}
           >
@@ -295,35 +295,35 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
       <ObjectivesSection
         objectives={[
           "Obtain usability data and feedback on the current Postal Store",
-          "Test the Guest Checkout experience to find customer pain points",
-          "Test finding specific items, adding items to the Cart, and going through checkout as a Guest",
-          "Employ user research methods to achieve a deep understanding of what USPS customer need, want, and prefer",
-          "Develop and prioritize design recommendations to optimize improvement and maximize user satisfaction",
+          "Test the guest checkout experience to find customer pain points",
+          "Test finding specific items, adding items to the cart, and checking out as a guest",
+          "Employ user research methods to gain a deep understanding of what USPS customers need, want, and prefer",
+          "Develop and prioritize design recommendations that improve user satisfaction",
           "Recommend design solutions and changes for developer handoff",
         ]}
         process={[
-          "Recruit a diverse sample of USPS® customers with a best available mix of age, geographic location, business size and business industry",
-          "Prepare testing materials for research, testing and other deliverables",
-          "Conduct/Moderate/Observe user interviews to gather both quantitative and qualitative data",
+          "Recruit a diverse sample of USPS® customers with the best available mix of age, location, business size and industry",
+          "Prepare materials for research, testing and other deliverables",
+          "Conduct, moderate and observe user interviews to gather quantitative and qualitative data",
           "Gather feedback from USPS customers on the changes needed to the application",
-          "Identify opportunities for improving the Postal Store on USPS.com",
-          "Analyze data in order to aid in the prioritization of Store and Guest Checkout issues",
-          "Make any necessary recommendations and updates to the application through prototypes",
-          "Present findings and recommendation report and deliver prototypes",
-          "Communicate design decisions with developers for feasibility and workarounds",
+          "Identify opportunities to improve the Postal Store on USPS.com",
+          "Analyze the data to prioritize store and guest checkout issues",
+          "Recommend changes and update the application through prototypes",
+          "Present the findings and recommendations report and deliver prototypes",
+          "Discuss design decisions with developers to check feasibility and find workarounds",
         ]}
       />
 
       <ResearchSection
         illustration={<Figure gallery={RESEARCH} name="illustration" sizes={SIZES.full} credit />}
         discovery={[
-          "Familiarization with the Postal Store site and project timelines",
-          "Heuristic evaluation of Postal Store screens and user journey",
-          "Stakeholder interviews - USPS Product & Business Owners",
+          "Getting familiar with the Postal Store site and the project timelines",
+          "Heuristic evaluation of the Postal Store screens and user journey",
+          "Stakeholder interviews with USPS product and business owners",
         ]}
         surveys={[
-          "Web-based surveys targeted to USPS customers",
-          "Recruiting test participants with a good mix according to requirements",
+          "Web-based surveys for USPS customers",
+          "Recruiting a good mix of test participants, based on the requirements",
         ]}
         surveyImages={
           <div className="grid gap-4 md:grid-cols-3 md:gap-5">
@@ -334,40 +334,40 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
         }
         interviews={[
           "Moderated, structured interviews with USPS® customers",
-          "Conducted via telephone & web conference",
-          "Moderators followed standardized interview guide tailored for each user group",
-          "Conducted on both Mobile and Desktop",
+          "Conducted by phone and web conference",
+          "Moderators followed a standardized interview guide, tailored to each user group",
+          "Conducted on both mobile and desktop",
         ]}
         session={[
-          "Confirm customer's background",
-          "Discussion of customers’ use of the online Store, and expectations for shopping",
-          "Exploration and discussion of the Guest Checkout process",
-          "Obtain user insights on Stamp Subscriptions",
+          "Confirming each customer’s background",
+          "Discussing how customers use the online store and what they expect when shopping",
+          "Exploring and discussing the guest checkout process",
+          "Getting customers’ insights on Stamp Subscriptions",
         ]}
       />
 
       <UserGroupsSection
         lines={[
-          "During the Discovery phase, major user groups were identified as Consumers and Business users",
-          "A focus on those without a USPS.com® account",
+          "The discovery phase identified two major user groups: consumers and business users.",
+          "The focus was on those without a USPS.com® account.",
         ]}
         sessions={28}
-        sessionsText="usability test sessions were conducted remotely with Consumers and Business users across the US"
+        sessionsText="usability test sessions were conducted remotely with consumers and business users across the US"
         image={<Figure gallery={USERS} name="groups" sizes={SIZES.full} />}
       />
 
       {/* ── Findings and recommendations ── */}
       <section id="findings" className="section section-alt">
         <div className="container-x">
-          <Heading title="Detailed Findings and Recommendations" />
+          <Heading title="Detailed findings and recommendations" />
           <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
             <FindingGroup>
               <Row
                 tone="finding"
                 label="Finding"
-                title="Finding the Store - Navigation"
+                title="Finding the store through the navigation"
                 points={[
-                  "Customers gave an average rating of 5.7 (out of a possible 7)",
+                  "Customers gave an average rating of 5.7 out of 7",
                   "Nothing on the USPS.com® homepage specifically mentions “Store”",
                 ]}
               >
@@ -377,22 +377,22 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
             </FindingGroup>
 
             <FindingGroup>
-              <Row label="Finding" title="Store Landing Page" points={["Customers liked the content and general appearance"]}>
+              <Row label="Finding" title="Store landing page" points={["Customers liked the content and general appearance"]}>
                 <Figure gallery={FINDINGS} name="landing" sizes="(min-width: 768px) 340px, 80vw" className="max-w-[340px]" />
               </Row>
             </FindingGroup>
 
             <FindingGroup>
-              <Row tone="finding" label="Finding" title="Search Issues" points={["Searching for cards in the Store returned non-card items"]}>
+              <Row tone="finding" label="Finding" title="Search issues" points={["Searching for cards in the store returned items that weren’t cards"]}>
                 <Figure gallery={FINDINGS} name="search" sizes={SIZES.row} />
               </Row>
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Search Recommendations"
+                title="Search"
                 points={[
-                  "Add a category dropdown as shown below which has All, stamps, supplies, gifts, etc. as options",
-                  "Search field suggests “in Stamps”, or “in Supplies”, etc. below each autosuggest option",
+                  "Add a category menu, as shown below, with options such as All, Stamps, Supplies and Gifts",
+                  "Have the search field suggest “in Stamps” or “in Supplies” below each suggestion",
                 ]}
                 stack
               >
@@ -404,10 +404,10 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Landing Page Recommendations"
+                title="Landing page"
                 points={[
                   "Consider reducing the number of icons to raise the fold and avoid the blank space",
-                  "Saved could be moved to the Account pop-up, and Search could have a different design",
+                  "“Saved” could move to the account pop-up, and “Search” could have a different design",
                 ]}
               >
                 <Figure gallery={FINDINGS} name="landingIdeas" sizes={SIZES.row} />
@@ -421,7 +421,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
       {/* ── Store issues ── */}
       <section id="store-issues" className="section">
         <div className="container-x">
-          <Heading title="Store Issues" />
+          <Heading title="Store issues" />
           <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
             <FindingGroup>
               <Row
@@ -430,7 +430,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
                 title="The two blank spaces at the end of each page of items seemed like wasted space"
                 points={[
                   "Customers wondered why these spaces were blank",
-                  "Customers missed pagination below the fold as they assumed that the items ended",
+                  "Customers missed the pagination below the fold, as they assumed that the items had ended",
                 ]}
               >
                 <Figure gallery={ISSUES} name="blank" sizes={SIZES.row} />
@@ -438,8 +438,8 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Consider dynamically filling the last 2 spaces depending on the number of items on the list."
-                text={["Note that this will also affect the Per Page dropdown number."]}
+                title="Consider filling the last two spaces dynamically, depending on the number of items in the list"
+                text={["This will also affect the number in the Per Page menu."]}
               >
                 <Figure gallery={ISSUES} name="blankFix" sizes={SIZES.row} />
               </Row>
@@ -452,7 +452,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
                 title="Pagination was generally not an issue, but could be improved"
                 points={[
                   "Having pagination at both the top and the bottom would be beneficial",
-                  "Per Page control is rather far from the pagination and could be overlooked",
+                  "The Per Page control is rather far from the pagination and could be overlooked",
                 ]}
               >
                 <Figure gallery={ISSUES} name="pagination" sizes={SIZES.row} />
@@ -460,17 +460,17 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Consider including the pagination and Results Per Page controls at both top and bottom of the page"
+                title="Consider including the pagination and Results Per Page controls at both the top and the bottom of the page"
               >
                 <Figure gallery={ISSUES} name="paginationFix" sizes={SIZES.row} />
               </Row>
             </FindingGroup>
 
             <FindingGroup>
-              <Row tone="finding" label="Finding" title="Customers found it difficult to know the size of boxes from the current images.">
+              <Row tone="finding" label="Finding" title="Customers found it difficult to know the size of the boxes from the current images">
                 <Figure gallery={ISSUES} name="boxes" sizes={SIZES.row} />
               </Row>
-              <Row tone="recommendation" label="Recommendation" title="Consider diagrammatic and / or object images for determining box size">
+              <Row tone="recommendation" label="Recommendation" title="Consider diagrams, or photos with objects, to show the size of a box">
                 <Figure gallery={ISSUES} name="boxesFix" sizes={SIZES.row} />
               </Row>
             </FindingGroup>
@@ -479,10 +479,10 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="finding"
                 label="Finding"
-                title="Available box formats was confusing to customers"
+                title="The available box formats were confusing to customers"
                 points={[
-                  "“Boxes 1-5” option was confusing - pack of 5, or the boxes were part of a set",
-                  "Not all read the highlighted text which mentions “single (1-5),”",
+                  "The “Boxes 1-5” option could mean a pack of five, or boxes that were part of a set",
+                  "Not everyone read the highlighted text, which mentions “single (1-5)”",
                 ]}
               >
                 <Figure gallery={ISSUES} name="formats" sizes={SIZES.row} />
@@ -491,8 +491,8 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
                 tone="recommendation"
                 label="Recommendation"
                 points={[
-                  "Consider changing the wording to \"Single Box\"",
-                  "Highlight the quantity input box in red with the error right below it - inline error.",
+                  "Consider changing the wording to “Single Box”",
+                  "Highlight the quantity field in red, with the error message right below it",
                 ]}
               >
                 <Figure gallery={ISSUES} name="formatsFix" sizes={SIZES.row} />
@@ -503,10 +503,10 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="finding"
                 label="Finding"
-                title="Using “$0.00” to indicate “free” is not sufficiently clear"
+                title="Using “$0.00” to mean “free” was not clear enough"
                 points={[
-                  "Some customers did not take “$0.00” to mean “free\"",
-                  "They felt that price would update once the item was added to their cart along with shipping",
+                  "Some customers did not take “$0.00” to mean “free”",
+                  "They felt that the price would update, along with shipping, once the item was in their cart",
                 ]}
               >
                 <Figure gallery={ISSUES} name="free" sizes={SIZES.row} />
@@ -514,7 +514,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Consider whether showing “Free” wording for free supplies would be beneficial"
+                title="Consider showing the word “Free” for free supplies"
               >
                 <Figure gallery={ISSUES} name="freeFix" sizes={SIZES.row} />
               </Row>
@@ -526,24 +526,24 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
       {/* ── Guest checkout ── */}
       <section id="checkout" className="section section-alt">
         <div className="container-x">
-          <Heading title="Guest Checkout" />
+          <Heading title="Guest checkout" />
           <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
             <FindingGroup>
               <Row
                 tone="finding"
                 label="Finding"
-                title="On Mobile, the Chat Now option got in people’s way"
+                title="On mobile, the Chat Now option got in people’s way"
                 points={[
-                  "The Chat Now option was very large on Mobile screens",
-                  "It reduced the visible screen space and obscured fields lower in the form",
+                  "The Chat Now option was very large on mobile screens",
+                  "It reduced the visible screen space and covered fields lower in the form",
                 ]}
               />
               <Row
                 tone="recommendation"
                 label="Recommendation"
                 points={[
-                  "Reduce the size of the Chat Now prompt on Mobile",
-                  "Show the chat option with text for a couple of seconds and minimizing it to just an icon",
+                  "Reduce the size of the Chat Now prompt on mobile",
+                  "Show the chat option with text for a couple of seconds, then minimize it to just an icon",
                 ]}
               >
                 <Figure gallery={CHECKOUT} name="chat" sizes={SIZES.row} />
@@ -572,7 +572,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
       {/* ── Stamp subscription ── */}
       <section id="subscriptions" className="section">
         <div className="container-x">
-          <Heading title="Stamp Subscription" />
+          <Heading title="Stamp Subscriptions" />
           <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
             <FindingGroup>
               <Row
@@ -581,8 +581,8 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
                 title="Customers struggled to find Stamp Subscriptions"
                 points={[
                   "Customers tended to look first on the USPS.com® homepage, then in Stamps, and then in Business Supplies",
-                  "Part of filter options: Those that looked in Stamps missed the filter for Stamp Subscriptions",
-                  "Average rating of 2.7 (out of a possible 7) in terms of how easy it was to locate Stamp Subscriptions",
+                  "Those who looked in Stamps missed the Stamp Subscriptions filter among the other options",
+                  "Average rating of 2.7 out of 7 for how easy it was to find Stamp Subscriptions",
                 ]}
               >
                 <Figure gallery={SUBSCRIPTIONS} name="find" sizes={SIZES.row} />
@@ -591,8 +591,8 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
                 tone="recommendation"
                 label="Recommendation"
                 points={[
-                  "Stamp subscriptions should be mentioned or linked to in other parts of the site, such as the \"Shop\" megamenu",
-                  "Stamp subscriptions could be shown as an additional list item or advertisement",
+                  "Stamp Subscriptions should be mentioned or linked to in other parts of the site, such as the “Shop” menu",
+                  "Stamp Subscriptions could be shown as an additional list item or advertisement",
                 ]}
               />
             </FindingGroup>
@@ -601,11 +601,11 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="finding"
                 label="Finding"
-                title="Presentation of the stamp subscription costs was confusing or misleading"
+                title="The way subscription costs were shown was confusing or misleading"
                 points={[
-                  "Odd that the prices shown are all the same",
-                  "The total does not update based on the option selected",
-                  "Average rating of 3.4 (out of a possible 7) in terms of how easy it was to understand the formats and costs",
+                  "It seemed odd that the prices shown were all the same",
+                  "The total did not update based on the option selected",
+                  "Average rating of 3.4 out of 7 for how easy it was to understand the formats and costs",
                 ]}
               >
                 <Figure gallery={SUBSCRIPTIONS} name="cost" sizes={SIZES.row} />
@@ -613,7 +613,7 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
               <Row
                 tone="recommendation"
                 label="Recommendation"
-                title="Potential changes to the cost display according to subscriptions"
+                title="Potential changes to how subscription costs are shown"
               >
                 <Figure gallery={SUBSCRIPTIONS} name="costFix" sizes={SIZES.row} />
               </Row>
