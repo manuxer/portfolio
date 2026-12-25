@@ -4,6 +4,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { PhonePlayer } from "@/components/PhonePlayer";
 import { Reveal } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { sandbox, type SandboxStudy } from "@/data/sandbox";
 import { useTitle } from "@/hooks/useTitle";
 
@@ -65,7 +66,7 @@ function Brief({ study }: { study: SandboxStudy }) {
 }
 
 export function Component() {
-  useTitle("Sandbox");
+  useTitle(pages["/sandbox"].title);
 
   return (
     <>

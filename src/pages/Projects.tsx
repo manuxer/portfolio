@@ -3,11 +3,12 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { projects } from "@/data/projects";
 import { useTitle } from "@/hooks/useTitle";
 
 export function Component() {
-  useTitle("Work");
+  useTitle(pages["/projects"].title);
 
   return (
     <>

@@ -7,6 +7,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { Img } from "@/components/Img";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { useTitle } from "@/hooks/useTitle";
 import PROFILE from "@/assets/manu-portrait.png?responsive";
 
@@ -65,7 +66,7 @@ function ScrollQuote() {
 }
 
 export function Component() {
-  useTitle("About");
+  useTitle(pages["/about"].title);
 
   return (
     <>

@@ -7,6 +7,7 @@ import { TechChips } from "@/components/CaseStudyParts";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { useTitle } from "@/hooks/useTitle";
 import { EMAIL, LINKEDIN, MAILTO, publicUrl } from "@/lib/site";
 import { spring } from "@/lib/motion";
@@ -157,7 +158,7 @@ function Timeline() {
 }
 
 export function Component() {
-  useTitle("Resume");
+  useTitle(pages["/resume"].title);
 
   return (
     <>

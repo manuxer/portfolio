@@ -7,13 +7,11 @@ assets, redesigned around Apple-style motion and a glass material system.
 
 ## Structure
 
-Same information architecture as the original site:
-
 | Route | Page |
 | --- | --- |
 | `/` | Hero, featured projects, about preview, contact |
 | `/projects` | Work grid |
-| `/projects/:id` | Case studies 8, 9, 10, 11; legacy projects 1–7 |
+| `/projects/:id` | One page per project |
 | `/sandbox` | Short design experiments: a brief beside a prototype that plays the flow |
 | `/about` | Story, portrait, quote |
 | `/resume` | Experience, education, skills, PDF download |
@@ -21,12 +19,24 @@ Same information architecture as the original site:
 ```
 src/
   assets/            original images, untouched
-  data/              project list + one module per case study (lazy-loaded)
+  data/              project list, page titles and descriptions, one module per case study (lazy-loaded)
   components/        Navbar, ProjectCard, Lightbox, Gallery, SectionDock, Aurora, …
+  components/reel/   the reel at the top of the first five projects
   intro/             the first-load intro (see its README)
   pages/             route modules
+  sandbox/           the Sandbox prototypes and their player
   styles/index.css   design tokens, glass material, view-transition choreography
+scripts/
+  route-pages.ts     build step that writes one HTML file per page, link previews and the sitemap
 ```
+
+`src/data/projects.ts` sets the order of the projects. The first four are the featured ones on the home page.
+Each entry points to a case study:
+
+- Projects 8 and 10–14 have a component each (`LeaveCaseStudy`, `AtozCaseStudy`, …), with the text beside the layout.
+- Project 9 is `CaseStory` with its text in `src/data/case-studies/alice.ts`.
+- Projects 1–7 share the layout in `src/pages/Project.tsx`, with their text in `src/data/case-studies/legacy.ts`.
+  Projects 1 and 7 aren’t listed, but they open by address.
 
 ## Motion & material
 
@@ -52,8 +62,11 @@ Originals stay in `src/assets`. Importing with `?responsive` makes the build emi
 1920, and 2560px (never upscaled), plus intrinsic dimensions so images don't shift the layout. A 6 MB slide
 ships as roughly 100–250 KB.
 
-Legacy projects (USPS, MBTA, experiments, UserWorks, artwork) and the About portrait still load from
-`manupeethambar.github.io`, exactly as the original site does.
+## Titles, descriptions and link previews
+
+Each page has its own title, description and picture for search results and shared links. The text comes from
+`src/data/projects.ts` for projects and `src/data/pages.ts` for the other pages. The build makes a 1200 × 630
+picture from each project card’s image. The other pages use `public/share/home.jpg`.
 
 ## Develop
 
@@ -67,9 +80,8 @@ npm run lint
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds every pull request and deploys `main` to GitHub Pages. It resolves the
-base path automatically, and the build writes a `404.html` copy of the app so deep links work.
+`.github/workflows/deploy.yml` builds every pull request and deploys `main` to GitHub Pages at
+[manuxer.com](https://manuxer.com). It resolves the base path automatically, and the build writes an HTML file for
+every page plus a `404.html`, so deep links work.
 
-1. **Settings → Pages → Source: GitHub Actions.**
-2. To serve it from `manuxer.com` instead of `manuxer.github.io/portfolio`, add `public/CNAME` containing
-   `manuxer.com`, after removing the domain from the old repository.
+**Settings → Pages** needs **Source: GitHub Actions** and the custom domain `manuxer.com`.
