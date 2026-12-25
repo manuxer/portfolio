@@ -5,7 +5,7 @@ import type { PageCaseStudy } from "../types";
 const atoz: PageCaseStudy = {
   kind: "page",
   id: 10,
-  title: "Personal information management in AtoZ",
+  title: "Personal information management in A to Z",
   hero,
   Page: AtozCaseStudy,
 };

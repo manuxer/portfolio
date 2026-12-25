@@ -526,6 +526,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
             <div>
               <Label>Why start here</Label>
               <Reasons
+                as="h3"
                 items={[
                   ["They happen every day", "Before every shift, so Hermes gets used and tested often"],
                   ["They’re time-sensitive", "Safety updates can’t wait for an interpreter to be booked"],
@@ -814,7 +815,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
                 <figure>
                   <figcaption className="mb-3 text-[1.05rem]">
                     <b className="mr-2 font-semibold text-fg">MLP</b>
-                    <span className="font-semibold text-[var(--brand-blue)]">Signing avatar added</span>
+                    <span className="font-semibold text-[var(--brand-blue-text)]">Signing avatar added</span>
                   </figcaption>
                   <ZoomByName group={LAUNCH} name="mlp" sizes="(min-width: 768px) 540px, 94vw" />
                 </figure>
@@ -829,7 +830,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
         <Ambient variant="c" />
         <div className="container-x relative">
           <Heading eyebrow="Impact" title="Results" />
-          <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+          <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
             {[
               ["90%+", "Coverage for daily meetings in pilot sites, up from about 60%"],
               ["30–40%", "More real-time participation in meetings"],
@@ -977,12 +978,20 @@ function StatRows({ rows }: { rows: Array<[figure: string, label: string]> }) {
   );
 }
 
-function Reasons({ items, className }: { items: Array<[title: string, text: string]>; className?: string }) {
+function Reasons({
+  items,
+  as: H = "h4",
+  className,
+}: {
+  items: Array<[title: string, text: string]>;
+  as?: "h3" | "h4";
+  className?: string;
+}) {
   return (
     <Stagger as="ul" className={cn("mt-3 border-b border-[var(--hairline)]", className)} stagger={0.06}>
       {items.map(([title, text]) => (
         <StaggerItem as="li" key={title} className="hairline-t py-4">
-          <h4 className="text-[1.08rem] font-semibold leading-snug tracking-[-0.016em] text-fg">{title}</h4>
+          <H className="text-[1.08rem] font-semibold leading-snug tracking-[-0.016em] text-fg">{title}</H>
           <p className="t-body mt-1">{text}</p>
         </StaggerItem>
       ))}

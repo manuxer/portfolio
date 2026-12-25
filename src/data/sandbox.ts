@@ -78,7 +78,7 @@ export const sandbox: SandboxStudy[] = [
     business: "Each extra step loses some shoppers. A shorter checkout with costs shown early converts better, and showing delivery as dates gets more people to pay for faster shipping.",
     decisions: [
       "Everything is on one page and already filled in. Changes are made right there.",
-      "Delivery options are shown as arrival dates, like “Tomorrow by 8 PM”.",
+      "Delivery options are shown as arrival dates, like “Tomorrow by 8 PM.”",
       "The total updates as soon as an option changes, so the final price is never a surprise.",
     ],
     flow: ["Bag", "Checkout", "Pay", "Confirmed"],

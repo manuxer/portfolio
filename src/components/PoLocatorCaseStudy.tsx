@@ -289,7 +289,12 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
                   caption="Mobile"
                   className="max-w-[260px] md:max-w-none"
                 />
-                <Figure gallery={CURRENT} name="navDesktop" sizes={SIZES.row} caption="Desktop" />
+                <Figure
+                  gallery={CURRENT}
+                  name="navDesktop"
+                  sizes="(min-width: 1200px) 840px, (min-width: 768px) 72vw, 92vw"
+                  caption="Desktop"
+                />
               </div>
             </Row>
             <Row

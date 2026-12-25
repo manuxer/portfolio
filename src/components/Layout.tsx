@@ -1,10 +1,11 @@
-import { lazy, Suspense } from "react";
-import { Outlet, ScrollRestoration } from "react-router";
+import { lazy, Suspense, useEffect } from "react";
+import { Outlet, ScrollRestoration, useLocation } from "react-router";
 import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { NavProgress } from "@/components/NavProgress";
 import { LightboxProvider } from "@/components/Lightbox";
+import { SITE_URL } from "@/data/pages";
 import { endIntro, introWillPlay } from "@/lib/intro";
 
 // The first-load intro (GSAP) is its own chunk, fetched only when it will play.
@@ -16,6 +17,14 @@ const Intro = lazy(() =>
 );
 
 export function Layout() {
+  const { pathname } = useLocation();
+
+  // Phones share a page by its canonical address, so it follows the visitor from page to page.
+  useEffect(() => {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = SITE_URL + pathname.replace(/(.)\/$/, "$1");
+  }, [pathname]);
+
   return (
     <MotionConfig reducedMotion="user">
       <LightboxProvider>

@@ -1,5 +1,5 @@
 /**
- * A short reel of the AtoZ case study (/projects/10): the problem, how the information is
+ * A short reel of the A to Z case study (/projects/10): the problem, how the information is
  * organized, the early directions, the prototype from Profile to a saved name, the decisions
  * behind the final screens, accessibility and the impact. Its words, numbers and screens are the
  * case study's own.
@@ -43,15 +43,14 @@ const SCENES: Scene[] = [
   {
     id: "intro",
     chapter: "Intro",
-    kicker: "Amazon · AtoZ app",
-    title: "Personal information management in AtoZ",
-    // A word joiner keeps the years on one line.
+    kicker: "Amazon · A to Z app",
+    title: "Personal information management in A to Z",
     facts: ["Product Designer, UX Researcher", "2022–2023", "1.5M+ employees"],
     length: 4.5,
     media: ({ box, reduced }) => (
       <HeroShot
         src={hero}
-        alt="Three tilted AtoZ phone screens on a navy background: the personal information category list, the Profile screen with Manage personal information, and a name edit form with a Save button"
+        alt="Three tilted A to Z phone screens on a navy background: the personal information category list, the Profile screen with Manage personal information, and a name edit form with a Save button"
         box={box}
         reduced={reduced}
       />

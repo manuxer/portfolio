@@ -1,6 +1,6 @@
 /**
- * The AtoZ case study (/projects/10): personal information management (ESS) in Amazon's
- * AtoZ app. Its copy and layout live here, built from the site's own parts: the scroll-zoom
+ * The A to Z case study (/projects/10): personal information management (ESS) in Amazon's
+ * A to Z app. Its copy and layout live here, built from the site's own parts: the scroll-zoom
  * hero, meta card, reveals, lightbox, next-project card and section dock.
  */
 import type { ReactNode } from "react";
@@ -47,7 +47,7 @@ import prototypePoster from "@/assets/atoz/prototype-poster.webp";
 import prototypeVideo from "@/assets/atoz/prototype.mp4";
 
 const HERO_ALT =
-  "Three tilted AtoZ phone screens on a navy background: the personal information category list, the Profile screen with Manage personal information, and a name edit form with a Save button";
+  "Three tilted A to Z phone screens on a navy background: the personal information category list, the Profile screen with Manage personal information, and a name edit form with a Save button";
 
 const DOCK = [
   { id: "overview", label: "Overview" },
@@ -116,7 +116,7 @@ const A11Y = group("a11y", [
 ]);
 
 const LIVE = group("live", [
-  { src: liveWeb, alt: "The live AtoZ Profile page on the web, listing sixteen personal information categories" },
+  { src: liveWeb, alt: "The live A to Z Profile page on the web, listing sixteen personal information categories" },
 ]);
 
 const PERSONA_GROUPS = [
@@ -169,7 +169,7 @@ const PERSONA_GROUPS = [
       {
         image: personaCorporateTraveller,
         alt: "Persona card for @jenmiller: the quote above a blurred photo of a corporate employee in a white jacket",
-        name: "Corporate traveller",
+        name: "Corporate traveler",
         quote: "“I want quick and easy access to Amazon sites, tools, and information while on the road.”",
       },
     ],
@@ -188,7 +188,7 @@ const CATEGORY_GROUPS: Array<{ title: string; items: string[]; sensitive?: boole
   },
 ];
 
-const STEPS = ["Open AtoZ", "Go to Profile", "Personal information", "Choose a category", "Choose the item", "Edit", "Save", "See the change"];
+const STEPS = ["Open A to Z", "Go to Profile", "Personal information", "Choose a category", "Choose the item", "Edit", "Save", "See the change"];
 
 export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
   useTitle(project.title);
@@ -216,7 +216,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             <Reveal delay={0.2} blur={false}>
               <MetaCard
                 items={[
-                  ["Company", "Amazon", "AtoZ app"],
+                  ["Company", "Amazon", "A to Z app"],
                   ["My role", "Product Designer, UX Researcher", "Research through launch"],
                   ["Timeline", "2022–2023", "5 releases in 12 months"],
                   ["Platforms", "Mobile and web", "Designed in Figma with Stencil"],
@@ -262,14 +262,14 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Context and the problem ── */}
       <section id="overview" className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Context" title="AtoZ is the app Amazon employees use for work.">
+          <Heading eyebrow="Context" title="A to Z is the app Amazon employees use for work">
             People use it to check schedules, see pay, request time off and get help from HR. Most people use it on
             their phone, and for many hourly employees the phone is the only device they use for work. Employee Self
-            Service (ESS) lives inside AtoZ, under Profile, next to each employee’s job details and manager.
+            Service (ESS) lives inside A to Z, under Profile, next to each employee’s job details and manager.
           </Heading>
 
           <div className="mt-24 md:mt-32">
-            <Heading eyebrow="The problem" title="Employees couldn’t update their own personal information.">
+            <Heading eyebrow="The problem" title="Employees couldn’t update their own personal information">
               Even a name change or a new emergency contact meant asking an HR associate to do it. That was frustrating
               for employees, and at Amazon’s size it created a lot of work for HR.
             </Heading>
@@ -295,7 +295,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </div>
 
           <div className="mt-24 md:mt-32">
-            <SubHead eyebrow="Why the timing was right" title="Amazon was replacing its old HR system.">
+            <SubHead eyebrow="Why the timing was right" title="Amazon was replacing its old HR system">
               I planned the design work alongside the migration. Every category I designed for self-service could also
               move off the old system, so engineering and business partners had their own reasons to support the design.
             </SubHead>
@@ -316,7 +316,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                 <BeforeAfter
                   inverted
                   label="After"
-                  title="An in-house HR system (HCM) inside AtoZ"
+                  title="An in-house HR system (HCM) inside A to Z"
                   items={["One place for all personal data", "Employees make their own changes", "Room to add self-identification"]}
                 />
               </Reveal>
@@ -328,14 +328,14 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Goals ── */}
       <section id="goals" className="section">
         <div className="container-x">
-          <Heading eyebrow="Goals" title="Four goals, and how I measured them.">
+          <Heading eyebrow="Goals" title="Four goals, and how I measured them">
             I worked with product to agree on the measures early. That kept reviews focused on results, and it’s why I
             can share real numbers at the end.
           </Heading>
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {[
               ["Self-service worldwide", "Let employees anywhere update their own personal information.", "Changes employees submitted themselves"],
-              ["Replace the old tool", "Move off PeopleSoft and build the system in-house.", "Number of categories moved into AtoZ"],
+              ["Replace the old tool", "Move off PeopleSoft and build the system in-house.", "Number of categories moved into A to Z"],
               ["Include everyone", "Add self-identification and other sensitive fields.", "Self-ID page views and submissions"],
               ["Make it easy to find", "Organize information into clear categories.", "People finding the right category on their own"],
             ].map(([title, text, measure]) => (
@@ -343,9 +343,11 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                 <div className="glass glass-soft glass-rim flex h-full flex-col rounded-[26px] p-7">
                   <h3 className={cardTitle}>{title}</h3>
                   <p className="t-body mt-2">{text}</p>
-                  <div className="hairline-t mt-auto pt-4">
-                    <p className="t-label mt-2">Measured by</p>
-                    <p className="mt-1.5 font-medium leading-snug text-fg">{measure}</p>
+                  <div className="mt-auto pt-6">
+                    <div className="hairline-t pt-5">
+                      <p className="t-label">Measured by</p>
+                      <p className="mt-1.5 font-medium leading-snug text-fg">{measure}</p>
+                    </div>
                   </div>
                 </div>
               </StaggerItem>
@@ -358,9 +360,9 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       <section id="research" className="section section-alt overflow-hidden">
         <Ambient variant="b" />
         <div className="container-x relative">
-          <Heading eyebrow="Users" title="I designed for every employee.">
-            A fulfillment center associate might check AtoZ on a short break. A delivery driver might use it between
-            stops. A corporate employee might be at a desk or travelling. So I started with the person with the least
+          <Heading eyebrow="Users" title="I designed for every employee">
+            A fulfillment center associate might check A to Z on a short break. A delivery driver might use it between
+            stops. A corporate employee might be at a desk or traveling. So I started with the person with the least
             time and the smallest screen, then made sure it still worked well on desktop.
           </Heading>
 
@@ -402,7 +404,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </Reveal>
 
           <div className="mt-20 md:mt-28">
-            <SubHead title="The six personas I built.">
+            <SubHead title="The six personas I built">
               I built and validated six personas across hourly, corporate and other roles, each with an anecdote from
               employee feedback. Their jobs and devices were different, but the need was the same.
             </SubHead>
@@ -429,7 +431,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </div>
 
           <div className="mt-20 md:mt-28">
-            <SubHead title="What I learned from research." />
+            <SubHead title="What I learned from research" />
             <Reveal className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
               <p className="t-label">Methods</p>
             </Reveal>
@@ -469,7 +471,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Design principles ── */}
       <section id="principles" className="section">
         <div className="container-x">
-          <Heading eyebrow="Design principles" title="Four principles that guided my design.">
+          <Heading eyebrow="Design principles" title="Four principles that guided my design">
             Each one came from a research finding. In reviews with product, engineering and HR, I asked which principle a
             design supported. That made decisions faster.
           </Heading>
@@ -492,7 +494,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Information architecture ── */}
       <section id="structure" className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Information architecture" title="How the information is organized.">
+          <Heading eyebrow="Information architecture" title="How the information is organized">
             This was one of the most important parts of the project. Most of the improvement came from naming and
             grouping, before any visual design.
           </Heading>
@@ -546,7 +548,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </Stagger>
 
           <div className="mt-20 md:mt-28">
-            <SubHead title="16 categories, grouped by topic.">
+            <SubHead title="16 categories, grouped by topic">
               I turned scattered fields into sixteen categories with simple names that translate well across countries.
               Common items come first. Sensitive, optional questions are at the end of the list.
             </SubHead>
@@ -569,7 +571,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </div>
 
           <div className="mt-20 md:mt-28">
-            <SubHead title="The same steps on every device.">
+            <SubHead title="The same steps on every device">
               Each screen asks one simple question: where is it, which one is it, and what should it say. The flow is the
               same on phone and desktop, so people only have to learn it once.
             </SubHead>
@@ -585,7 +587,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                       : "glass glass-soft glass-rim",
                   )}
                 >
-                  <span className="t-label !text-[var(--brand-blue)] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="t-label !text-[var(--brand-blue-text)] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   <p className="mt-1.5 font-semibold leading-snug tracking-[-0.016em] text-fg">{step}</p>
                 </StaggerItem>
               ))}
@@ -603,24 +605,39 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Wireframes and early directions ── */}
       <section id="design" className="section">
         <div className="container-x">
-          <Heading eyebrow="Wireframes" title="I started with simple wireframes.">
+          <Heading eyebrow="Wireframes" title="I started with simple wireframes">
             Research happened between each phase. I tested the structure with wireframes before any visual design, and
             checked designs with employees and stakeholders before engineering started building.
           </Heading>
           <div className="mt-10 grid grid-cols-2 gap-5 md:mt-14 md:grid-cols-4">
             {WIREFRAMES.map((item, i) => (
-              <Shot key={item.key} group={WIREFRAMES} index={i} title={WIREFRAME_CAPTIONS[i][0]} text={WIREFRAME_CAPTIONS[i][1]} />
+              <Shot
+                key={item.key}
+                group={WIREFRAMES}
+                index={i}
+                title={WIREFRAME_CAPTIONS[i][0]}
+                text={WIREFRAME_CAPTIONS[i][1]}
+                sizes="(min-width: 768px) 240px, 40vw"
+              />
             ))}
           </div>
 
           <div className="mt-20 md:mt-28">
-            <SubHead title="I explored three early directions.">
+            <SubHead title="I explored three early directions">
               Each had a problem that showed up in testing. The final design keeps what worked: a clear list of
               categories, a preview on each row, and a separate screen for editing.
             </SubHead>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
               {DIRECTIONS.map((item, i) => (
-                <Shot key={item.key} group={DIRECTIONS} index={i} title={DIRECTION_CAPTIONS[i][0]} text={DIRECTION_CAPTIONS[i][1]} />
+                <Shot
+                  key={item.key}
+                  as="h4"
+                  group={DIRECTIONS}
+                  index={i}
+                  title={DIRECTION_CAPTIONS[i][0]}
+                  text={DIRECTION_CAPTIONS[i][1]}
+                  sizes="(min-width: 768px) 330px, 88vw"
+                />
               ))}
             </div>
           </div>
@@ -630,7 +647,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Final design ── */}
       <section className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Final design" title="The final design in four screens." />
+          <Heading eyebrow="Final design" title="The final design in four screens" />
           <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-6">
             {FINAL.map((item, i) => (
               <Reveal key={item.key} blur={false} delay={i * 0.06}>
@@ -665,7 +682,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
               />
             </Reveal>
             <div>
-              <SubHead eyebrow="Prototype" title="The whole flow, start to finish.">
+              <SubHead eyebrow="Prototype" title="The whole flow, start to finish">
                 Changing a preferred name takes five taps and a few keystrokes.
               </SubHead>
               <Stagger as="ol" className="mt-6 border-b border-[var(--hairline)]" stagger={0.06}>
@@ -685,7 +702,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                   <>Back on Names, the new preferred name is already there.</>,
                 ].map((step, i) => (
                   <StaggerItem as="li" key={i} className="hairline-t flex gap-4 py-3.5">
-                    <span className="w-5 shrink-0 font-semibold tabular-nums text-[var(--brand-blue)]">{i + 1}</span>
+                    <span className="w-5 shrink-0 font-semibold tabular-nums text-[var(--brand-blue-text)]">{i + 1}</span>
                     <span className="t-body">{step}</span>
                   </StaggerItem>
                 ))}
@@ -697,7 +714,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             <Decision
               index={0}
               eyebrow="Decision 1 · The category list"
-              title="Each row shows what’s inside."
+              title="Each row shows what’s inside"
               points={[
                 ["Title and preview", "“Names · Legal name, Preferred name” tells people what they’ll find before they tap."],
                 ["The same row everywhere", "I used the same Stencil list row for every category, so the page is easy to scan and works well with screen readers."],
@@ -707,17 +724,17 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             <Decision
               index={1}
               eyebrow="Decision 2 · View, then edit"
-              title="People see their details before they edit."
+              title="People see their details before they edit"
               points={[
                 ["Current values first", "Legal and preferred names are shown up front, so people can check them before changing anything."],
-                ["Actions next to the data", "Edit and Add sit beside the name they change. Delete has its own labelled icon."],
+                ["Actions next to the data", "Edit and Add sit beside the name they change. Delete has its own labeled icon."],
                 ["Legal and preferred names together", "The preferred name is how someone wants to be known at work. The legal name is still used for pay and compliance."],
               ]}
             />
             <Decision
               index={2}
               eyebrow="Decision 3 · The edit screen"
-              title="Editing happens on its own screen."
+              title="Editing happens on its own screen"
               points={[
                 ["A short explanation", "A plain-language definition of “preferred name” sits at the top of the form."],
                 ["Pre-filled fields", "Current values are already filled in, and optional fields are marked “optional.”"],
@@ -728,7 +745,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
 
           <Stagger className="mt-20 grid gap-5 md:mt-28 md:grid-cols-2">
             <StaggerItem className="h-full">
-              <LabelledCard label="Design system" title="I designed ESS with Stencil.">
+              <LabelledCard label="Design system" title="I designed ESS with Stencil">
                 Stencil is Amazon’s design system for employee-facing products. It gave the team accessible, consistent
                 components from the start and helped engineering build faster. Employees already knew it from other Amazon
                 tools, so ESS felt familiar right away. I designed new pieces, like the category row with a preview, so
@@ -736,7 +753,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
               </LabelledCard>
             </StaggerItem>
             <StaggerItem className="h-full">
-              <LabelledCard label="Layout" title="One layout for every screen size.">
+              <LabelledCard label="Layout" title="One layout for every screen size">
                 4 columns on mobile and 6 on tablet. On desktop the same 6 columns sit in the center, so forms stay at a
                 comfortable width on wide screens.
               </LabelledCard>
@@ -748,7 +765,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Sensitive information and accessibility ── */}
       <section id="accessibility" className="section">
         <div className="container-x">
-          <Heading eyebrow="Sensitive information" title="I designed the sensitive questions with care.">
+          <Heading eyebrow="Sensitive information" title="I designed the sensitive questions with care">
             ESS added self-identification for the first time: gender and sexual orientation, race and ethnicity, military
             status and disability. People share these details when they understand why we ask and who will see them.
           </Heading>
@@ -766,7 +783,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </Stagger>
 
           <div className="mt-20 md:mt-28">
-            <SubHead eyebrow="Accessibility" title="Accessibility was planned from the start.">
+            <SubHead eyebrow="Accessibility" title="Accessibility was planned from the start">
               I wrote accessibility specs for each screen as part of the handoff to engineering. Since I was also designing
               disability self-identification, it was especially important that the experience itself was fully accessible.
             </SubHead>
@@ -798,8 +815,8 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
         <div className="container-x relative">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
             <div>
-              <Heading eyebrow="Launch" title="ESS is live in AtoZ.">
-                We released it in five stages over twelve months, and I supported engineering through each one. The live
+              <Heading eyebrow="Launch" title="ESS is live in A to Z">
+                It was released in five stages over twelve months, and I supported engineering through each one. The live
                 page now has sixteen categories, from names to self-identification.
               </Heading>
               <Points
@@ -824,7 +841,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           </div>
 
           <div className="mt-24 md:mt-32">
-            <Heading eyebrow="Impact" title="What changed after launch." />
+            <Heading eyebrow="Impact" title="What changed after launch" />
             <Stagger className="mt-10 grid gap-5 md:mt-14 md:grid-cols-3">
               {[
                 { value: 500, suffix: "K+", text: "personal information changes submitted by employees since launch" },
@@ -841,8 +858,8 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             </Stagger>
             <Stagger className="mt-5 grid gap-5 md:grid-cols-2">
               {[
-                ["All goals met", "We met every product and business goal for 2022 and 2023."],
-                ["Stretch goal met", "We expanded gender and disability options worldwide, and added sexual orientation and transgender identification in several countries."],
+                ["All goals met", "ESS met every product and business goal for 2022 and 2023."],
+                ["Stretch goal met", "Gender and disability options expanded worldwide, and several countries added sexual orientation and transgender identification."],
                 ["Old tool replaced", "Personal information moved off PeopleSoft and into Amazon’s own HR system (HCM)."],
                 ["Less work for HR", "Routine updates no longer go through an HR associate, and clear categories make each one easy to find."],
               ].map(([title, text]) => (
@@ -859,13 +876,13 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div>
-            <Heading eyebrow="What’s next" title="ESS made new guided journeys possible.">
+            <Heading eyebrow="What’s next" title="ESS made new guided journeys possible">
               Because all categories now live in one system, I could design guided flows on top of them.
             </Heading>
             <Points
               className="mt-6"
               items={[
-                ["Life events.", "Step-by-step help for things like getting married or having a child. I designed this as a concept, and it has its own case study."],
+                ["Life events.", "Step-by-step help for things like getting married or having a child. I designed this as a concept."],
                 ["Keeping details current.", "Reminders to review emergency contacts and addresses."],
                 ["Better measurement.", "Tracking task completion and HR cases avoided for each category."],
               ]}
@@ -900,7 +917,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── What I learned ── */}
       <section className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Reflection" title="What I learned." />
+          <Heading eyebrow="Reflection" title="What I learned" />
           <Stagger className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-10">
             {[
               ["Structure matters most.", "Most of the improvement came from naming and grouping, before any visual polish."],
@@ -974,7 +991,7 @@ function IaLevel({ label, children }: { label: string; children: ReactNode }) {
 
 function Num({ n }: { n: number }) {
   return (
-    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--brand-blue)] text-[0.72rem] font-semibold tabular-nums text-white">
+    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--brand-blue-fill)] text-[0.72rem] font-semibold tabular-nums text-white">
       {n}
     </span>
   );
@@ -989,15 +1006,29 @@ function Note({ children }: { children: ReactNode }) {
 }
 
 /** A framed image with a title and a sentence under it, opening in the lightbox. */
-function Shot({ group: items, index, title, text }: { group: LightboxItem[]; index: number; title: string; text: string }) {
+function Shot({
+  group: items,
+  index,
+  title,
+  text,
+  sizes,
+  as: H = "h3",
+}: {
+  group: LightboxItem[];
+  index: number;
+  title: string;
+  text: string;
+  sizes: string;
+  as?: "h3" | "h4";
+}) {
   return (
     <Reveal blur={false} delay={index * 0.06}>
       <figure>
         <div className="rounded-[24px] bg-[var(--bg-2)] p-3 md:p-4">
-          <ZoomImage group={items} index={index} sizes="(min-width: 1024px) 300px, 46vw" label="image" />
+          <ZoomImage group={items} index={index} sizes={sizes} label="image" />
         </div>
         <figcaption className="mt-4 px-1">
-          <h4 className={cardTitle}>{title}</h4>
+          <H className={cardTitle}>{title}</H>
           <p className="t-body mt-1">{text}</p>
         </figcaption>
       </figure>

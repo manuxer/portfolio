@@ -47,9 +47,9 @@ export const projects: ProjectSummary[] = [
   },
   {
     id: 14,
-    title: "Joining Amazon, from offer to Day 1",
+    title: "Joining Amazon, from offer to Day\u00a01",
     category: "UX | Product design | Research",
-    description: "How I redesigned the weeks between a job offer and Day 1 at Amazon, for new hires and their managers.",
+    description: "How I redesigned the weeks between a job offer and Day\u00a01 at Amazon, for new hires and their managers.",
     image: joiningCard,
   },
   {

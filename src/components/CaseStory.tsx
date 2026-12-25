@@ -43,7 +43,7 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
 
   return (
     <article>
-      <CaseHero id={project.id} image={project.hero} alt={project.title} />
+      <CaseHero id={project.id} image={project.hero} alt={project.heroAlt} />
 
       <section className="relative pb-20 pt-14 md:pb-28 md:pt-20">
         <div className="container-x relative">
@@ -175,7 +175,7 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
                   <p className="t-label">{mainIdea.fieldsLabel}</p>
                   <dl className="mt-4">
                     {mainIdea.fields.map(([label, value]) => (
-                      <div key={label} className="hairline-t grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-4 py-3.5">
+                      <div key={label} className="hairline-t grid grid-cols-[minmax(max-content,0.8fr)_minmax(0,1.4fr)] gap-4 py-3.5">
                         <dt className="text-[0.95rem] text-fg-2">{label}</dt>
                         <dd className="text-[0.97rem] font-semibold leading-snug text-fg">{value}</dd>
                       </div>

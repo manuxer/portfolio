@@ -262,7 +262,7 @@ const INTAKE_STEPS: Point[] = [
 
 const INTAKE_NOTES = [
   "Plain language first, with suggestions like “Time off & leave” and no leave-type jargon.",
-  "The input hints at the next step, for example “Upload supporting document”.",
+  "The input hints at the next step, for example “Upload supporting document.”",
   "John confirms twice: the details, then the submit.",
   "Every answer has a “Was this helpful?” control.",
 ];
@@ -462,7 +462,7 @@ const ANATOMY: LightboxItem[] = [
   {
     key: "anatomy-0",
     src: azaAnatomy,
-    alt: "AZA panel on the AtoZ website with its parts labeled: header, contextual bar, output area, input area and footer, and the plugin scope marked",
+    alt: "AZA panel on the A to Z website with its parts labeled: header, contextual bar, output area, input area and footer, and the plugin scope marked",
   },
 ];
 
@@ -510,7 +510,7 @@ const UPDATES = screens("updates", [
     shape: "phone",
     title: "Status page",
     text: "Five stages, with an estimated date for the next one",
-    alt: "AtoZ request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
+    alt: "A to Z request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
   },
   {
     src: email,
@@ -538,7 +538,7 @@ const UPDATES = screens("updates", [
     shape: "phone",
     title: "Home screen tile",
     text: "Status next to shifts and pay",
-    alt: "AtoZ home screen with a pending review tile for the intermittent leave request",
+    alt: "A to Z home screen with a pending review tile for the intermittent leave request",
   },
 ]);
 
@@ -579,7 +579,7 @@ const RESOLVED = screens("resolved", [
   {
     src: resolved,
     shape: "phone",
-    alt: "AtoZ request details for John’s intermittent leave request, closed, with all five stages complete",
+    alt: "A to Z request details for John’s intermittent leave request, closed, with all five stages complete",
   },
 ]);
 

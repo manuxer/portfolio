@@ -46,6 +46,8 @@
   --brand-red: #db5240;
   --brand-green: #56a65d;
   --brand-blue: #5b81c1;
+  --brand-blue-text: #3c62a3; /* small text: 4.5:1 on every light surface */
+  --brand-blue-fill: #4a70b0; /* behind small white text */
   --aurora-opacity: 0.5;
 
   --positive: #1f8a3b;
@@ -97,6 +99,8 @@
   --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 60px -24px rgb(0 0 0 / 0.9);
 
   --aurora-opacity: 0.38;
+
+  --brand-blue-text: #7aa0dd;
 
   --positive: #4cd964;
   --neutral: #ffcc4d;

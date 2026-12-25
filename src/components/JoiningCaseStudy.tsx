@@ -71,7 +71,7 @@ const rule = "border-t border-[color-mix(in_srgb,currentColor_16%,transparent)]"
 const SUMMARY: Labelled[] = [
   {
     label: "The problem",
-    text: "Between accepting an offer and Day 1, new hires were on their own, and their managers couldn’t see how they were doing.",
+    text: "Between accepting an offer and Day\u00a01, new hires were on their own, and their managers couldn’t see how they were doing.",
   },
   {
     label: "What I did",
@@ -147,7 +147,7 @@ const RULES: Point[] = [
   { title: "Show progress", text: "People always know where they stand." },
   { title: "Explain the wait", text: "Say who is working on it and what comes next." },
   { title: "Help on every step", text: "Answers next to each step, and an easy way to reach a person." },
-  { title: "Same app on Day 1", text: "The pre-boarding app becomes the employee app." },
+  { title: "Same app on Day\u00a01", text: "The pre-boarding app becomes the employee app." },
 ];
 
 const OPTIONS = [
@@ -155,7 +155,7 @@ const OPTIONS = [
     label: "Option A",
     title: "A separate website",
     pros: "Quick to build.",
-    cons: "Another login, and people stop using it on Day 1.",
+    cons: "Another login, and people stop using it on Day\u00a01.",
   },
   { label: "Option B", title: "An email checklist", pros: "Very little to build.", cons: "Email can’t show progress." },
   {
@@ -174,7 +174,7 @@ interface Stat {
 }
 
 const DAMIEN_STATS: Stat[] = [
-  { value: 28, label: "days to Day 1" },
+  { value: 28, label: "days to Day\u00a01" },
   { value: 11, label: "steps to finish" },
 ];
 
@@ -189,7 +189,7 @@ const STATES = [
 const EMMA_POINTS: Point[] = [
   {
     title: "Damien appears in her team list",
-    text: "He’s tagged ‘Pending start’, and an email links her straight to him.",
+    text: "He’s tagged “Pending start,” and an email links her straight to him.",
   },
   { title: "She can see what she needs to do", text: "Like reviewing his bio and planning his onboarding." },
   { title: "She never sees private details", text: "Like screening, immigration or health information." },
@@ -199,7 +199,7 @@ const RESULT_STATS: Stat[] = [
   { value: 0, label: "missed start dates from unfinished steps, in the pilot across 12 hires" },
   { value: 45, suffix: "%", label: "fewer status questions to HR per new hire" },
   { value: 65, suffix: "%", label: "fewer emails from managers chasing progress" },
-  { value: 95, suffix: "%", label: "of new hires felt ready for Day 1 in the pre-start survey" },
+  { value: 95, suffix: "%", label: "of new hires felt ready for Day\u00a01 in the pre-start survey" },
 ];
 
 const KEY_FEATURES = [
@@ -209,7 +209,7 @@ const KEY_FEATURES = [
   "Background check tracker with FAQs",
   "MyHR help on every step, with request tracking",
   "Safe defaults for logins and laptops",
-  "Day 1 in the same app",
+  "Day\u00a01 in the same app",
   "“Pending start” tag and two tasks in Manager Hub",
   "No screening, immigration or health details for managers",
 ];
@@ -338,7 +338,7 @@ const BGC = screens("bgc", [
     src: bgcFaqs,
     shape: "phone",
     title: "FAQs",
-    text: "The FAQs come from real questions, like ‘Can I still start on time?’ Buttons at the bottom go to the next step.",
+    text: "The FAQs come from real questions, like “Can I still start on time?” Buttons at the bottom go to the next step.",
     alt: "Background check FAQs, including whether he can start if the check isn’t done on time, then buttons to the next and previous steps",
   },
 ]);
@@ -402,8 +402,8 @@ const DAY_ONE = screens("day1", [
   {
     src: dayOneSignIn,
     shape: "phone",
-    title: "Day 1 sign-in",
-    text: "On Day 1, he signs in with his new work login.",
+    title: "Day\u00a01 sign-in",
+    text: "On Day\u00a01, he signs in with his new work login.",
     alt: "A to Z log-in on Day 1 with a Welcome to day 1 banner asking him to log in as a corporate Amazonian",
   },
   {
@@ -461,7 +461,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
               <WordsReveal as="h1" text={project.title} className="t-headline mt-3" delay={0.05} stagger={0.05} />
               <Reveal delay={0.25}>
                 <p className="t-lead mt-6 max-w-2xl">
-                  How I redesigned the weeks between a job offer and Day 1 at Amazon. New hires get one app that takes them
+                  How I redesigned the weeks between a job offer and Day&nbsp;1 at Amazon. New hires get one app that takes them
                   all the way to their first day, and their managers can follow along.
                 </p>
               </Reveal>
@@ -500,7 +500,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
       {/* ── Overview: the problem ── */}
       <section id="overview" className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Overview" title="Between ‘yes’ and Day 1, new hires were on their own" />
+          <Heading eyebrow="Overview" title="Between “yes” and Day&nbsp;1, new hires were on their own" />
           <div className="mt-8 max-w-3xl space-y-5">
             <Reveal>
               <p className="t-body-lg">
@@ -586,7 +586,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
 
           <div>
             <Heading eyebrow="The big decision" title="Where should this live?">
-              I recommended the hardest option because people keep using it after Day 1.
+              I recommended the hardest option because people keep using it after Day&nbsp;1.
             </Heading>
             <Stagger className="mt-10 grid gap-5 md:mt-14 lg:grid-cols-3">
               {OPTIONS.map((o) => (
@@ -595,7 +595,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
                     <div className="flex items-center gap-3">
                       <p className="t-label !text-current opacity-70">{o.label}</p>
                       {o.chosen && (
-                        <span className="rounded-full bg-[var(--brand-blue)] px-2.5 py-0.5 text-[0.8rem] font-semibold text-white">
+                        <span className="rounded-full bg-[var(--brand-blue-fill)] px-2.5 py-0.5 text-[0.8rem] font-semibold text-white">
                           Chosen
                         </span>
                       )}
@@ -619,7 +619,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
               <p className={callout}>
                 I recommended building it inside A to Z, the app every Amazon employee already uses. It was the hardest to build,
                 because new hires don’t have an employee account yet. But A to Z already had sign-in, notifications and a
-                design system, and people keep using it after Day 1.
+                design system, and people keep using it after Day&nbsp;1.
               </p>
             </Reveal>
           </div>
@@ -719,7 +719,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             </div>
 
             <div>
-              <StoryHead face={DAMIEN} label="Damien · Day 1" title="Day 1 in the same app">
+              <StoryHead face={DAMIEN} label="Damien · Day&nbsp;1" title="Day&nbsp;1 in the same app">
                 Damien signs in to the same app he’s been using for weeks. He doesn’t need to download anything or learn a
                 new app, which was one of the main reasons I recommended building this inside A to Z.
               </StoryHead>
@@ -762,7 +762,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
               <p className={callout}>
                 Pre-boarding includes very personal information, like background check results, immigration status and
                 health accommodations. Emma never sees any of that. If something might delay the start date, the right team
-                contacts her directly. On Day 1, the “Pending start” tag goes away, and Damien is part of her team.
+                contacts her directly. On Day&nbsp;1, the “Pending start” tag goes away, and Damien is part of her team.
               </p>
             </Reveal>
           </div>

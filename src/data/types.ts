@@ -77,6 +77,7 @@ export interface StoryCaseStudy {
   category: string;
   description: string;
   hero: ImageSource;
+  heroAlt: string;
   meta: Array<[label: string, value: string]>;
   summary: Labelled[];
   problem: {

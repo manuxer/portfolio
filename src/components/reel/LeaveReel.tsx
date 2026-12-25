@@ -43,7 +43,7 @@ const RESULTS: Figure[] = [
 const UPDATES: StripItem[] = [
   {
     src: detailsProgress,
-    alt: "AtoZ request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
+    alt: "A to Z request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
   },
   {
     src: email,
@@ -58,7 +58,7 @@ const UPDATES: StripItem[] = [
     src: lockPending,
     alt: "Lock screen with an A to Z push notification, pending review: intermittent leave, and a matching text message",
   },
-  { src: homeTile, alt: "AtoZ home screen with a pending review tile for the intermittent leave request" },
+  { src: homeTile, alt: "A to Z home screen with a pending review tile for the intermittent leave request" },
 ];
 
 const REVIEW_ZOOM = { scale: 1.7, x: 0, y: 58 };
@@ -184,7 +184,7 @@ const SCENES: Scene[] = [
     media: ({ box, reduced }) => (
       <Rise
         src={resolved}
-        alt="AtoZ request details for John’s intermittent leave request, closed, with all five stages complete"
+        alt="A to Z request details for John’s intermittent leave request, closed, with all five stages complete"
         glow="rgb(76 217 100 / 0.35)"
         box={box}
         reduced={reduced}

@@ -23,6 +23,8 @@ const alice: StoryCaseStudy = {
   description:
     "ALICE is an AI assistant in Amazon’s A to Z app. Employees describe their situation in their own words, and ALICE turns it into the right request, then lets them check everything before it’s sent.",
   hero: aliceIntro,
+  heroAlt:
+    "Two phone screens on a purple and blue background: Sam’s A to Z home screen with a Search or ask anything field, and the assistant’s first screen asking How can I help?",
   meta: [
     ["Company", "Amazon, Disability and Leave Services (DLS)"],
     ["Timeline", "6 months"],
