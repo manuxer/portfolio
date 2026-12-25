@@ -16,7 +16,7 @@
   --surface: #ffffff;
   --fg: #1d1d1f;
   --fg-2: #6e6e73;
-  --fg-3: #86868b;
+  --fg-3: #707075; /* 4.5:1 on --bg-2, the darkest light surface */
   --hairline: rgb(0 0 0 / 0.08);
   --hairline-strong: rgb(0 0 0 / 0.14);
   --link: #0066cc;
@@ -207,6 +207,7 @@
   }
 
   .section-alt {
+    --section-bg: var(--bg-2);
     background: var(--bg-2);
   }
 
@@ -522,6 +523,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.15rem;
+    min-height: 24px;
     color: var(--link);
     font-weight: 500;
   }
@@ -786,6 +788,31 @@
     inset: auto 0 0 0;
     height: 40%;
     background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+
+  /* Behind a section the light is fainter, and it fades into the section's colour at the top and
+     bottom, so it never ends in a line. */
+  .aurora-ambient {
+    --aurora-opacity: 0.2;
+  }
+  [data-theme="dark"] .aurora-ambient {
+    --aurora-opacity: 0.15;
+  }
+  .aurora-ambient::before,
+  .aurora-ambient::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: min(45%, 320px);
+    background: linear-gradient(var(--section-bg, var(--bg)), transparent);
+  }
+  .aurora-ambient::before {
+    top: 0;
+  }
+  .aurora-ambient::after {
+    bottom: 0;
+    rotate: 180deg;
   }
 
   /* Rotating brand glow behind the contact panel (Siri-style halo). */

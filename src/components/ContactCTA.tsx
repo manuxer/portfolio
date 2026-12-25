@@ -63,7 +63,7 @@ function CopyEmail() {
 /** "Interested in working together?" — closes every page. */
 export function ContactCTA() {
   return (
-    <section className="section pb-10">
+    <section className="section overflow-x-clip pb-10">
       <div className="container-x">
         <Reveal blur={false}>
           <div className="relative rounded-[40px]">
@@ -72,7 +72,7 @@ export function ContactCTA() {
               <h2 className="t-title mx-auto max-w-[16ch]">Interested in working together?</h2>
               <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <ButtonAnchor href={MAILTO} size="lg">
-                  Let's talk <ArrowRight size={18} className="nudge-x" />
+                  Let’s talk <ArrowRight size={18} className="nudge-x" />
                 </ButtonAnchor>
                 <CopyEmail />
               </div>

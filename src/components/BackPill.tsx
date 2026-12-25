@@ -3,7 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { useSpecular } from "@/hooks/useSpecular";
 import { cn } from "@/lib/cn";
 
-/** Glass "‹ Back to Projects" pill that floats over hero media. */
+/** Glass "‹ Back to projects" pill that floats over hero media. */
 export function BackPill({ className }: { className?: string }) {
   const onPointerMove = useSpecular<HTMLAnchorElement>();
   return (
@@ -17,7 +17,7 @@ export function BackPill({ className }: { className?: string }) {
       )}
     >
       <ChevronLeft size={17} strokeWidth={2.2} className="nudge-left -ml-1" />
-      Back to Projects
+      Back to projects
     </Link>
   );
 }

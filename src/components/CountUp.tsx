@@ -20,12 +20,13 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduced = useReducedMotion();
+  const final = `${prefix}${value.toFixed(decimals)}${suffix}`;
 
   useEffect(() => {
     const el = ref.current;
     if (!el || !inView) return;
     if (reduced) {
-      el.textContent = `${prefix}${value.toFixed(decimals)}${suffix}`;
+      el.textContent = final;
       return;
     }
     const controls = animate(0, value, {
@@ -36,13 +37,17 @@ export function CountUp({
       },
     });
     return () => controls.stop();
-  }, [inView, value, prefix, suffix, decimals, reduced]);
+  }, [inView, value, prefix, suffix, decimals, reduced, final]);
 
   return (
-    <span ref={ref} className={className} aria-label={`${prefix}${value.toFixed(decimals)}${suffix}`}>
-      {prefix}
-      {(0).toFixed(decimals)}
-      {suffix}
+    <span className={className}>
+      {/* The counting is for the eye; screen readers get the number itself. */}
+      <span className="sr-only">{final}</span>
+      <span ref={ref} aria-hidden="true">
+        {prefix}
+        {(0).toFixed(decimals)}
+        {suffix}
+      </span>
     </span>
   );
 }

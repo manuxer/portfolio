@@ -38,7 +38,7 @@ export function Navbar() {
         <Link to="/" viewTransition className="logo-link flex h-10 items-center gap-2.5 rounded-full px-2 text-fg">
           <Logo className="site-logo h-7" />
           <span className="text-[0.95rem] font-semibold tracking-[-0.02em]">manuxer</span>
-          <span className="sr-only">— home</span>
+          <span className="sr-only">, home</span>
         </Link>
 
         <ul className="hidden items-center md:flex" onPointerLeave={() => setHovered(null)}>

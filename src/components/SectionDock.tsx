@@ -15,6 +15,8 @@ export interface DockItem {
 export function SectionDock({ items }: { items: DockItem[] }) {
   const [active, setActive] = useState(items[0]?.id);
   const [visible, setVisible] = useState(false);
+  /** Whether chips are scrolled out of sight on either side; those edges fade instead of cutting a word. */
+  const [more, setMore] = useState({ left: false, right: false });
   const listRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
@@ -34,17 +36,17 @@ export function SectionDock({ items }: { items: DockItem[] }) {
     return () => observer.disconnect();
   }, [items]);
 
-  // Show between the first section and the footer.
+  // Show from the first section until the next-project card (or the footer) comes up.
   useEffect(() => {
     const first = document.getElementById(items[0]?.id ?? "");
-    const footer = document.querySelector("footer");
+    const end = document.querySelector("[data-dock-end]") ?? document.querySelector("footer");
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const startY = first ? first.getBoundingClientRect().top : 0;
-        const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
-        setVisible(startY < window.innerHeight * 0.6 && footerTop > window.innerHeight - 40);
+        const endY = end ? end.getBoundingClientRect().top : Infinity;
+        setVisible(startY < window.innerHeight * 0.6 && endY > window.innerHeight - 40);
       });
     };
     update();
@@ -65,6 +67,24 @@ export function SectionDock({ items }: { items: DockItem[] }) {
     list.scrollTo({ left: chip.offsetLeft - list.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
   }, [active, visible]);
 
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const update = () => {
+      const left = list.scrollLeft > 4;
+      const right = list.scrollLeft < list.scrollWidth - list.clientWidth - 4;
+      setMore((m) => (m.left === left && m.right === right ? m : { left, right }));
+    };
+    update();
+    list.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      list.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [visible, items]);
+  const edges = `linear-gradient(90deg, ${more.left ? "transparent" : "#000"}, #000 28px, #000 calc(100% - 28px), ${more.right ? "transparent" : "#000"})`;
+
   const jump = (id: string) => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -82,7 +102,11 @@ export function SectionDock({ items }: { items: DockItem[] }) {
           transition={spring.smooth}
         >
           <div className="glass glass-strong glass-rim relative max-w-full overflow-hidden rounded-full p-1.5">
-            <div ref={listRef} className="no-scrollbar relative flex overflow-x-auto">
+            <div
+              ref={listRef}
+              className="no-scrollbar relative flex overflow-x-auto"
+              style={more.left || more.right ? { maskImage: edges, WebkitMaskImage: edges } : undefined}
+            >
               {items.map((item) => (
                 <button
                   key={item.id}

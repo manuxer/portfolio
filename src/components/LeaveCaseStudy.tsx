@@ -620,7 +620,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                   ["Timeline", "6 months"],
                   ["Year", "2024–2025"],
                   ["My role", "Lead Product Designer"],
-                  ["Platform", "A to Z app and A to Z Assistant, USC, US"],
+                  ["Platform", "A to Z app, A to Z Assistant and USC (US)"],
                 ]}
               />
             </Reveal>
@@ -761,11 +761,11 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                         : "glass glass-soft glass-rim",
                     )}
                   >
-                    <span className="font-[family-name:var(--font-display)] text-[0.85rem] font-semibold tabular-nums text-fg-3">
+                    <span className="font-[family-name:var(--font-display)] text-[0.85rem] font-semibold tabular-nums text-fg/70">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <p className="mt-2 text-[1.05rem] font-semibold tracking-[-0.018em] text-fg">{step.name}</p>
-                    <p className="mt-1 text-[0.92rem] leading-snug text-fg-2">{step.text}</p>
+                    <p className={cn("mt-1 text-[0.92rem] leading-snug", step.person ? "text-fg/75" : "text-fg-2")}>{step.text}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -823,7 +823,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Story 1: the request */}
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Intermittent leave" title="From one sentence to a submitted request" />
-              <div className="mt-10 grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+              <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
                 <Reveal blur={false}>
                   <LoopVideo
                     src={johnVideo}
@@ -876,7 +876,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Story 1: asking AZA */}
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Asking AZA" title="John can ask AZA where his request stands" />
-              <div className="mt-12 grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
+              <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
                 <Reveal blur={false}>
                   <LoopVideo
                     src={askVideo}
@@ -958,7 +958,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Later: resolved */}
             <div>
               <StoryHead label="Later" title="John’s case is resolved" />
-              <div className="mt-12 grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
+              <div className="mt-12 grid grid-cols-1 items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
                 <Tile screen={RESOLVED.items[0]} group={RESOLVED.group} index={0} className="mx-auto md:mx-0" />
                 <div>
                   <Reveal>
@@ -1276,6 +1276,7 @@ function Pins({ marks }: { marks: Mark[] }) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 @container transition-transform duration-1000 ease-[var(--ease-out)] group-hover:scale-[1.015]"
     >
+      {/* The numbers are drawn by CSS, so they don't count as part of the button's name. */}
       {marks.map((mark, i) => (
         <span
           key={i}
@@ -1286,7 +1287,10 @@ function Pins({ marks }: { marks: Mark[] }) {
           )}
           style={{ left: `${mark.x}%`, top: `${mark.y}%` }}
         >
-          <span className="-rotate-45 text-[length:clamp(8px,2.1cqw,12px)] font-semibold leading-none tabular-nums">{i + 1}</span>
+          <span
+            data-n={i + 1}
+            className="-rotate-45 text-[length:clamp(8px,2.1cqw,12px)] font-semibold leading-none tabular-nums before:content-[attr(data-n)]"
+          />
         </span>
       ))}
     </span>

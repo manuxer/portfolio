@@ -16,7 +16,7 @@ export default function NotFound() {
           <h1 className="t-display text-gradient-brand">404</h1>
           <p className="t-lead mt-4">Oops! Page not found</p>
           <ButtonLink to="/" className="group mt-9">
-            <ArrowLeft size={17} className="nudge-left" /> Return to Home
+            <ArrowLeft size={17} className="nudge-left" /> Back to home
           </ButtonLink>
         </div>
       </Reveal>
