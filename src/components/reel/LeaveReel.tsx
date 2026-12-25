@@ -43,7 +43,7 @@ const RESULTS: Figure[] = [
 const UPDATES: StripItem[] = [
   {
     src: detailsProgress,
-    alt: "AtoZ request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
+    alt: "A to Z request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
   },
   {
     src: email,
@@ -58,7 +58,7 @@ const UPDATES: StripItem[] = [
     src: lockPending,
     alt: "Lock screen with an A to Z push notification, pending review: intermittent leave, and a matching text message",
   },
-  { src: homeTile, alt: "AtoZ home screen with a pending review tile for the intermittent leave request" },
+  { src: homeTile, alt: "A to Z home screen with a pending review tile for the intermittent leave request" },
 ];
 
 const REVIEW_ZOOM = { scale: 1.7, x: 0, y: 58 };
@@ -70,7 +70,7 @@ const SCENES: Scene[] = [
     kicker: "Amazon · Disability and Leave Services",
     title: "AI-assisted leave, from request to resolution",
     // A word joiner keeps the years on one line.
-    text: "Lead Product Designer · 6\u00a0months · 2024–\u20602025",
+    facts: ["Lead Product Designer", "6 months", "2024–2025"],
     length: 4.5,
     // In a tall space, the square crop keeps both screens large.
     media: ({ box, reduced }) => <HeroShot src={hero} alt={HERO_ALT} focus="64% 50%" box={box} reduced={reduced} />,
@@ -91,7 +91,7 @@ const SCENES: Scene[] = [
     kicker: "John · Employee",
     title: "John asks for leave in his own words",
     beats: [
-      { at: 0, text: "He opens the A to Z Assistant on his phone." },
+      { at: 0, text: "He opens the A\u00a0to\u00a0Z Assistant on his phone." },
       { at: 4, text: "He says what he needs. There are no leave types to pick from." },
       { at: 13, text: "AZA asks for his doctor’s note and reads it." },
       { at: 20, text: "It shows what it understood, and John confirms." },
@@ -184,7 +184,7 @@ const SCENES: Scene[] = [
     media: ({ box, reduced }) => (
       <Rise
         src={resolved}
-        alt="AtoZ request details for John’s intermittent leave request, closed, with all five stages complete"
+        alt="A to Z request details for John’s intermittent leave request, closed, with all five stages complete"
         glow="rgb(76 217 100 / 0.35)"
         box={box}
         reduced={reduced}

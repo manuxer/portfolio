@@ -515,9 +515,12 @@ function Tally({ figure, delay, reduced }: { figure: Figure; delay: number; redu
     return () => controls.stop();
   }, [value, prefix, suffix, delay, reduced]);
   return (
-    <span ref={ref} aria-label={`${prefix}${value}${suffix}`}>
-      {prefix}0{suffix}
-    </span>
+    <>
+      <span className="sr-only">{`${prefix}${value}${suffix}`}</span>
+      <span ref={ref} aria-hidden="true">
+        {prefix}0{suffix}
+      </span>
+    </>
   );
 }
 

@@ -8,18 +8,27 @@ import {
   type MotionValue,
 } from "motion/react";
 import character from "@/assets/hero-character.webp?w=1100&format=webp&quality=86&imagetools";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const tiltSpring = { stiffness: 150, damping: 20, mass: 0.7 };
 
+interface HeroCharacterProps {
+  opacity: MotionValue<number>;
+  /** The first-load intro draws the avatar in, so there is no entrance here. */
+  staged: boolean;
+}
+
 /**
- * TEMPORARY (trial build): the 3D character beside the hero text, standing in
- * front of a frosted-glass slab. Pointer movement tilts the scene in depth and
- * slides a gloss highlight across the character (masked to its silhouette).
- * On the first load the intro draws the character in (`staged`), so there is no entrance then.
- * To remove: delete <HeroCharacter /> in pages/Home.tsx, this file, the hero-character
- * pictures in assets, and the avatar's part of src/intro/timeline.ts.
+ * The avatar beside the hero text, in front of a sheet of frosted glass. Pointer movement tilts
+ * the scene in depth and slides a gloss highlight across him (masked to his silhouette).
+ * Smaller screens have no room for him next to the text, so they don't download his picture either.
  */
-export function HeroCharacter({ opacity, staged }: { opacity: MotionValue<number>; staged: boolean }) {
+export function HeroCharacter(props: HeroCharacterProps) {
+  const roomy = useMediaQuery("(min-width: 64rem)"); // Tailwind's lg, where the text moves to the left
+  return roomy ? <Character {...props} /> : null;
+}
+
+function Character({ opacity, staged }: HeroCharacterProps) {
   const reduced = useReducedMotion();
   const rotateX = useSpring(0, tiltSpring);
   const rotateY = useSpring(0, tiltSpring);
@@ -55,11 +64,7 @@ export function HeroCharacter({ opacity, staged }: { opacity: MotionValue<number
 
   return (
     // Fills the hero from below the nav down to the fold, on the right of the text.
-    <motion.div
-      aria-hidden="true"
-      style={{ opacity }}
-      className="pointer-events-none absolute inset-0 hidden lg:block"
-    >
+    <motion.div aria-hidden="true" style={{ opacity }} className="pointer-events-none absolute inset-0">
       <div className="container-x relative h-full">
         <div
           onPointerMove={onPointerMove}

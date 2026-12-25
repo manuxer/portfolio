@@ -4,6 +4,7 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { PhonePlayer } from "@/components/PhonePlayer";
 import { Reveal } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { sandbox, type SandboxStudy } from "@/data/sandbox";
 import { useTitle } from "@/hooks/useTitle";
 
@@ -43,14 +44,14 @@ function Brief({ study }: { study: SandboxStudy }) {
       <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2" aria-label="Flow">
         {study.flow.map((step, i) => (
           <li key={step} className="flex items-center gap-1.5">
-            {i > 0 && <ArrowRight size={14} className="text-fg-3" aria-hidden="true" />}
             <span className="rounded-full bg-fg/[0.06] px-3.5 py-1.5 text-[0.9rem] font-medium text-fg">{step}</span>
+            {i < study.flow.length - 1 && <ArrowRight size={14} className="text-fg-3" aria-hidden="true" />}
           </li>
         ))}
       </ol>
 
       <div className="hairline-t mt-9 pt-6">
-        <h3 className="t-label">What I'd measure</h3>
+        <h3 className="t-label">What I’d measure</h3>
         <ul className="mt-3 space-y-1.5 text-[0.95rem] text-fg-2">
           {study.measure.map((m) => (
             <li key={m} className="flex gap-2.5">
@@ -65,7 +66,7 @@ function Brief({ study }: { study: SandboxStudy }) {
 }
 
 export function Component() {
-  useTitle("Sandbox");
+  useTitle(pages["/sandbox"].title);
 
   return (
     <>
@@ -99,7 +100,7 @@ export function Component() {
             key={study.slug}
             id={study.slug}
             aria-label={`${study.name}, ${study.domain}`}
-            className="scroll-mt-28 border-t border-[var(--hairline)] py-16 first:border-t-0 md:py-24"
+            className="-scroll-mt-10 border-t border-[var(--hairline)] py-16 first:border-t-0 md:py-24"
           >
             <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_300px] md:gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-24">
               <Reveal>

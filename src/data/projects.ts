@@ -8,10 +8,9 @@ import poLocatorCard from "@/assets/usps/po-locator/po-banner.webp?responsive";
 import postalStoreCard from "@/assets/usps/postal-store/usps-van-in-box.webp?responsive";
 import mbtaCard from "@/assets/legacy/files/MBTA/img/MBTA-hero.jpeg?responsive";
 import experimentsCard from "@/assets/legacy/files/Experiments/VisualSearch.png?responsive";
-import userworksCard from "@/assets/legacy/img/UW.png?responsive";
+import userworksCard from "@/assets/legacy/img/UW-logo.png?responsive";
 import artworkCard from "@/assets/legacy/files/MyPaintings/1.jpg?responsive";
 import type { Project, ProjectSummary } from "./types";
-
 
 /** The Work page, in display order. */
 export const projects: ProjectSummary[] = [
@@ -20,7 +19,7 @@ export const projects: ProjectSummary[] = [
     title: "AI-assisted leave, from request to resolution",
     category: "UX | Product design | Research | AI",
     description:
-      "Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents with Aza in USC, their case tool. A person approves every important decision.",
+      "Employees ask for leave in their own words, and AI helps case managers review their documents. A person approves every important decision.",
     image: leaveCard,
   },
   {
@@ -28,43 +27,45 @@ export const projects: ProjectSummary[] = [
     title: "Simplifying disability and leave requests with AI",
     category: "UX | Product design | Research | AI",
     description:
-      "A conversational AI system for streamlining disability and leave services intake, based on research with employees and ops associates",
+      "A conversational AI assistant for disability and leave requests, based on research with employees and ops associates.",
     image: aliceIntro,
   },
   {
     id: 11,
-    title: "AI Sign Language Interpretation Platform",
-    category: "UX | Product Design | Research | AI Accessibility",
+    title: "AI sign language interpretation platform",
+    category: "UX | Product design | Research | AI accessibility",
     description:
-      "An AI-powered sign language interpretation service supporting workplace accessibility for Amazon's global operations",
+      "An AI-powered sign language interpretation service supporting workplace accessibility for Amazon’s global operations.",
     image: asl,
+    whole: "#222f3e",
   },
   {
     id: 10,
-    title: "Personal information management in AtoZ",
+    title: "Personal information management in A\u00a0to\u00a0Z",
     category: "UX | Product design | Research",
     description: "How 1.5 million Amazon employees view and update their own personal information.",
     image: atozCard,
   },
   {
     id: 14,
-    title: "Joining Amazon, from offer to Day 1",
+    title: "Joining Amazon, from offer to Day\u00a01",
     category: "UX | Product design | Research",
-    description: "How I redesigned the weeks between a job offer and Day 1 at Amazon, for new hires and their managers.",
+    description: "How I redesigned the weeks between a job offer and Day\u00a01 at Amazon, for new hires and their managers.",
     image: joiningCard,
   },
   {
     id: 2,
     title: "Usability evaluation and interaction design",
     category: "UX | Research",
-    description: "Usability analysis and redesign of the Postal Service website",
+    description: "Usability analysis and redesign of the Postal Service website.",
     image: uspsCard,
+    logo: true,
   },
   {
     id: 12,
-    title: "PO Locator - Find USPS® Locations",
+    title: "PO Locator: find USPS® locations",
     category: "UX | Research",
-    description: "A tool to find USPS Locations on USPS.com (or send directions) and hours of operation.",
+    description: "A tool on USPS.com to find USPS® locations, get directions and check hours of operation.",
     image: poLocatorCard,
   },
   {
@@ -72,36 +73,39 @@ export const projects: ProjectSummary[] = [
     title: "USPS® Online Postal Store",
     category: "UX | Research",
     description:
-      "Online Postal Store - Order stamps, shipping supplies, and unique items only available from the United States Postal Service.",
+      "Where customers order stamps, shipping supplies, and unique items only available from the United States Postal Service.",
     image: postalStoreCard,
   },
   {
     id: 3,
     title: "Accessibility evaluation and inclusive design",
     category: "Accessibility",
-    description: "Accessibility evaluation and remediation of the MBTA intranet website",
+    description: "Accessibility evaluation and remediation of the MBTA intranet website.",
     image: mbtaCard,
   },
   {
     id: 4,
     title: "My experiments",
-    category: "UI/UX",
-    description: "A collection of my design experiments",
+    category: "UI | UX",
+    description: "A collection of my design experiments.",
     image: experimentsCard,
+    link: "View experiments",
   },
   {
     id: 5,
-    title: "Usability engineering",
-    category: "UX specialist",
-    description: "Design - Evaluate - Iterate",
+    title: "Design consulting at UserWorks",
+    category: "UX | Research | Accessibility",
+    description: "Usability engineering for UserWorks clients: design, evaluate, iterate.",
     image: userworksCard,
+    logo: true,
   },
   {
     id: 6,
     title: "My artwork",
-    category: "Artwork / Paintings",
-    description: "An artist is a simplifier.. Art is the elimination of the unnecessary!",
+    category: "Artwork | Paintings",
+    description: "An artist is a simplifier. Art is the elimination of the unnecessary!",
     image: artworkCard,
+    link: "View artwork",
   },
 ];
 

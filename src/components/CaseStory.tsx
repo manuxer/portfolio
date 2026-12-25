@@ -43,7 +43,7 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
 
   return (
     <article>
-      <CaseHero id={project.id} image={project.hero} alt={project.title} />
+      <CaseHero id={project.id} image={project.hero} alt={project.heroAlt} />
 
       <section className="relative pb-20 pt-14 md:pb-28 md:pt-20">
         <div className="container-x relative">
@@ -171,11 +171,11 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
                 </span>
               </Reveal>
               <Reveal blur={false} delay={0.15}>
-                <div className="surface-card p-7 md:p-9">
+                <div className="surface-card p-7 max-[359px]:p-5 md:p-9">
                   <p className="t-label">{mainIdea.fieldsLabel}</p>
                   <dl className="mt-4">
                     {mainIdea.fields.map(([label, value]) => (
-                      <div key={label} className="hairline-t grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] gap-4 py-3.5">
+                      <div key={label} className="hairline-t grid grid-cols-[minmax(max-content,0.8fr)_minmax(0,1.4fr)] gap-4 py-3.5">
                         <dt className="text-[0.95rem] text-fg-2">{label}</dt>
                         <dd className="text-[0.97rem] font-semibold leading-snug text-fg">{value}</dd>
                       </div>
@@ -246,8 +246,8 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
               <ol aria-label="Steps in every conversation" className="flex flex-wrap items-center gap-x-2 gap-y-3">
                 {howItWorks.steps.map((step, i) => (
                   <li key={step} className="flex items-center gap-2">
-                    {i > 0 && <ArrowRight size={16} className="text-fg-3" aria-hidden="true" />}
                     <span className="chip glass glass-soft">{step}</span>
+                    {i < howItWorks.steps.length - 1 && <ArrowRight size={16} className="text-fg-3" aria-hidden="true" />}
                   </li>
                 ))}
               </ol>

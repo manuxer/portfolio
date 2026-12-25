@@ -4,7 +4,7 @@ The home page gets designed in front of the visitor, on a blank canvas, in about
 
 1. A cursor called Manu draws an artboard the size of the visitor's window, then types the headline.
 2. It drags the brand gradient across the name, and the text below fills in.
-3. On screens wide enough for the avatar, it draws the sheet of glass behind him. He goes from line
+3. On screens wide enough for the avatar, it draws the sheet of glass behind it. The avatar goes from line
    drawing to clay to full colour.
 4. It draws a button and duplicates it, with a guide and the real gap between the two.
 5. It clicks Present. The artboard zooms up until it is the page and the header comes in. The cursor's
@@ -35,7 +35,7 @@ the intro follows along when the headline, the buttons or the layout change.
 ## Changing it
 
 - A new avatar picture needs its own line drawing and clay model, cut out the same way and with the same
-  proportions. Without `data-intro="avatar"` in the hero, the intro leaves him out.
+  proportions. Without `data-intro="avatar"` in the hero, the intro leaves the avatar out.
 - `PACE` at the top of `timeline.ts` speeds everything up or slows it down.
 - `ZOOM` is the size of the artboard. `intro.css` uses the same margins, so change them together.
 - The times in the timeline are seconds from the start, before `PACE`.

@@ -114,9 +114,11 @@ export function PhonePlayer({ file, label }: PhonePlayerProps) {
           role="img"
           aria-label={`Animated prototype: ${label}`}
         >
+          {/* A recording, in effect: its drawn buttons take no clicks or focus. */}
           <div
             ref={hostRef}
             aria-hidden="true"
+            inert
             className="absolute left-0 top-0 origin-top-left"
             style={{ width: SCREEN_W, height: SCREEN_H, transform: `scale(${scale})` }}
           />

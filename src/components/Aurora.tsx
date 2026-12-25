@@ -95,5 +95,5 @@ export function Ambient({ variant = "a" }: { variant?: "a" | "b" | "c" }) {
       { color: "var(--brand-blue)", left: "58%", top: "30%", size: "46vmax", dur: "34s", delay: "-6s" },
     ],
   };
-  return <Aurora blobs={sets[variant]} interactive={false} grain={false} className="opacity-40" />;
+  return <Aurora blobs={sets[variant]} interactive={false} grain={false} className="aurora-ambient" />;
 }

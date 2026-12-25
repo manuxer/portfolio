@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, FileText } from "lucide-react";
 import { Ambient } from "@/components/Aurora";
@@ -7,11 +7,12 @@ import { ContactCTA } from "@/components/ContactCTA";
 import { Img } from "@/components/Img";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
+import { pages } from "@/data/pages";
 import { useTitle } from "@/hooks/useTitle";
 import PROFILE from "@/assets/manu-portrait.png?responsive";
 
 const QUOTE =
-  "A simple design isn't just an obvious solution - it's one that solves the problem while leaving room for elegance and emotional connection.";
+  "A simple design isn’t just an obvious solution. It’s one that solves the problem while leaving room for elegance and emotional connection.";
 
 function Portrait() {
   const ref = useRef<HTMLDivElement>(null);
@@ -22,19 +23,16 @@ function Portrait() {
   return (
     <div ref={ref} className="media-frame aspect-[2/3] rounded-[36px] shadow-[var(--shadow-card-hover)]">
       <motion.div className="absolute inset-[-5%]" style={{ y }}>
-        <Img src={PROFILE} alt="Manu, UX Designer" sizes="(min-width: 768px) 520px, 92vw" priority className="h-full w-full object-cover" />
+        <Img src={PROFILE} alt="Portrait of Manu" sizes="(min-width: 768px) 520px, 92vw" priority className="h-full w-full object-cover" />
       </motion.div>
     </div>
   );
 }
 
 function Word({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
-  return (
-    <>
-      <motion.span style={{ opacity }}>{children}</motion.span>{" "}
-    </>
-  );
+  // Words that aren't lit yet stay readable (3:1 for type this large).
+  const opacity = useTransform(progress, range, [0.5, 1]);
+  return <motion.span style={{ opacity }}>{children}</motion.span>;
 }
 
 /** The quote lights up word by word as it is read (scroll-linked). */
@@ -45,26 +43,30 @@ function ScrollQuote() {
 
   return (
     <blockquote ref={ref} className="mx-auto max-w-5xl text-center">
-      <p className="t-title !font-semibold" aria-label={QUOTE}>
+      <p className="t-title !font-semibold">
+        <span className="sr-only">“{QUOTE}”</span>
         <span aria-hidden="true">
           <span className="text-fg-3">“</span>
           {words.map((w, i) => (
-            <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-              {w}
-            </Word>
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <Word progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+                {w}
+              </Word>
+            </Fragment>
           ))}
           <span className="text-fg-3">”</span>
         </span>
       </p>
       <Reveal delay={0.1}>
-        <footer className="mt-8 text-lg font-medium text-fg-2">— manuxer</footer>
+        <footer className="mt-8 text-lg font-medium text-fg-2">manuxer</footer>
       </Reveal>
     </blockquote>
   );
 }
 
 export function Component() {
-  useTitle("About");
+  useTitle(pages["/about"].title);
 
   return (
     <>
@@ -80,7 +82,7 @@ export function Component() {
               <StaggerItem>
                 <p>
                   My journey began in front-end engineering, where I discovered my true passion,{" "}
-                  <strong>User Experience Design</strong>. Over time, I've bridged the gap between technology and design,
+                  <strong>user experience design</strong>. Over time, I’ve bridged the gap between technology and design,
                   combining analytical thinking with creativity to craft products that truly serve people.
                 </p>
               </StaggerItem>
@@ -93,8 +95,8 @@ export function Component() {
               </StaggerItem>
               <StaggerItem>
                 <p>
-                  With <strong>14+ years of experience</strong> across tech, consulting, and agency environments, I've
-                  learned to thrive in ambiguity - transforming undefined, complex systems into intuitive, inclusive, and
+                  With <strong>14+ years of experience</strong> across tech, consulting, and agency environments, I’ve
+                  learned to thrive in ambiguity, transforming undefined, complex systems into intuitive, inclusive, and
                   scalable experiences that simplify workflows and empower millions of users worldwide. My process is
                   grounded in curiosity, collaboration, and a user-centric mindset that ensures every solution has real
                   impact.
@@ -102,13 +104,13 @@ export function Component() {
               </StaggerItem>
               <StaggerItem>
                 <p>
-                  Outside of work, you'll find me on the basketball court, with a paintbrush in hand, or experimenting in
-                  the kitchen - constantly exploring new ways to create, connect, and bring ideas to life.
+                  Outside of work, you’ll find me on the basketball court, with a paintbrush in hand, or experimenting in
+                  the kitchen, constantly exploring new ways to create, connect, and bring ideas to life.
                 </p>
               </StaggerItem>
               <StaggerItem>
                 <p>
-                  I'm excited to continue{" "}
+                  I’m excited to continue{" "}
                   <strong>designing experiences that shape the future of AI and human-centered technology</strong>, making
                   life simpler, smarter, and more meaningful for people everywhere.
                 </p>

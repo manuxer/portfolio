@@ -78,7 +78,7 @@ const SUMMARY: Labelled[] = [
   },
   {
     label: "What I did",
-    text: "Led research on both sides, recommended building on the A to Z Assistant, and designed the chat intake, proactive updates and AI document review.",
+    text: "Led research on both sides, recommended building on the A\u00a0to\u00a0Z Assistant, and designed the chat intake, proactive updates and AI document review.",
   },
   {
     label: "The result",
@@ -215,7 +215,7 @@ const STEPS: Array<{ name: string; text: string; person?: boolean }> = [
 const LAYERS: Labelled[] = [
   {
     label: "Experience",
-    text: "The AZA chat in A to Z, with summary cards, tap-to-answer buttons, document upload and feedback on every answer.",
+    text: "The AZA chat in A\u00a0to\u00a0Z, with summary cards, tap-to-answer buttons, document upload and feedback on every answer.",
   },
   {
     label: "AI",
@@ -262,7 +262,7 @@ const INTAKE_STEPS: Point[] = [
 
 const INTAKE_NOTES = [
   "Plain language first, with suggestions like “Time off & leave” and no leave-type jargon.",
-  "The input hints at the next step, for example “Upload supporting document”.",
+  "The input hints at the next step, for example “Upload supporting document.”",
   "John confirms twice: the details, then the submit.",
   "Every answer has a “Was this helpful?” control.",
 ];
@@ -337,7 +337,7 @@ const SAFEGUARDS: Labelled[] = [
 const PHASES = [
   { label: "Phase 1", employees: "Email notifications", managers: "Document extraction" },
   { label: "Phase 2", employees: "Mobile notifications", managers: "Document review summary" },
-  { label: "Phase 3", employees: "Request status details and the A to Z Assistant", managers: "Task automation" },
+  { label: "Phase 3", employees: "Request status details and the A\u00a0to\u00a0Z Assistant", managers: "Task automation" },
 ];
 
 type Result =
@@ -462,7 +462,7 @@ const ANATOMY: LightboxItem[] = [
   {
     key: "anatomy-0",
     src: azaAnatomy,
-    alt: "AZA panel on the AtoZ website with its parts labeled: header, contextual bar, output area, input area and footer, and the plugin scope marked",
+    alt: "AZA panel on the A to Z website with its parts labeled: header, contextual bar, output area, input area and footer, and the plugin scope marked",
   },
 ];
 
@@ -472,7 +472,7 @@ const INTAKE = screens("intake", [
     shape: "phone",
     title: "Describe the situation",
     text: "John explains what he needs in his own words",
-    alt: "John asks to request time off, AZA asks him to describe his situation, and John explains he needs time off for weekly medical appointments after surgery",
+    alt: "John asks to request time off, AZA asks what type of leave he needs or what his situation is, and John says he needs time off once a week for medical appointments for his surgery",
   },
   {
     src: intakeUpload,
@@ -510,7 +510,7 @@ const UPDATES = screens("updates", [
     shape: "phone",
     title: "Status page",
     text: "Five stages, with an estimated date for the next one",
-    alt: "AtoZ request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
+    alt: "A to Z request details: intermittent leave request assigned to an advisor, with case progress Submitted, Assigned, In progress, Pending response and Resolved",
   },
   {
     src: email,
@@ -538,7 +538,7 @@ const UPDATES = screens("updates", [
     shape: "phone",
     title: "Home screen tile",
     text: "Status next to shifts and pay",
-    alt: "AtoZ home screen with a pending review tile for the intermittent leave request",
+    alt: "A to Z home screen with a pending review tile for the intermittent leave request",
   },
 ]);
 
@@ -579,7 +579,7 @@ const RESOLVED = screens("resolved", [
   {
     src: resolved,
     shape: "phone",
-    alt: "AtoZ request details for John’s intermittent leave request, closed, with all five stages complete",
+    alt: "A to Z request details for John’s intermittent leave request, closed, with all five stages complete",
   },
 ]);
 
@@ -603,12 +603,12 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                 <p className="t-eyebrow">UX | Product design | Research | AI</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <p className="t-label mt-6 !text-fg">A to Z Assistant and Aza in USC</p>
+                <p className="t-label mt-6 !text-fg">A&nbsp;to&nbsp;Z Assistant and Aza in USC</p>
               </Reveal>
               <WordsReveal as="h1" text={project.title} className="t-headline mt-3" delay={0.05} stagger={0.05} />
               <Reveal delay={0.25}>
                 <p className="t-lead mt-6 max-w-2xl">
-                  Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents
+                  Employees ask for leave in their own words in the A&nbsp;to&nbsp;Z Assistant, and case managers review documents
                   with Aza in USC, their case tool. A person approves every important decision.
                 </p>
               </Reveal>
@@ -620,7 +620,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                   ["Timeline", "6 months"],
                   ["Year", "2024–2025"],
                   ["My role", "Lead Product Designer"],
-                  ["Platform", "A to Z app and A to Z Assistant, USC, US"],
+                  ["Platform", "A\u00a0to\u00a0Z app, A\u00a0to\u00a0Z Assistant and USC (US)"],
                 ]}
               />
             </Reveal>
@@ -713,11 +713,11 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
       <section id="approach" className="section section-alt">
         <div className="container-x space-y-28 md:space-y-36">
           <div>
-            <Heading eyebrow="Approach" title="Building on the A to Z Assistant" />
+            <Heading eyebrow="Approach" title="Building on the A&nbsp;to&nbsp;Z Assistant" />
             <div className="mt-8 max-w-3xl space-y-5">
               <Reveal>
                 <p className="t-body-lg">
-                  I recommended building the experience into AZA, the A to Z Assistant, where I was also one of the lead
+                  I recommended building the experience into AZA, the A&nbsp;to&nbsp;Z Assistant, where I was also one of the lead
                   product designers alongside the core team. It’s Amazon’s AI assistant for employees, with more than 17
                   specialized agents behind one chat, and leave support runs as a plugin inside it.
                 </p>
@@ -761,11 +761,11 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                         : "glass glass-soft glass-rim",
                     )}
                   >
-                    <span className="font-[family-name:var(--font-display)] text-[0.85rem] font-semibold tabular-nums text-fg-3">
+                    <span className="font-[family-name:var(--font-display)] text-[0.85rem] font-semibold tabular-nums text-fg/70">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <p className="mt-2 text-[1.05rem] font-semibold tracking-[-0.018em] text-fg">{step.name}</p>
-                    <p className="mt-1 text-[0.92rem] leading-snug text-fg-2">{step.text}</p>
+                    <p className={cn("mt-1 text-[0.92rem] leading-snug", step.person ? "text-fg/75" : "text-fg-2")}>{step.text}</p>
                   </div>
                 </StaggerItem>
               ))}
@@ -823,7 +823,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Story 1: the request */}
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Intermittent leave" title="From one sentence to a submitted request" />
-              <div className="mt-10 grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
+              <div className="mt-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
                 <Reveal blur={false}>
                   <LoopVideo
                     src={johnVideo}
@@ -876,7 +876,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Story 1: asking AZA */}
             <div>
               <StoryHead face={johnFace} label="Story 1 · John · Asking AZA" title="John can ask AZA where his request stands" />
-              <div className="mt-12 grid gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
+              <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-14">
                 <Reveal blur={false}>
                   <LoopVideo
                     src={askVideo}
@@ -958,7 +958,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
             {/* Later: resolved */}
             <div>
               <StoryHead label="Later" title="John’s case is resolved" />
-              <div className="mt-12 grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
+              <div className="mt-12 grid grid-cols-1 items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-14">
                 <Tile screen={RESOLVED.items[0]} group={RESOLVED.group} index={0} className="mx-auto md:mx-0" />
                 <div>
                   <Reveal>
@@ -1276,6 +1276,7 @@ function Pins({ marks }: { marks: Mark[] }) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 @container transition-transform duration-1000 ease-[var(--ease-out)] group-hover:scale-[1.015]"
     >
+      {/* The numbers are drawn by CSS, so they don't count as part of the button's name. */}
       {marks.map((mark, i) => (
         <span
           key={i}
@@ -1286,7 +1287,10 @@ function Pins({ marks }: { marks: Mark[] }) {
           )}
           style={{ left: `${mark.x}%`, top: `${mark.y}%` }}
         >
-          <span className="-rotate-45 text-[length:clamp(8px,2.1cqw,12px)] font-semibold leading-none tabular-nums">{i + 1}</span>
+          <span
+            data-n={i + 1}
+            className="-rotate-45 text-[length:clamp(8px,2.1cqw,12px)] font-semibold leading-none tabular-nums before:content-[attr(data-n)]"
+          />
         </span>
       ))}
     </span>

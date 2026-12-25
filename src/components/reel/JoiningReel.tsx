@@ -28,7 +28,7 @@ const RESULTS: Figure[] = [
   { value: 0, label: "missed start dates from unfinished steps, in the pilot across 12 hires" },
   { value: 45, suffix: "%", label: "fewer status questions to HR per new hire" },
   { value: 65, suffix: "%", label: "fewer emails from managers chasing progress" },
-  { value: 95, suffix: "%", label: "of new hires felt ready for Day 1 in the pre-start survey" },
+  { value: 95, suffix: "%", label: "of new hires felt ready for Day\u00a01 in the pre-start survey" },
 ];
 
 /** Three of Damien's screens, one for each caption line, three seconds apart. */
@@ -54,9 +54,9 @@ const SCENES: Scene[] = [
   {
     id: "intro",
     chapter: "Intro",
-    kicker: "Amazon · A to Z, MyHR and Manager Hub",
-    title: "Joining Amazon, from offer to Day 1",
-    text: "Lead Product Designer · 6\u00a0months · 2023",
+    kicker: "Amazon · A\u00a0to\u00a0Z, MyHR and Manager Hub",
+    title: "Joining Amazon, from offer to Day\u00a01",
+    facts: ["Lead Product Designer", "6 months", "2023"],
     length: 4.5,
     media: ({ box, reduced }) => (
       <HeroShot
@@ -71,7 +71,7 @@ const SCENES: Scene[] = [
     id: "problem",
     chapter: "Problem",
     kicker: "The problem",
-    title: "Between ‘yes’ and Day 1, new hires were on their own",
+    title: "Between “yes” and Day\u00a01, new hires were on their own",
     text: "Their managers couldn’t see how they were doing.",
     length: 7.5,
     media: ({ box, reduced }) => (
@@ -132,18 +132,18 @@ const SCENES: Scene[] = [
     kicker: "The big decision",
     title: "Where should this live?",
     beats: [
-      { at: 0, text: "A separate website, an email checklist, or inside the A to Z app." },
-      { at: 3.5, text: "I recommended the hardest option because people keep using it after Day 1." },
+      { at: 0, text: "A separate website, an email checklist, or inside the A\u00a0to\u00a0Z app." },
+      { at: 3.5, text: "I recommended the hardest option because people keep using it after Day\u00a01." },
     ],
     length: 7.5,
     media: ({ box, beat, reduced }) => (
       <Cards
         items={[
-          { label: "Option A", title: "A separate website", text: "Another login, and people stop using it on Day 1." },
+          { label: "Option A", title: "A separate website", text: "Another login, and people stop using it on Day\u00a01." },
           { label: "Option B", title: "An email checklist", text: "Email can’t show progress." },
           {
             label: "Option C",
-            title: "Inside the A to Z app",
+            title: "Inside the A\u00a0to\u00a0Z app",
             text: "Sign-in and alerts already exist, and new hires keep using it once they start.",
           },
         ]}
@@ -222,13 +222,13 @@ const SCENES: Scene[] = [
       },
     ],
   ]),
-  damienScene("day1", "Damien · Day 1", "Day 1 in the same app", [
+  damienScene("day1", "Damien · Day\u00a01", "Day\u00a01 in the same app", [
     [
       "Five days out, all 11 steps are done.",
       { src: homeReady, alt: "Pre-boarding home five days before his first day, with 11 of 11 steps complete" },
     ],
     [
-      "On Day 1, he signs in with his new work login.",
+      "On Day\u00a01, he signs in with his new work login.",
       {
         src: dayOneSignIn,
         alt: "A to Z log-in on Day 1 with a Welcome to day 1 banner asking him to log in as a corporate Amazonian",

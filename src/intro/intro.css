@@ -79,7 +79,7 @@
 .intro-toolbar {
   position: absolute;
   left: 50%;
-  bottom: 5%;
+  bottom: max(5%, 28px); /* whole on a phone held sideways, where the margin is thinner than the bar */
   translate: -50% 50%;
   display: flex;
   gap: 2px;
@@ -113,7 +113,7 @@
 .intro-present {
   position: absolute;
   right: 10%;
-  top: 5%;
+  top: max(5%, 24px);
   translate: 0 -50%;
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@
 .intro-skip {
   position: absolute;
   right: 10%;
-  bottom: 5%;
+  bottom: max(5%, 28px);
   translate: 0 50%;
   padding-block: 10px;
   color: var(--fg-2);

@@ -17,7 +17,7 @@ const STAGE_BG =
   "radial-gradient(60% 55% at 88% 8%, rgb(91 129 193 / 0.3), transparent 70%), radial-gradient(55% 50% at 6% 100%, rgb(110 72 230 / 0.2), transparent 70%), #0b0b0d";
 
 const control =
-  "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition-[background-color,transform] duration-200 hover:bg-white/20 active:scale-95";
+  "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity,transform] duration-200 hover:bg-white/20 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-40";
 
 export function Reel({ scenes }: { scenes: Scene[] }) {
   const { starts, total, chapters } = useMemo(() => plan(scenes), [scenes]);
@@ -84,7 +84,9 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
     [END],
   );
 
-  const next = useCallback(() => goTo(indexRef.current + 1), [goTo]);
+  const next = useCallback(() => {
+    if (indexRef.current < END) goTo(indexRef.current + 1);
+  }, [goTo, END]);
 
   /** Early in a scene, go back one; later, start the scene again. */
   const prev = useCallback(() => {
@@ -202,31 +204,31 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
         aria-label="Project reel. Use the left and right arrow keys to move between parts."
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="relative mt-10 h-[clamp(600px,calc(100svh_-_72px),780px)] overflow-hidden rounded-[28px] text-white shadow-[0_30px_80px_-40px_rgb(0_0_0/0.55)] ring-1 ring-black/5 md:mt-14 md:h-[clamp(620px,calc(100svh_-_96px),820px)] lg:h-[clamp(560px,calc(100svh_-_120px),680px)] lg:rounded-[36px] dark:ring-white/12"
+        className="relative mt-10 h-[clamp(600px,calc(100svh_-_72px),780px)] overflow-hidden rounded-[28px] text-white [--focus:#2997ff] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.55)] ring-1 ring-black/5 md:mt-14 md:h-[clamp(620px,calc(100svh_-_96px),820px)] lg:h-[clamp(560px,calc(100svh_-_120px),680px)] lg:rounded-[36px] dark:ring-white/12"
         style={{ background: STAGE_BG }}
       >
         <div className="absolute inset-0 flex flex-col p-4 sm:p-6 lg:p-8">
           {/* Progress: one bar per scene, grouped and named by chapter. */}
-          <div className="flex gap-2 lg:gap-3">
+          <div className="flex gap-1.5 sm:gap-2 lg:gap-3">
             {chapters.map((ch) => {
               const current = !ended && ch.scenes.includes(index);
               return (
                 <div
                   key={`${ch.name}-${ch.scenes[0]}`}
-                  className="min-w-0"
+                  className="lg:min-w-0"
                   style={{ flexGrow: ch.scenes.reduce((sum, i) => sum + realLength(scenes[i]), 0), flexBasis: 0 }}
                 >
                   <button
                     type="button"
                     onClick={() => goTo(ch.scenes[0])}
                     className={cn(
-                      "hidden w-full truncate text-left text-[0.8rem] font-medium tracking-[-0.01em] transition-colors duration-300 lg:block",
-                      current ? "text-white" : "text-white/50 hover:text-white/80",
+                      "hidden w-full truncate text-left text-[0.8rem] font-medium tracking-[-0.01em] transition-colors duration-300 lg:-my-1 lg:block lg:py-1",
+                      current ? "text-white" : "text-white/60 hover:text-white/80",
                     )}
                   >
                     {ch.name}
                   </button>
-                  <div className="flex gap-1 lg:mt-2.5">
+                  <div className="flex gap-0.5 sm:gap-1 lg:mt-2.5">
                     {ch.scenes.map((i) => (
                       <button
                         key={i}
@@ -234,7 +236,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                         onClick={() => goTo(i)}
                         aria-label={`Go to part ${i + 1}: ${scenes[i].title}`}
                         aria-current={i === index ? "step" : undefined}
-                        className="group flex h-4 min-w-0 items-center"
+                        className="group -my-1 flex h-6 min-w-0 items-center min-[390px]:min-w-6"
                         style={{ flexGrow: realLength(scenes[i]), flexBasis: 0 }}
                       >
                         <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/20 transition-colors group-hover:bg-white/30">
@@ -307,7 +309,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
               <button
                 type="button"
                 onClick={() => (ended ? restart() : setPlaying((p) => !p))}
-                className={cn(control, "bg-white text-black hover:bg-white/85")}
+                className={control}
                 aria-label={ended ? "Watch the reel again" : playing ? "Pause the reel" : "Play the reel"}
               >
                 {ended ? (
@@ -318,10 +320,17 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                   <Play size={17} strokeWidth={2.3} fill="currentColor" className="translate-x-px" />
                 )}
               </button>
-              <button type="button" onClick={prev} className={control} aria-label="Previous part" disabled={index === 0}>
+              {/* aria-disabled, so a keyboard user keeps their place when a button reaches its end. */}
+              <button
+                type="button"
+                onClick={index === 0 ? undefined : prev}
+                className={control}
+                aria-label="Previous part"
+                aria-disabled={index === 0}
+              >
                 <ChevronLeft size={19} strokeWidth={2.2} />
               </button>
-              <button type="button" onClick={next} className={control} aria-label="Next part" disabled={ended}>
+              <button type="button" onClick={next} className={control} aria-label="Next part" aria-disabled={ended}>
                 <ChevronRight size={19} strokeWidth={2.2} />
               </button>
               <span ref={timeRef} aria-hidden="true" className="ml-2 text-[0.85rem] tabular-nums text-white/60" />
@@ -364,16 +373,27 @@ function Kicker({ scene }: { scene: Pick<Scene, "face" | "kicker"> }) {
 const titleClass =
   "mt-3 font-[family-name:var(--font-display)] text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.03em] text-balance sm:text-[1.8rem] lg:mt-4 lg:text-[2.35rem] lg:leading-[1.08]";
 
+const textClass =
+  "mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed";
+
 function Caption({ scene, beat }: { scene: Scene; beat: number }) {
   const beats = scene.beats;
   return (
     <div>
       <Kicker scene={scene} />
       <h3 className={titleClass}>{scene.title}</h3>
-      {scene.text && (
-        <p className="mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed">
-          {scene.text}
-        </p>
+      {scene.text && <p className={textClass}>{scene.text}</p>}
+      {/* The dots sit between facts. Where the line wraps, the one that would start it is clipped. */}
+      {scene.facts && (
+        <div className={cn(textClass, "overflow-hidden")}>
+          <ul className="-ml-[1.1em] flex flex-wrap">
+            {scene.facts.map((fact) => (
+              <li key={fact} className="relative pl-[1.1em] before:absolute before:left-[0.42em] before:content-['·']">
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {beats && (
         <>
@@ -398,7 +418,7 @@ function Caption({ scene, beat }: { scene: Scene; beat: number }) {
                 key={b.text}
                 className={cn(
                   "flex gap-3 rounded-xl py-1.5 text-[1.02rem] leading-snug transition-colors duration-500",
-                  i === beat ? "text-white" : i < beat ? "text-white/45" : "text-white/30",
+                  i === beat ? "text-white" : "text-white/55",
                 )}
               >
                 <span
@@ -422,7 +442,7 @@ function EndCaption({ onRestart, reduced }: { onRestart: () => void; reduced: bo
     <div>
       <Kicker scene={{ kicker: "End of the reel" }} />
       <h3 className={titleClass}>The full case study is below</h3>
-      <p className="mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed">
+      <p className={textClass}>
         It covers the research and the design decisions in more detail.
       </p>
       <div className="mt-5 flex flex-wrap gap-3 lg:mt-8">

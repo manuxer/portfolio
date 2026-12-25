@@ -47,7 +47,7 @@ import transcript from "@/assets/hermes/case/transcript.webp?responsive";
 import userFlow from "@/assets/hermes/case/user-flow.webp?responsive";
 import wireframes from "@/assets/hermes/case/wireframes.webp?responsive";
 
-const HERO_ALT = "Hermes logo: six hands fingerspelling H-E-R-M-E-S over an orange smile arrow, on navy";
+const HERO_ALT = "Amazon’s logo with the name fingerspelled in American Sign Language: six hands over the orange smile arrow, on navy";
 
 const DOCK = [
   { id: "overview", label: "Overview" },
@@ -72,7 +72,7 @@ type Shot = { name: string } & Omit<LightboxItem, "key">;
 const group = (id: string, shots: Shot[]): LightboxItem[] => shots.map(({ name, ...shot }) => ({ key: `${id}-${name}`, ...shot }));
 
 const ASSOCIATES = group("associates", [
-  { name: "photos", src: associates, look: "cutout", alt: "Four photos of Amazon associates in safety vests at work, one of them signing" },
+  { name: "photos", src: associates, look: "cutout", alt: "Four photos of Amazon associates in safety vests: one signing with both hands, one under a neon sign of signing hands, one with a hearing access badge on the vest, and two signing to each other" },
 ]);
 const SOLUTION = group("solution", [
   {
@@ -208,7 +208,14 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
 
   return (
     <article>
-      <CaseHero id={project.id} image={project.hero} alt={HERO_ALT} />
+      {/* The hands spell a word, so upright screens show all six instead of filling the frame. */}
+      <CaseHero
+        id={project.id}
+        image={project.hero}
+        alt={HERO_ALT}
+        className="bg-[#222f3e]"
+        imgClassName="portrait:scale-[1.2] portrait:object-contain"
+      />
 
       {/* ── Header and the short version ── */}
       <section className="relative pb-20 pt-14 md:pb-28 md:pt-20">
@@ -526,6 +533,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
             <div>
               <Label>Why start here</Label>
               <Reasons
+                as="h3"
                 items={[
                   ["They happen every day", "Before every shift, so Hermes gets used and tested often"],
                   ["They’re time-sensitive", "Safety updates can’t wait for an interpreter to be booked"],
@@ -814,7 +822,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
                 <figure>
                   <figcaption className="mb-3 text-[1.05rem]">
                     <b className="mr-2 font-semibold text-fg">MLP</b>
-                    <span className="font-semibold text-[var(--brand-blue)]">Signing avatar added</span>
+                    <span className="font-semibold text-[var(--brand-blue-text)]">Signing avatar added</span>
                   </figcaption>
                   <ZoomByName group={LAUNCH} name="mlp" sizes="(min-width: 768px) 540px, 94vw" />
                 </figure>
@@ -829,7 +837,7 @@ export default function HermesCaseStudy({ project }: { project: PageCaseStudy })
         <Ambient variant="c" />
         <div className="container-x relative">
           <Heading eyebrow="Impact" title="Results" />
-          <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+          <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 xl:grid-cols-4">
             {[
               ["90%+", "Coverage for daily meetings in pilot sites, up from about 60%"],
               ["30–40%", "More real-time participation in meetings"],
@@ -977,12 +985,20 @@ function StatRows({ rows }: { rows: Array<[figure: string, label: string]> }) {
   );
 }
 
-function Reasons({ items, className }: { items: Array<[title: string, text: string]>; className?: string }) {
+function Reasons({
+  items,
+  as: H = "h4",
+  className,
+}: {
+  items: Array<[title: string, text: string]>;
+  as?: "h3" | "h4";
+  className?: string;
+}) {
   return (
     <Stagger as="ul" className={cn("mt-3 border-b border-[var(--hairline)]", className)} stagger={0.06}>
       {items.map(([title, text]) => (
         <StaggerItem as="li" key={title} className="hairline-t py-4">
-          <h4 className="text-[1.08rem] font-semibold leading-snug tracking-[-0.016em] text-fg">{title}</h4>
+          <H className="text-[1.08rem] font-semibold leading-snug tracking-[-0.016em] text-fg">{title}</H>
           <p className="t-body mt-1">{text}</p>
         </StaggerItem>
       ))}

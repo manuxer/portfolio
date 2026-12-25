@@ -55,12 +55,12 @@ const SCENES: Scene[] = [
     chapter: "Intro",
     kicker: "Amazon · Disability and Leave Services",
     title: "Hermes, an AI sign language interpreter",
-    text: "Lead Product Designer · 10\u00a0months · 2025",
+    facts: ["Lead Product Designer", "10 months", "2025"],
     length: 4.5,
     media: ({ box, reduced }) => (
       <HeroShot
         src={hero}
-        alt="Hermes logo: six hands fingerspelling H-E-R-M-E-S over an orange smile arrow, on navy"
+        alt="Amazon’s logo with the name fingerspelled in American Sign Language: six hands over the orange smile arrow, on navy"
         crop={false}
         box={box}
         reduced={reduced}

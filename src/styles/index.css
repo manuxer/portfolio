@@ -16,7 +16,7 @@
   --surface: #ffffff;
   --fg: #1d1d1f;
   --fg-2: #6e6e73;
-  --fg-3: #86868b;
+  --fg-3: #707075; /* 4.5:1 on --bg-2, the darkest light surface */
   --hairline: rgb(0 0 0 / 0.08);
   --hairline-strong: rgb(0 0 0 / 0.14);
   --link: #0066cc;
@@ -46,9 +46,11 @@
   --brand-red: #db5240;
   --brand-green: #56a65d;
   --brand-blue: #5b81c1;
+  --brand-blue-text: #3c62a3; /* small text: 4.5:1 on every light surface */
+  --brand-blue-fill: #4a70b0; /* behind small white text */
   --aurora-opacity: 0.5;
 
-  --positive: #1f8a3b;
+  --positive: #1a7a34; /* reads as small text on every light surface */
   --neutral: #b27100;
   --negative: #c4352b;
 
@@ -97,6 +99,8 @@
   --shadow-card-hover: 0 0 0 1px rgb(255 255 255 / 0.1), 0 30px 60px -24px rgb(0 0 0 / 0.9);
 
   --aurora-opacity: 0.38;
+
+  --brand-blue-text: #7aa0dd;
 
   --positive: #4cd964;
   --neutral: #ffcc4d;
@@ -191,14 +195,15 @@
     width: 100%;
     max-width: 1200px;
     margin-inline: auto;
-    padding-inline: clamp(20px, 5vw, 44px);
+    /* On a phone held sideways the page clears the camera cutout, on both sides so it stays centered. */
+    padding-inline: max(clamp(20px, 5vw, 44px), env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .container-narrow {
     width: 100%;
     max-width: 860px;
     margin-inline: auto;
-    padding-inline: clamp(20px, 5vw, 44px);
+    padding-inline: max(clamp(20px, 5vw, 44px), env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .section {
@@ -207,6 +212,7 @@
   }
 
   .section-alt {
+    --section-bg: var(--bg-2);
     background: var(--bg-2);
   }
 
@@ -522,6 +528,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.15rem;
+    min-height: 24px;
     color: var(--link);
     font-weight: 500;
   }
@@ -788,6 +795,31 @@
     background: linear-gradient(to bottom, transparent, var(--bg));
   }
 
+  /* Behind a section the light is fainter, and it fades into the section's colour at the top and
+     bottom, so it never ends in a line. */
+  .aurora-ambient {
+    --aurora-opacity: 0.2;
+  }
+  [data-theme="dark"] .aurora-ambient {
+    --aurora-opacity: 0.15;
+  }
+  .aurora-ambient::before,
+  .aurora-ambient::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: 1;
+    height: min(45%, 320px);
+    background: linear-gradient(var(--section-bg, var(--bg)), transparent);
+  }
+  .aurora-ambient::before {
+    top: 0;
+  }
+  .aurora-ambient::after {
+    bottom: 0;
+    rotate: 180deg;
+  }
+
   /* Rotating brand glow behind the contact panel (Siri-style halo). */
   .halo {
     position: absolute;
@@ -989,6 +1021,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* None at all: with even a tiny one, a picture that was hidden can't take focus the moment it returns. */
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }

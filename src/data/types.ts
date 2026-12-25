@@ -7,25 +7,24 @@ export interface ProjectSummary {
   category: string;
   description: string;
   image: ImageSource;
+  /** The image is a logo: it's shown whole, on white, instead of filling its frame. */
+  logo?: boolean;
+  /** The image spells a word. A frame too narrow for it shows it whole, on this color. */
+  whole?: string;
+  /** What the card's link says, for projects that aren't case studies. */
+  link?: string;
 }
 
 export interface GalleryImage {
   src: ImageSource;
   alt: string;
-}
-
-export interface Participant {
-  title: string;
-  /** A number is animated as a count; text such as "Multiple segments" is shown as-is. */
-  count?: number | string;
-  demographics: string;
-  methods: string[];
-}
-
-export interface Finding {
-  finding: string;
-  details: string;
-  impact: string;
+  /** Takes the full width of a gallery that sets its images in pairs. */
+  wide?: boolean;
+  /**
+   * Centres the image on a white panel of this shape (width ÷ height), at most `fill` of the panel's
+   * width: for badges, logos and screenshots with see-through edges.
+   */
+  panel?: { ratio: number; fill?: number };
 }
 
 export interface AcceptanceLevel {
@@ -34,51 +33,6 @@ export interface AcceptanceLevel {
   tone: "positive" | "neutral" | "negative";
   characteristics: string;
   feedback: string;
-}
-
-export interface Research {
-  methodology: string;
-  participants: Participant[];
-  keyFindings: Finding[];
-  insights: string[];
-  aiAcceptance?: AcceptanceLevel[];
-}
-
-export interface CaseStudySection {
-  /** Anchor id, also used by the section dock. */
-  id: string;
-  title: string;
-  /** Short label for the section dock. */
-  nav: string;
-  /** Render the research write-up at the top of this section. */
-  research?: boolean;
-  images: GalleryImage[];
-}
-
-export interface CaseStudy {
-  kind: "case-study";
-  id: number;
-  title: string;
-  category: string;
-  client: string;
-  duration: string;
-  year: string;
-  role: string;
-  description: string;
-  overview: string;
-  challenge: string;
-  solution: string;
-  outcome: string;
-  hero: ImageSource;
-  impact: string;
-  introImages?: GalleryImage[];
-  /** Interactive prototype (an HTML page in public/) shown at the end of the Overview. */
-  prototype?: { src: string; title: string };
-  research: Research;
-  sections: CaseStudySection[];
-  keyFeatures: string[];
-  technologies: string[];
-  pdfUrl?: string;
 }
 
 /* ───── story case study: a longer write-up told in sections (ALICE) ───── */
@@ -125,6 +79,7 @@ export interface StoryCaseStudy {
   category: string;
   description: string;
   hero: ImageSource;
+  heroAlt: string;
   meta: Array<[label: string, value: string]>;
   summary: Labelled[];
   problem: {
@@ -195,6 +150,7 @@ export interface SubProject {
   projectId?: number;
 }
 
+/** An older project: a short write-up and its images, laid out by pages/Project.tsx. */
 export interface LegacyProject {
   kind: "legacy";
   id: number;
@@ -210,12 +166,15 @@ export interface LegacyProject {
   solution?: string;
   outcome?: string;
   hero: ImageSource;
+  heroAlt: string;
+  /** The hero is a logo: shown whole, on white. */
+  logo?: boolean;
   isNDA?: boolean;
   methodology?: string[];
   tools?: string[];
   figmaEmbed?: string;
   subProjects?: SubProject[];
-  processImages: ImageSource[];
+  gallery?: { title: string; layout: "pairs" | "columns"; images: GalleryImage[] };
 }
 
-export type Project = CaseStudy | StoryCaseStudy | PageCaseStudy | LegacyProject;
+export type Project = StoryCaseStudy | PageCaseStudy | LegacyProject;

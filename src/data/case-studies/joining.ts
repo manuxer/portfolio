@@ -5,7 +5,7 @@ import type { PageCaseStudy } from "../types";
 const joining: PageCaseStudy = {
   kind: "page",
   id: 14,
-  title: "Joining Amazon, from offer to Day 1",
+  title: "Joining Amazon, from offer to Day\u00a01",
   hero,
   Page: JoiningCaseStudy,
 };

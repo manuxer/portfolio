@@ -1,5 +1,5 @@
 /**
- * Building blocks shared by the long-form case studies (ALICE's CaseStory, the AtoZ and leave
+ * Building blocks shared by the long-form case studies (ALICE's CaseStory, the A to Z and leave
  * pages): section headings, labelled cards, method lists, numbered points, comparison tables
  * and images that open in the lightbox.
  */

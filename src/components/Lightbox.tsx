@@ -7,7 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import {
   animate,
   motion,
@@ -49,10 +49,12 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
   const onClosed = useCallback(
     (key: string) => {
-      setSession(null);
-      setHiddenKey(null);
-      // Wait for the thumbnail to become visible again before focusing it.
-      requestAnimationFrame(() => getThumb(key)?.focus({ preventScroll: true }));
+      // Render at once: the thumbnail can only take focus once it is visible again.
+      flushSync(() => {
+        setSession(null);
+        setHiddenKey(null);
+      });
+      getThumb(key)?.focus({ preventScroll: true });
     },
     [getThumb],
   );
@@ -245,12 +247,15 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       animate(chrome, 0, { duration: 0.16 }),
     ];
 
-    if (thumb && !reduced) {
-      // Bring the thumbnail on screen so the image has somewhere to land.
+    // Bring the thumbnail on screen: the image lands on it, and it takes the focus.
+    if (thumb) {
       const rect = thumb.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) {
         thumb.scrollIntoView({ block: "center", behavior: "instant" });
       }
+    }
+
+    if (thumb && !reduced) {
       const target = morphFrom(thumb, fit(aspectOf(item, thumb), readViewport()));
       await Promise.all([
         ...fades,
@@ -282,14 +287,16 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       } else if (e.key === "Tab" && dialogRef.current) {
         const focusables = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]"),
-        );
+        ).filter((el) => el.getClientRects().length > 0);
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        // Focus drops out of the dialog when the arrow it was on switches off at the last image.
+        const outside = !dialogRef.current.contains(document.activeElement);
+        if (e.shiftKey && (outside || document.activeElement === first)) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && (outside || document.activeElement === last)) {
           e.preventDefault();
           first.focus();
         }
@@ -358,7 +365,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
-      className="fixed inset-0 z-[100] select-none"
+      className="fixed inset-0 z-[100] select-none [--focus:#2997ff]"
     >
       <motion.div
         className="absolute inset-0 bg-black/75 backdrop-blur-2xl backdrop-saturate-150"
@@ -398,7 +405,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
 
       {/* Chrome */}
       <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: chrome }}>
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-[max(16px,env(safe-area-inset-left),env(safe-area-inset-right))] py-4 sm:px-[max(20px,env(safe-area-inset-left),env(safe-area-inset-right))] sm:py-5">
           <span
             className="glass glass-soft pointer-events-auto rounded-full px-3.5 py-1.5 text-sm font-medium tabular-nums text-white [--glass-bg:rgb(40_40_42/0.5)] [--glass-stroke:rgb(255_255_255/0.14)]"
             aria-live="polite"
@@ -427,7 +434,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
               type="button"
               onClick={() => goTo(index - 1)}
               disabled={index === 0}
-              className={cn(chromeButton, "absolute left-5 top-1/2 hidden -translate-y-1/2 sm:grid")}
+              className={cn(chromeButton, "absolute left-[max(20px,env(safe-area-inset-left))] top-1/2 hidden -translate-y-1/2 sm:grid")}
               aria-label="Previous image"
             >
               <ChevronLeft size={22} />
@@ -436,7 +443,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
               type="button"
               onClick={() => goTo(index + 1)}
               disabled={index === items.length - 1}
-              className={cn(chromeButton, "absolute right-5 top-1/2 hidden -translate-y-1/2 sm:grid")}
+              className={cn(chromeButton, "absolute right-[max(20px,env(safe-area-inset-right))] top-1/2 hidden -translate-y-1/2 sm:grid")}
               aria-label="Next image"
             >
               <ChevronRight size={22} />

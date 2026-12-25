@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-
-const SITE = "manuxer";
+import { tabTitle } from "@/data/pages";
 
 export function useTitle(title?: string) {
   useEffect(() => {
-    document.title = title ? `${title} | ${SITE}` : `${SITE} | UX Designer Portfolio`;
+    document.title = tabTitle(title);
   }, [title]);
 }
