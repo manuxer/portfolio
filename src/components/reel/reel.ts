@@ -43,6 +43,8 @@ export interface Scene {
   kicker: string;
   title: string;
   text?: string;
+  /** Short facts on one line, such as the role and the dates. */
+  facts?: string[];
   beats?: Beat[];
   /** Seconds in the scene's own time: the video's length, or how long a still scene stays. */
   length: number;

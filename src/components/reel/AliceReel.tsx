@@ -50,7 +50,7 @@ function scenesOf(p: StoryCaseStudy): Scene[] {
       kicker: "Amazon · Disability and Leave Services",
       title: p.title,
       // A word joiner keeps the years on one line.
-      text: "Lead Product Designer, UX Researcher · 6\u00a0months · 2024–\u20602025",
+      facts: ["Lead Product Designer, UX Researcher", "6 months", "2024–2025"],
       length: 4.5,
       media: ({ box, reduced }) => <HeroShot src={p.hero} alt={HERO_ALT} box={box} reduced={reduced} />,
     },

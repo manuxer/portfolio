@@ -220,8 +220,8 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                     type="button"
                     onClick={() => goTo(ch.scenes[0])}
                     className={cn(
-                      "hidden w-full truncate text-left text-[0.8rem] font-medium tracking-[-0.01em] transition-colors duration-300 lg:block",
-                      current ? "text-white" : "text-white/50 hover:text-white/80",
+                      "hidden w-full truncate text-left text-[0.8rem] font-medium tracking-[-0.01em] transition-colors duration-300 lg:-my-1 lg:block lg:py-1",
+                      current ? "text-white" : "text-white/60 hover:text-white/80",
                     )}
                   >
                     {ch.name}
@@ -234,7 +234,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                         onClick={() => goTo(i)}
                         aria-label={`Go to part ${i + 1}: ${scenes[i].title}`}
                         aria-current={i === index ? "step" : undefined}
-                        className="group flex h-4 min-w-0 items-center"
+                        className="group -my-1 flex h-6 min-w-0 items-center"
                         style={{ flexGrow: realLength(scenes[i]), flexBasis: 0 }}
                       >
                         <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/20 transition-colors group-hover:bg-white/30">
@@ -364,16 +364,27 @@ function Kicker({ scene }: { scene: Pick<Scene, "face" | "kicker"> }) {
 const titleClass =
   "mt-3 font-[family-name:var(--font-display)] text-[1.45rem] font-semibold leading-[1.12] tracking-[-0.03em] text-balance sm:text-[1.8rem] lg:mt-4 lg:text-[2.35rem] lg:leading-[1.08]";
 
+const textClass =
+  "mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed";
+
 function Caption({ scene, beat }: { scene: Scene; beat: number }) {
   const beats = scene.beats;
   return (
     <div>
       <Kicker scene={scene} />
       <h3 className={titleClass}>{scene.title}</h3>
-      {scene.text && (
-        <p className="mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed">
-          {scene.text}
-        </p>
+      {scene.text && <p className={textClass}>{scene.text}</p>}
+      {/* The dots sit between facts. Where the line wraps, the one that would start it is clipped. */}
+      {scene.facts && (
+        <div className={cn(textClass, "overflow-hidden")}>
+          <ul className="-ml-[1.1em] flex flex-wrap">
+            {scene.facts.map((fact) => (
+              <li key={fact} className="relative pl-[1.1em] before:absolute before:left-[0.42em] before:content-['·']">
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
       {beats && (
         <>
@@ -398,7 +409,7 @@ function Caption({ scene, beat }: { scene: Scene; beat: number }) {
                 key={b.text}
                 className={cn(
                   "flex gap-3 rounded-xl py-1.5 text-[1.02rem] leading-snug transition-colors duration-500",
-                  i === beat ? "text-white" : i < beat ? "text-white/45" : "text-white/30",
+                  i === beat ? "text-white" : "text-white/55",
                 )}
               >
                 <span
@@ -422,7 +433,7 @@ function EndCaption({ onRestart, reduced }: { onRestart: () => void; reduced: bo
     <div>
       <Kicker scene={{ kicker: "End of the reel" }} />
       <h3 className={titleClass}>The full case study is below</h3>
-      <p className="mt-2 text-[0.98rem] leading-snug text-white/70 sm:text-[1.05rem] lg:mt-4 lg:text-[1.1rem] lg:leading-relaxed">
+      <p className={textClass}>
         It covers the research and the design decisions in more detail.
       </p>
       <div className="mt-5 flex flex-wrap gap-3 lg:mt-8">

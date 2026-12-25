@@ -50,7 +50,7 @@ function Brief({ study }: { study: SandboxStudy }) {
       </ol>
 
       <div className="hairline-t mt-9 pt-6">
-        <h3 className="t-label">What I'd measure</h3>
+        <h3 className="t-label">What I’d measure</h3>
         <ul className="mt-3 space-y-1.5 text-[0.95rem] text-fg-2">
           {study.measure.map((m) => (
             <li key={m} className="flex gap-2.5">

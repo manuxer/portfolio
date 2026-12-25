@@ -46,7 +46,7 @@ const SCENES: Scene[] = [
     kicker: "Amazon · AtoZ app",
     title: "Personal information management in AtoZ",
     // A word joiner keeps the years on one line.
-    text: "Product Designer, UX Researcher · 2022–\u20602023 · 1.5M+ employees",
+    facts: ["Product Designer, UX Researcher", "2022–2023", "1.5M+ employees"],
     length: 4.5,
     media: ({ box, reduced }) => (
       <HeroShot

@@ -56,7 +56,7 @@ const SCENES: Scene[] = [
     chapter: "Intro",
     kicker: "Amazon · A to Z, MyHR and Manager Hub",
     title: "Joining Amazon, from offer to Day 1",
-    text: "Lead Product Designer · 6\u00a0months · 2023",
+    facts: ["Lead Product Designer", "6 months", "2023"],
     length: 4.5,
     media: ({ box, reduced }) => (
       <HeroShot
