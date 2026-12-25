@@ -35,7 +35,7 @@ export function Navbar() {
   return (
     // layoutScroll lets motion see that the bar is fixed. Without it, the active pill flies in from
     // as far away as the page was scrolled when a link is followed.
-    <motion.header layoutScroll className="site-nav fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
+    <motion.header layoutScroll className="site-nav fixed inset-x-0 top-0 z-50 flex justify-center px-[max(12px,env(safe-area-inset-left),env(safe-area-inset-right))] pt-3 md:pt-4">
       <nav aria-label="Primary" className={cn("nav-pill glass glass-rim", (compact || open) && "is-compact")}>
         <Link to="/" viewTransition className="logo-link flex h-10 items-center gap-2.5 rounded-full px-2 text-fg">
           <Logo className="site-logo h-7" />
@@ -129,13 +129,15 @@ export function Navbar() {
             />
             <motion.div
               id="mobile-menu"
-              className="glass glass-strong glass-rim absolute inset-x-3 top-[76px] origin-top rounded-[28px] p-3 md:hidden"
+              className="glass glass-strong glass-rim absolute inset-x-3 top-[76px] max-h-[calc(100svh-84px)] origin-top overflow-y-auto rounded-[28px] p-3 md:hidden"
               initial={{ opacity: 0, y: -12, scale: 0.96, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -8, scale: 0.98, filter: "blur(6px)", transition: { duration: 0.2, ease: ease.out } }}
               transition={spring.smooth}
             >
+              {/* On a phone held sideways the links go in two columns, or Contact would be off the screen. */}
               <motion.ul
+                className="[@media(max-height:430px)]:grid [@media(max-height:430px)]:grid-cols-2"
                 initial="hidden"
                 animate="show"
                 variants={{ show: { transition: { delayChildren: stagger(0.05, { startDelay: 0.06 }) } } }}
@@ -158,7 +160,7 @@ export function Navbar() {
                   </motion.li>
                 ))}
                 <motion.li
-                  className="p-2 pt-3"
+                  className="p-2 pt-3 [@media(max-height:430px)]:col-span-2"
                   variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: spring.smooth } }}
                 >
                   <a href={MAILTO} className="btn btn-primary w-full">

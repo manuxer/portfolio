@@ -100,7 +100,7 @@ export function Component() {
             key={study.slug}
             id={study.slug}
             aria-label={`${study.name}, ${study.domain}`}
-            className="scroll-mt-28 border-t border-[var(--hairline)] py-16 first:border-t-0 md:py-24"
+            className="-scroll-mt-10 border-t border-[var(--hairline)] py-16 first:border-t-0 md:py-24"
           >
             <div className="grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_300px] md:gap-14 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-24">
               <Reveal>

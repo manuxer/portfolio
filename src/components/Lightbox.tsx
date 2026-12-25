@@ -405,7 +405,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
 
       {/* Chrome */}
       <motion.div className="pointer-events-none absolute inset-0" style={{ opacity: chrome }}>
-        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 sm:p-5">
+        <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-[max(16px,env(safe-area-inset-left),env(safe-area-inset-right))] py-4 sm:px-[max(20px,env(safe-area-inset-left),env(safe-area-inset-right))] sm:py-5">
           <span
             className="glass glass-soft pointer-events-auto rounded-full px-3.5 py-1.5 text-sm font-medium tabular-nums text-white [--glass-bg:rgb(40_40_42/0.5)] [--glass-stroke:rgb(255_255_255/0.14)]"
             aria-live="polite"
@@ -434,7 +434,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
               type="button"
               onClick={() => goTo(index - 1)}
               disabled={index === 0}
-              className={cn(chromeButton, "absolute left-5 top-1/2 hidden -translate-y-1/2 sm:grid")}
+              className={cn(chromeButton, "absolute left-[max(20px,env(safe-area-inset-left))] top-1/2 hidden -translate-y-1/2 sm:grid")}
               aria-label="Previous image"
             >
               <ChevronLeft size={22} />
@@ -443,7 +443,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
               type="button"
               onClick={() => goTo(index + 1)}
               disabled={index === items.length - 1}
-              className={cn(chromeButton, "absolute right-5 top-1/2 hidden -translate-y-1/2 sm:grid")}
+              className={cn(chromeButton, "absolute right-[max(20px,env(safe-area-inset-right))] top-1/2 hidden -translate-y-1/2 sm:grid")}
               aria-label="Next image"
             >
               <ChevronRight size={22} />

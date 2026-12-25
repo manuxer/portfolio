@@ -87,7 +87,7 @@ export function SectionDock({ items }: { items: DockItem[] }) {
       {visible && (
         <motion.nav
           aria-label="Sections"
-          className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-3"
+          className="fixed inset-x-0 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex justify-center px-[max(12px,env(safe-area-inset-left),env(safe-area-inset-right))]"
           initial={{ opacity: 0, y: 28, scale: 0.94, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
           exit={{ opacity: 0, y: 20, scale: 0.96, filter: "blur(6px)" }}
