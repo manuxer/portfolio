@@ -7,7 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import {
   animate,
   motion,
@@ -49,10 +49,12 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
 
   const onClosed = useCallback(
     (key: string) => {
-      setSession(null);
-      setHiddenKey(null);
-      // Wait for the thumbnail to become visible again before focusing it.
-      requestAnimationFrame(() => getThumb(key)?.focus({ preventScroll: true }));
+      // Render at once: the thumbnail can only take focus once it is visible again.
+      flushSync(() => {
+        setSession(null);
+        setHiddenKey(null);
+      });
+      getThumb(key)?.focus({ preventScroll: true });
     },
     [getThumb],
   );
@@ -245,12 +247,15 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       animate(chrome, 0, { duration: 0.16 }),
     ];
 
-    if (thumb && !reduced) {
-      // Bring the thumbnail on screen so the image has somewhere to land.
+    // Bring the thumbnail on screen: the image lands on it, and it takes the focus.
+    if (thumb) {
       const rect = thumb.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) {
         thumb.scrollIntoView({ block: "center", behavior: "instant" });
       }
+    }
+
+    if (thumb && !reduced) {
       const target = morphFrom(thumb, fit(aspectOf(item, thumb), readViewport()));
       await Promise.all([
         ...fades,
@@ -282,14 +287,16 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       } else if (e.key === "Tab" && dialogRef.current) {
         const focusables = Array.from(
           dialogRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]"),
-        );
+        ).filter((el) => el.getClientRects().length > 0);
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
+        // Focus drops out of the dialog when the arrow it was on switches off at the last image.
+        const outside = !dialogRef.current.contains(document.activeElement);
+        if (e.shiftKey && (outside || document.activeElement === first)) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (!e.shiftKey && (outside || document.activeElement === last)) {
           e.preventDefault();
           first.focus();
         }

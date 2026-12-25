@@ -22,7 +22,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Tab",
     file: "tab.dc.html",
     accent: "#3A3FD8",
-    headline: "Split a restaurant bill without the math.",
+    headline: "Split a restaurant bill without the math",
     pain: "When one person pays for the group, they spend days chasing everyone with screenshots and rough math. Splitting evenly feels unfair, and splitting by item means pulling out a calculator at the table.",
     business: "Every split sends payment requests to friends. That brings new people into the app and increases the number of payments it handles.",
     decisions: [
@@ -39,7 +39,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Aloft",
     file: "aloft.dc.html",
     accent: "#0A5BC4",
-    headline: "Rebook a missed connection from your phone.",
+    headline: "Rebook a missed connection from your phone",
     pain: "When a flight is delayed, people wait in line at the desk or on hold while seats on other flights fill up. It’s hard to see the options and when each one gets them there.",
     business: "Letting travelers rebook on their own takes pressure off agents during delays, when call volume is highest. It also makes a bad travel day a little easier.",
     decisions: [
@@ -56,7 +56,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Dose",
     file: "dose.dc.html",
     accent: "#0B6E62",
-    headline: "Refill a prescription in three taps.",
+    headline: "Refill a prescription in three taps",
     pain: "People often realize they’re out of medication on the last day. Then they deal with phone menus, unclear pickup times and surprise costs at the counter.",
     business: "Refilling on time helps people stay on their medication and keeps their prescriptions at the same pharmacy. Fewer “is it ready?” calls give staff more time for patients.",
     decisions: [
@@ -73,7 +73,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Field & Co.",
     file: "field-co.dc.html",
     accent: "#A13A0B",
-    headline: "A one-page mobile checkout.",
+    headline: "A one-page mobile checkout",
     pain: "Long mobile checkouts make people retype details the store already has, and the shipping cost often shows up only at the last step.",
     business: "Each extra step loses some shoppers. A shorter checkout with costs shown early converts better, and showing delivery as dates gets more people to pay for faster shipping.",
     decisions: [
@@ -90,7 +90,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Forkful",
     file: "forkful.dc.html",
     accent: "#B4232F",
-    headline: "Fix a wrong order in under a minute.",
+    headline: "Fix a wrong order in under a minute",
     pain: "Something is missing from your order, you’re hungry, and getting it fixed means a long support chat where you have to explain what went wrong.",
     business: "A bad order is a common reason people stop using a delivery app. A quick fix keeps them ordering, cuts support tickets and gives restaurants useful feedback.",
     decisions: [
@@ -107,7 +107,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Hearth",
     file: "hearth.dc.html",
     accent: "#A04B05",
-    headline: "Catch energy spikes while you can still act.",
+    headline: "Catch energy spikes while you can still act",
     pain: "Most energy apps show charts people rarely look at. A costly spike usually shows up on the bill weeks later, when it’s too late to change anything.",
     business: "Moving usage away from peak hours lowers costs and can qualify the company for utility programs. Seeing real savings keeps people coming back to the app.",
     decisions: [
@@ -124,7 +124,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Thread",
     file: "thread.dc.html",
     accent: "#7A2E5C",
-    headline: "Find the right size in 30 seconds.",
+    headline: "Find the right size in 30 seconds",
     pain: "Size charts ask for measurements most people don’t know. So shoppers order two sizes and return one, or don’t buy at all.",
     business: "Poor fit is one of the main reasons clothes get returned, and returns are expensive. Helping people pick the right size the first time increases sales and lowers shipping costs.",
     decisions: [
@@ -141,7 +141,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Ferry",
     file: "ferry.dc.html",
     accent: "#2D4FA3",
-    headline: "Ready to send money in under two minutes.",
+    headline: "Ready to send money in under two minutes",
     pain: "Money transfer apps ask for passwords, addresses and ID photos before showing an exchange rate. Many people quit before finding out if the app is worth using.",
     business: "Losing people during sign-up is expensive, since many of them came from paid ads. Showing the rate early and asking for less gets more people to finish signing up.",
     decisions: [
@@ -158,7 +158,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Ember",
     file: "ember.dc.html",
     accent: "#C2410C",
-    headline: "Order food and choose how it arrives, all in one flow.",
+    headline: "Order food and choose how it arrives, all in one flow",
     pain: "Delivery instructions usually go in a notes field that couriers often miss. Typing card details on a phone is also where a lot of checkout mistakes happen.",
     business: "Fewer failed deliveries and payment errors mean fewer refunds and support calls. Clear delivery options also help the business send each order the most efficient way.",
     decisions: [
@@ -175,7 +175,7 @@ export const sandbox: SandboxStudy[] = [
     name: "cinePass",
     file: "cinepass.dc.html",
     accent: "#4338CA",
-    headline: "Book movie tickets nearby in five taps.",
+    headline: "Book movie tickets nearby in five taps",
     pain: "Moviegoers jump between theater apps, maps and seat charts. Showtimes, seats and prices are in different places, and the total only shows at the end.",
     business: "One app for all nearby theaters makes it easy to book on a whim. Paying with a cinePass membership earns points, which brings people back.",
     decisions: [
@@ -192,7 +192,7 @@ export const sandbox: SandboxStudy[] = [
     name: "Haven",
     file: "haven.dc.html",
     accent: "#8A5A0B",
-    headline: "Buy furniture online with more confidence.",
+    headline: "Buy furniture online with more confidence",
     pain: "Buying furniture online is a guess. People wonder if the color will match their room or if it will fit by the window, so big items sit in carts for weeks.",
     business: "Returning large furniture is very expensive. Seeing a piece in your own room helps people buy with confidence and return less, and one good add-on suggestion raises the order total.",
     decisions: [

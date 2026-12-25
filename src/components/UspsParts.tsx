@@ -9,7 +9,7 @@ import { CaseHero, CheckBadge, MetaCard } from "@/components/CaseStudyParts";
 import { CountUp } from "@/components/CountUp";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { Heading, SummaryCard, ZoomImage } from "@/components/StoryParts";
-import { SIZES, type Gallery } from "@/components/usps-gallery";
+import { SIZES, USERS, type Gallery } from "@/components/usps-gallery";
 import { WordsReveal } from "@/components/WordsReveal";
 import type { Labelled, PageCaseStudy } from "@/data/types";
 import { cn } from "@/lib/cn";
@@ -363,12 +363,10 @@ export function UserGroupsSection({
   lines,
   sessions,
   sessionsText,
-  image,
 }: {
   lines: string[];
   sessions: number;
   sessionsText: string;
-  image: ReactNode;
 }) {
   return (
     <section id="users" className="section">
@@ -379,7 +377,10 @@ export function UserGroupsSection({
             <p className={cn("t-lead max-w-3xl", i === 0 ? "mt-5" : "mt-3")}>{line}</p>
           </Reveal>
         ))}
-        <div className="mt-10 md:mt-14">{image}</div>
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:gap-6">
+          <Figure gallery={USERS} name="consumer" sizes={SIZES.pair} caption="Consumers" />
+          <Figure gallery={USERS} name="business" sizes={SIZES.pair} caption="Business users" />
+        </div>
         <Reveal className="mt-10 md:mt-14 md:flex md:items-baseline md:gap-5">
           <CountUp
             value={sessions}

@@ -17,7 +17,7 @@ const STAGE_BG =
   "radial-gradient(60% 55% at 88% 8%, rgb(91 129 193 / 0.3), transparent 70%), radial-gradient(55% 50% at 6% 100%, rgb(110 72 230 / 0.2), transparent 70%), #0b0b0d";
 
 const control =
-  "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition-[background-color,transform] duration-200 hover:bg-white/20 active:scale-95";
+  "grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition-[background-color,opacity,transform] duration-200 hover:bg-white/20 active:scale-95 aria-disabled:pointer-events-none aria-disabled:opacity-40";
 
 export function Reel({ scenes }: { scenes: Scene[] }) {
   const { starts, total, chapters } = useMemo(() => plan(scenes), [scenes]);
@@ -84,7 +84,9 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
     [END],
   );
 
-  const next = useCallback(() => goTo(indexRef.current + 1), [goTo]);
+  const next = useCallback(() => {
+    if (indexRef.current < END) goTo(indexRef.current + 1);
+  }, [goTo, END]);
 
   /** Early in a scene, go back one; later, start the scene again. */
   const prev = useCallback(() => {
@@ -307,7 +309,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
               <button
                 type="button"
                 onClick={() => (ended ? restart() : setPlaying((p) => !p))}
-                className={cn(control, "bg-white text-black hover:bg-white/85")}
+                className={control}
                 aria-label={ended ? "Watch the reel again" : playing ? "Pause the reel" : "Play the reel"}
               >
                 {ended ? (
@@ -318,10 +320,17 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
                   <Play size={17} strokeWidth={2.3} fill="currentColor" className="translate-x-px" />
                 )}
               </button>
-              <button type="button" onClick={prev} className={control} aria-label="Previous part" disabled={index === 0}>
+              {/* aria-disabled, so a keyboard user keeps their place when a button reaches its end. */}
+              <button
+                type="button"
+                onClick={index === 0 ? undefined : prev}
+                className={control}
+                aria-label="Previous part"
+                aria-disabled={index === 0}
+              >
                 <ChevronLeft size={19} strokeWidth={2.2} />
               </button>
-              <button type="button" onClick={next} className={control} aria-label="Next part" disabled={ended}>
+              <button type="button" onClick={next} className={control} aria-label="Next part" aria-disabled={ended}>
                 <ChevronRight size={19} strokeWidth={2.2} />
               </button>
               <span ref={timeRef} aria-hidden="true" className="ml-2 text-[0.85rem] tabular-nums text-white/60" />

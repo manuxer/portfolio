@@ -21,7 +21,7 @@ const alice: StoryCaseStudy = {
   product: "ALICE",
   category: "UX | Product design | Research | AI",
   description:
-    "ALICE is an AI assistant in Amazon’s A to Z app. Employees describe their situation in their own words, and ALICE turns it into the right request, then lets them check everything before it’s sent.",
+    "ALICE is an AI assistant in Amazon’s A\u00a0to\u00a0Z app. Employees describe their situation in their own words, and ALICE turns it into the right request, then lets them check everything before it’s sent.",
   hero: aliceIntro,
   heroAlt:
     "Two phone screens on a purple and blue background: Sam’s A to Z home screen with a Search or ask anything field, and the assistant’s first screen asking How can I help?",
@@ -30,7 +30,7 @@ const alice: StoryCaseStudy = {
     ["Timeline", "6 months"],
     ["Year", "2024–2025"],
     ["My role", "Lead Product Designer, UX Researcher"],
-    ["Platform", "A to Z mobile app, US"],
+    ["Platform", "A\u00a0to\u00a0Z mobile app, US"],
   ],
   summary: [
     { label: "The problem", text: "To ask for help, employees first had to understand HR policy." },
@@ -178,7 +178,7 @@ const alice: StoryCaseStudy = {
     layers: [
       {
         label: "Experience",
-        text: "The chat in A to Z, with summary cards, tap-to-answer buttons, document upload and a feedback button on every answer.",
+        text: "The chat in A\u00a0to\u00a0Z, with summary cards, tap-to-answer buttons, document upload and a feedback button on every answer.",
       },
       {
         label: "AI",

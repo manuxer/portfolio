@@ -50,7 +50,7 @@
   --brand-blue-fill: #4a70b0; /* behind small white text */
   --aurora-opacity: 0.5;
 
-  --positive: #1f8a3b;
+  --positive: #1a7a34; /* reads as small text on every light surface */
   --neutral: #b27100;
   --negative: #c4352b;
 
@@ -1020,6 +1020,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    /* None at all: with even a tiny one, a picture that was hidden can't take focus the moment it returns. */
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }

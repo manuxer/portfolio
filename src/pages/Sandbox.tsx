@@ -44,8 +44,8 @@ function Brief({ study }: { study: SandboxStudy }) {
       <ol className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-2" aria-label="Flow">
         {study.flow.map((step, i) => (
           <li key={step} className="flex items-center gap-1.5">
-            {i > 0 && <ArrowRight size={14} className="text-fg-3" aria-hidden="true" />}
             <span className="rounded-full bg-fg/[0.06] px-3.5 py-1.5 text-[0.9rem] font-medium text-fg">{step}</span>
+            {i < study.flow.length - 1 && <ArrowRight size={14} className="text-fg-3" aria-hidden="true" />}
           </li>
         ))}
       </ol>

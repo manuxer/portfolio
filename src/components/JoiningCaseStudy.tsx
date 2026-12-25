@@ -160,7 +160,7 @@ const OPTIONS = [
   { label: "Option B", title: "An email checklist", pros: "Very little to build.", cons: "Email can’t show progress." },
   {
     label: "Option C",
-    title: "Inside the A to Z app",
+    title: "Inside the A\u00a0to\u00a0Z app",
     pros: "Sign-in and alerts already exist, and new hires keep using it once they start.",
     cons: "Hardest to build, since new hires aren’t employees yet.",
     chosen: true,
@@ -321,7 +321,7 @@ const HOME = screens("home", [
     src: webHome,
     shape: "web",
     title: "On the web",
-    text: "The same countdown and steps in A to Z on the web, with culture content kept to one side.",
+    text: "The same countdown and steps in A\u00a0to\u00a0Z on the web, with culture content kept to one side.",
     alt: "The pre-boarding portal on the web: a welcome banner with 28 days to go, the steps to complete with filters, and a culture card beside them",
   },
 ]);
@@ -456,7 +456,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
                 <p className="t-eyebrow">UX | Product design | Research</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <p className="t-label mt-6 !text-fg">A to Z, MyHR and Manager Hub</p>
+                <p className="t-label mt-6 !text-fg">A&nbsp;to&nbsp;Z, MyHR and Manager Hub</p>
               </Reveal>
               <WordsReveal as="h1" text={project.title} className="t-headline mt-3" delay={0.05} stagger={0.05} />
               <Reveal delay={0.25}>
@@ -473,7 +473,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
                   ["Timeline", "6 months"],
                   ["Year", "2023"],
                   ["My role", "Lead Product Designer"],
-                  ["Products", "A to Z app and web, MyHR, Manager Hub, email"],
+                  ["Products", "A\u00a0to\u00a0Z app and web, MyHR, Manager Hub, email"],
                   ["Worked with", "PM, engineering, Recruiting, HR Ops, MyHR, IT, Screening and Immigration"],
                 ]}
               />
@@ -617,8 +617,8 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             </Stagger>
             <Reveal className="mt-8">
               <p className={callout}>
-                I recommended building it inside A to Z, the app every Amazon employee already uses. It was the hardest to build,
-                because new hires don’t have an employee account yet. But A to Z already had sign-in, notifications and a
+                I recommended building it inside A&nbsp;to&nbsp;Z, the app every Amazon employee already uses. It was the hardest to build,
+                because new hires don’t have an employee account yet. But A&nbsp;to&nbsp;Z already had sign-in, notifications and a
                 design system, and people keep using it after Day&nbsp;1.
               </p>
             </Reveal>
@@ -721,7 +721,7 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             <div>
               <StoryHead face={DAMIEN} label="Damien · Day&nbsp;1" title="Day&nbsp;1 in the same app">
                 Damien signs in to the same app he’s been using for weeks. He doesn’t need to download anything or learn a
-                new app, which was one of the main reasons I recommended building this inside A to Z.
+                new app, which was one of the main reasons I recommended building this inside A&nbsp;to&nbsp;Z.
               </StoryHead>
               <Tiles set={DAY_ONE} className="mt-12" />
             </div>

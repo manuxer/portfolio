@@ -91,7 +91,7 @@ const SCENES: Scene[] = [
     kicker: "John · Employee",
     title: "John asks for leave in his own words",
     beats: [
-      { at: 0, text: "He opens the A to Z Assistant on his phone." },
+      { at: 0, text: "He opens the A\u00a0to\u00a0Z Assistant on his phone." },
       { at: 4, text: "He says what he needs. There are no leave types to pick from." },
       { at: 13, text: "AZA asks for his doctor’s note and reads it." },
       { at: 20, text: "It shows what it understood, and John confirms." },

@@ -3,6 +3,8 @@
  * pages through, and its images are looked up by name.
  */
 import type { LightboxItem } from "@/components/lightbox-context";
+import userBusiness from "@/assets/usps/user-business.webp?responsive";
+import userConsumer from "@/assets/usps/user-consumer.webp?responsive";
 
 /** An image on the page: everything the lightbox needs except its key. */
 export type Shot = Omit<LightboxItem, "key">;
@@ -27,6 +29,14 @@ export const SIZES = {
   /** The image column beside a finding or a step. */
   row: "(min-width: 1200px) 640px, (min-width: 768px) 56vw, 92vw",
   half: "(min-width: 1200px) 540px, (min-width: 768px) 46vw, 92vw",
+  /** Two side by side at every width. */
+  pair: "(min-width: 1200px) 544px, 45vw",
   third: "(min-width: 1200px) 350px, (min-width: 768px) 30vw, 92vw",
   phone: "(min-width: 768px) 220px, 30vw",
 };
+
+/** One photo for each user group, shown on both pages. */
+export const USERS = gallery("users", {
+  consumer: { src: userConsumer, alt: "A woman putting mail into a mailbox" },
+  business: { src: userBusiness, alt: "A woman at a desk preparing a package" },
+});

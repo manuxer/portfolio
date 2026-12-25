@@ -246,8 +246,8 @@ export function CaseStoryView({ project }: { project: StoryCaseStudy }) {
               <ol aria-label="Steps in every conversation" className="flex flex-wrap items-center gap-x-2 gap-y-3">
                 {howItWorks.steps.map((step, i) => (
                   <li key={step} className="flex items-center gap-2">
-                    {i > 0 && <ArrowRight size={16} className="text-fg-3" aria-hidden="true" />}
                     <span className="chip glass glass-soft">{step}</span>
+                    {i < howItWorks.steps.length - 1 && <ArrowRight size={16} className="text-fg-3" aria-hidden="true" />}
                   </li>
                 ))}
               </ol>

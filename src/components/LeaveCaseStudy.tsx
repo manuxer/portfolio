@@ -78,7 +78,7 @@ const SUMMARY: Labelled[] = [
   },
   {
     label: "What I did",
-    text: "Led research on both sides, recommended building on the A to Z Assistant, and designed the chat intake, proactive updates and AI document review.",
+    text: "Led research on both sides, recommended building on the A\u00a0to\u00a0Z Assistant, and designed the chat intake, proactive updates and AI document review.",
   },
   {
     label: "The result",
@@ -215,7 +215,7 @@ const STEPS: Array<{ name: string; text: string; person?: boolean }> = [
 const LAYERS: Labelled[] = [
   {
     label: "Experience",
-    text: "The AZA chat in A to Z, with summary cards, tap-to-answer buttons, document upload and feedback on every answer.",
+    text: "The AZA chat in A\u00a0to\u00a0Z, with summary cards, tap-to-answer buttons, document upload and feedback on every answer.",
   },
   {
     label: "AI",
@@ -337,7 +337,7 @@ const SAFEGUARDS: Labelled[] = [
 const PHASES = [
   { label: "Phase 1", employees: "Email notifications", managers: "Document extraction" },
   { label: "Phase 2", employees: "Mobile notifications", managers: "Document review summary" },
-  { label: "Phase 3", employees: "Request status details and the A to Z Assistant", managers: "Task automation" },
+  { label: "Phase 3", employees: "Request status details and the A\u00a0to\u00a0Z Assistant", managers: "Task automation" },
 ];
 
 type Result =
@@ -603,12 +603,12 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                 <p className="t-eyebrow">UX | Product design | Research | AI</p>
               </Reveal>
               <Reveal delay={0.05}>
-                <p className="t-label mt-6 !text-fg">A to Z Assistant and Aza in USC</p>
+                <p className="t-label mt-6 !text-fg">A&nbsp;to&nbsp;Z Assistant and Aza in USC</p>
               </Reveal>
               <WordsReveal as="h1" text={project.title} className="t-headline mt-3" delay={0.05} stagger={0.05} />
               <Reveal delay={0.25}>
                 <p className="t-lead mt-6 max-w-2xl">
-                  Employees ask for leave in their own words in the A to Z Assistant, and case managers review documents
+                  Employees ask for leave in their own words in the A&nbsp;to&nbsp;Z Assistant, and case managers review documents
                   with Aza in USC, their case tool. A person approves every important decision.
                 </p>
               </Reveal>
@@ -620,7 +620,7 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
                   ["Timeline", "6 months"],
                   ["Year", "2024–2025"],
                   ["My role", "Lead Product Designer"],
-                  ["Platform", "A to Z app, A to Z Assistant and USC (US)"],
+                  ["Platform", "A\u00a0to\u00a0Z app, A\u00a0to\u00a0Z Assistant and USC (US)"],
                 ]}
               />
             </Reveal>
@@ -713,11 +713,11 @@ export default function LeaveCaseStudy({ project }: { project: PageCaseStudy }) 
       <section id="approach" className="section section-alt">
         <div className="container-x space-y-28 md:space-y-36">
           <div>
-            <Heading eyebrow="Approach" title="Building on the A to Z Assistant" />
+            <Heading eyebrow="Approach" title="Building on the A&nbsp;to&nbsp;Z Assistant" />
             <div className="mt-8 max-w-3xl space-y-5">
               <Reveal>
                 <p className="t-body-lg">
-                  I recommended building the experience into AZA, the A to Z Assistant, where I was also one of the lead
+                  I recommended building the experience into AZA, the A&nbsp;to&nbsp;Z Assistant, where I was also one of the lead
                   product designers alongside the core team. It’s Amazon’s AI assistant for employees, with more than 17
                   specialized agents behind one chat, and leave support runs as a plugin inside it.
                 </p>

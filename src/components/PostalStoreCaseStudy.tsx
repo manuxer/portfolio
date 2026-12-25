@@ -24,7 +24,6 @@ import { nextProjectOf } from "@/data/projects";
 import type { PageCaseStudy } from "@/data/types";
 import { useTitle } from "@/hooks/useTitle";
 import surveys from "@/assets/usps/usps-surveys.webp?responsive";
-import userGroups from "@/assets/usps/user-groups.webp?responsive";
 import overview from "@/assets/usps/postal-store/usps-store-hero1.webp?responsive";
 import landing from "@/assets/usps/postal-store/usps-store-hero0.webp?responsive";
 import mobile from "@/assets/usps/postal-store/usps-store-mobile.webp?responsive";
@@ -98,14 +97,6 @@ const RESEARCH = gallery("research", {
   surveys3: {
     src: surveys3,
     alt: "Survey results as bar charts: international shipments, how recently people shipped abroad, their devices and their age",
-  },
-});
-
-const USERS = gallery("users", {
-  groups: {
-    src: userGroups,
-    alt: "Two photos for the two user groups: a woman putting mail into a mailbox, and a woman at a desk preparing a package",
-    look: "cutout",
   },
 });
 
@@ -353,7 +344,6 @@ export default function PostalStoreCaseStudy({ project }: { project: PageCaseStu
         ]}
         sessions={28}
         sessionsText="usability test sessions were conducted remotely with consumers and business users across the US"
-        image={<Figure gallery={USERS} name="groups" sizes={SIZES.full} />}
       />
 
       {/* ── Findings and recommendations ── */}

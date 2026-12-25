@@ -21,32 +21,24 @@ export function SectionDock({ items }: { items: DockItem[] }) {
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
-  // Active section: whichever crosses the middle band of the viewport.
+  // Follow the scroll position. The active section is the last one to have passed the middle of the
+  // screen, so it stays right in parts of the page the dock doesn't list, and wherever the reader
+  // lands. The dock shows from the first section until the next-project card (or the footer).
   useEffect(() => {
     const sections = items
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, [items]);
-
-  // Show from the first section until the next-project card (or the footer) comes up.
-  useEffect(() => {
-    const first = document.getElementById(items[0]?.id ?? "");
     const end = document.querySelector("[data-dock-end]") ?? document.querySelector("footer");
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const startY = first ? first.getBoundingClientRect().top : 0;
+        const height = window.innerHeight;
+        const startY = sections[0]?.getBoundingClientRect().top ?? 0;
         const endY = end ? end.getBoundingClientRect().top : Infinity;
-        setVisible(startY < window.innerHeight * 0.6 && endY > window.innerHeight - 40);
+        setVisible(startY < height * 0.6 && endY > height - 40);
+        const passed = sections.filter((el) => el.getBoundingClientRect().top <= height * 0.5);
+        setActive((passed.at(-1) ?? sections[0])?.id);
       });
     };
     update();

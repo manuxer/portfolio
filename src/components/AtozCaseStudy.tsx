@@ -188,7 +188,7 @@ const CATEGORY_GROUPS: Array<{ title: string; items: string[]; sensitive?: boole
   },
 ];
 
-const STEPS = ["Open A to Z", "Go to Profile", "Personal information", "Choose a category", "Choose the item", "Edit", "Save", "See the change"];
+const STEPS = ["Open A\u00a0to\u00a0Z", "Go to Profile", "Personal information", "Choose a category", "Choose the item", "Edit", "Save", "See the change"];
 
 export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
   useTitle(project.title);
@@ -216,7 +216,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             <Reveal delay={0.2} blur={false}>
               <MetaCard
                 items={[
-                  ["Company", "Amazon", "A to Z app"],
+                  ["Company", "Amazon", "A\u00a0to\u00a0Z app"],
                   ["My role", "Product Designer, UX Researcher", "Research through launch"],
                   ["Timeline", "2022–2023", "5 releases in 12 months"],
                   ["Platforms", "Mobile and web", "Designed in Figma with Stencil"],
@@ -262,10 +262,10 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
       {/* ── Context and the problem ── */}
       <section id="overview" className="section section-alt">
         <div className="container-x">
-          <Heading eyebrow="Context" title="A to Z is the app Amazon employees use for work">
+          <Heading eyebrow="Context" title="A&nbsp;to&nbsp;Z is the app Amazon employees use for work">
             People use it to check schedules, see pay, request time off and get help from HR. Most people use it on
             their phone, and for many hourly employees the phone is the only device they use for work. Employee Self
-            Service (ESS) lives inside A to Z, under Profile, next to each employee’s job details and manager.
+            Service (ESS) lives inside A&nbsp;to&nbsp;Z, under Profile, next to each employee’s job details and manager.
           </Heading>
 
           <div className="mt-24 md:mt-32">
@@ -316,7 +316,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
                 <BeforeAfter
                   inverted
                   label="After"
-                  title="An in-house HR system (HCM) inside A to Z"
+                  title="An in-house HR system (HCM) inside A&nbsp;to&nbsp;Z"
                   items={["One place for all personal data", "Employees make their own changes", "Room to add self-identification"]}
                 />
               </Reveal>
@@ -335,7 +335,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {[
               ["Self-service worldwide", "Let employees anywhere update their own personal information.", "Changes employees submitted themselves"],
-              ["Replace the old tool", "Move off PeopleSoft and build the system in-house.", "Number of categories moved into A to Z"],
+              ["Replace the old tool", "Move off PeopleSoft and build the system in-house.", "Number of categories moved into A\u00a0to\u00a0Z"],
               ["Include everyone", "Add self-identification and other sensitive fields.", "Self-ID page views and submissions"],
               ["Make it easy to find", "Organize information into clear categories.", "People finding the right category on their own"],
             ].map(([title, text, measure]) => (
@@ -361,7 +361,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
         <Ambient variant="b" />
         <div className="container-x relative">
           <Heading eyebrow="Users" title="I designed for every employee">
-            A fulfillment center associate might check A to Z on a short break. A delivery driver might use it between
+            A fulfillment center associate might check A&nbsp;to&nbsp;Z on a short break. A delivery driver might use it between
             stops. A corporate employee might be at a desk or traveling. So I started with the person with the least
             time and the smallest screen, then made sure it still worked well on desktop.
           </Heading>
@@ -450,12 +450,12 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
             </div>
             <Stagger className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {[
-                ["Many people use their phone.", "Hourly employees often aren’t near a computer or a service center, so I designed for mobile first."],
-                ["People want one place.", "Employees didn’t want to search several tools or ask HR, so everything lives under Profile and they can make changes themselves."],
-                ["People look for topics.", "They think “my address,” so I grouped information the way employees talk about it."],
-                ["People check before they change.", "Employees want to see what’s on file first, so current values come before any edit option."],
-                ["Needs differ by role.", "Hourly, corporate and field employees work in different places and with different devices, so I kept the steps the same for everyone."],
-                ["Sensitive questions need care.", "Self-identification has to be optional and clearly explained."],
+                ["Many people use their phone", "Hourly employees often aren’t near a computer or a service center, so I designed for mobile first."],
+                ["People want one place", "Employees didn’t want to search several tools or ask HR, so everything lives under Profile and they can make changes themselves."],
+                ["People look for topics", "They think “my address,” so I grouped information the way employees talk about it."],
+                ["People check before they change", "Employees want to see what’s on file first, so current values come before any edit option."],
+                ["Needs differ by role", "Hourly, corporate and field employees work in different places and with different devices, so I kept the steps the same for everyone."],
+                ["Sensitive questions need care", "Self-identification has to be optional and clearly explained."],
               ].map(([title, text]) => (
                 <StaggerItem key={title} className="h-full">
                   <Card title={title} as="h4">
@@ -815,7 +815,7 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
         <div className="container-x relative">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-16">
             <div>
-              <Heading eyebrow="Launch" title="ESS is live in A to Z">
+              <Heading eyebrow="Launch" title="ESS is live in A&nbsp;to&nbsp;Z">
                 It was released in five stages over twelve months, and I supported engineering through each one. The live
                 page now has sixteen categories, from names to self-identification.
               </Heading>
@@ -920,9 +920,9 @@ export default function AtozCaseStudy({ project }: { project: PageCaseStudy }) {
           <Heading eyebrow="Reflection" title="What I learned" />
           <Stagger className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-10">
             {[
-              ["Structure matters most.", "Most of the improvement came from naming and grouping, before any visual polish."],
-              ["Trust matters with sensitive data.", "People share personal details when they understand why we ask and who will see them."],
-              ["Releasing in stages helps.", "Each release gave me a chance to learn and adjust the design."],
+              ["Structure matters most", "Most of the improvement came from naming and grouping, before any visual polish."],
+              ["Trust matters with sensitive data", "People share personal details when they understand why we ask and who will see them."],
+              ["Releasing in stages helps", "Each release gave me a chance to learn and adjust the design."],
             ].map(([title, text]) => (
               <StaggerItem key={title} className="hairline-t pt-6">
                 <h3 className={cardTitle}>{title}</h3>

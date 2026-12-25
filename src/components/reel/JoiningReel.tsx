@@ -54,7 +54,7 @@ const SCENES: Scene[] = [
   {
     id: "intro",
     chapter: "Intro",
-    kicker: "Amazon · A to Z, MyHR and Manager Hub",
+    kicker: "Amazon · A\u00a0to\u00a0Z, MyHR and Manager Hub",
     title: "Joining Amazon, from offer to Day\u00a01",
     facts: ["Lead Product Designer", "6 months", "2023"],
     length: 4.5,
@@ -132,7 +132,7 @@ const SCENES: Scene[] = [
     kicker: "The big decision",
     title: "Where should this live?",
     beats: [
-      { at: 0, text: "A separate website, an email checklist, or inside the A to Z app." },
+      { at: 0, text: "A separate website, an email checklist, or inside the A\u00a0to\u00a0Z app." },
       { at: 3.5, text: "I recommended the hardest option because people keep using it after Day\u00a01." },
     ],
     length: 7.5,
@@ -143,7 +143,7 @@ const SCENES: Scene[] = [
           { label: "Option B", title: "An email checklist", text: "Email can’t show progress." },
           {
             label: "Option C",
-            title: "Inside the A to Z app",
+            title: "Inside the A\u00a0to\u00a0Z app",
             text: "Sign-in and alerts already exist, and new hires keep using it once they start.",
           },
         ]}

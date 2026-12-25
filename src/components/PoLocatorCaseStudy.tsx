@@ -26,7 +26,6 @@ import type { PageCaseStudy } from "@/data/types";
 import { useTitle } from "@/hooks/useTitle";
 import { cn } from "@/lib/cn";
 import surveys from "@/assets/usps/usps-surveys.webp?responsive";
-import userGroups from "@/assets/usps/user-groups.webp?responsive";
 import overviewPhoto from "@/assets/usps/po-locator/usps-po-hero.webp?responsive";
 import landing from "@/assets/usps/po-locator/po-locator-landing.webp?responsive";
 import surveys1 from "@/assets/usps/po-locator/po-loc-sm1.webp?responsive";
@@ -84,14 +83,6 @@ const RESEARCH = gallery("research", {
   surveys2: {
     src: surveys2,
     alt: "Survey results as bar charts: what people do on mailing and shipping sites, the devices they use, where they live and their age",
-  },
-});
-
-const USERS = gallery("users", {
-  groups: {
-    src: userGroups,
-    alt: "Two photos for the two user groups: a woman putting mail into a mailbox, and a woman at a desk preparing a package",
-    look: "cutout",
   },
 });
 
@@ -272,7 +263,6 @@ export default function PoLocatorCaseStudy({ project }: { project: PageCaseStudy
         lines={["The discovery phase identified two major user groups: consumers and business users."]}
         sessions={24}
         sessionsText="usability test sessions were conducted remotely with consumers and business users of USPS.com"
-        image={<Figure gallery={USERS} name="groups" sizes={SIZES.full} />}
       />
 
       {/* ── The current application ── */}

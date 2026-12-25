@@ -43,8 +43,8 @@ const SCENES: Scene[] = [
   {
     id: "intro",
     chapter: "Intro",
-    kicker: "Amazon · A to Z app",
-    title: "Personal information management in A to Z",
+    kicker: "Amazon · A\u00a0to\u00a0Z app",
+    title: "Personal information management in A\u00a0to\u00a0Z",
     facts: ["Product Designer, UX Researcher", "2022–2023", "1.5M+ employees"],
     length: 4.5,
     media: ({ box, reduced }) => (
