@@ -33,7 +33,9 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="site-nav fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
+    // layoutScroll lets motion see that the bar is fixed. Without it, the active pill flies in from
+    // as far away as the page was scrolled when a link is followed.
+    <motion.header layoutScroll className="site-nav fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
       <nav aria-label="Primary" className={cn("nav-pill glass glass-rim", (compact || open) && "is-compact")}>
         <Link to="/" viewTransition className="logo-link flex h-10 items-center gap-2.5 rounded-full px-2 text-fg">
           <Logo className="site-logo h-7" />
@@ -168,6 +170,6 @@ export function Navbar() {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

@@ -13,6 +13,8 @@ export function BackPill({ className }: { className?: string }) {
       onPointerMove={onPointerMove}
       className={cn(
         "btn btn-sm glass glass-rim specular group text-fg [--glass-bg:var(--glass-bg-strong)]",
+        // The picture behind can be any color, so the focus ring is blue with a white edge.
+        "focus-visible:outline-white focus-visible:[--glass-shadow:0_0_0_3px_var(--focus)]",
         className,
       )}
     >

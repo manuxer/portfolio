@@ -365,7 +365,7 @@ function Lightbox({ items, startIndex, getThumb, onActiveChange, onClosed }: Lig
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
-      className="fixed inset-0 z-[100] select-none"
+      className="fixed inset-0 z-[100] select-none [--focus:#2997ff]"
     >
       <motion.div
         className="absolute inset-0 bg-black/75 backdrop-blur-2xl backdrop-saturate-150"

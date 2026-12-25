@@ -204,7 +204,7 @@ export function Reel({ scenes }: { scenes: Scene[] }) {
         aria-label="Project reel. Use the left and right arrow keys to move between parts."
         tabIndex={0}
         onKeyDown={onKeyDown}
-        className="relative mt-10 h-[clamp(600px,calc(100svh_-_72px),780px)] overflow-hidden rounded-[28px] text-white shadow-[0_30px_80px_-40px_rgb(0_0_0/0.55)] ring-1 ring-black/5 md:mt-14 md:h-[clamp(620px,calc(100svh_-_96px),820px)] lg:h-[clamp(560px,calc(100svh_-_120px),680px)] lg:rounded-[36px] dark:ring-white/12"
+        className="relative mt-10 h-[clamp(600px,calc(100svh_-_72px),780px)] overflow-hidden rounded-[28px] text-white [--focus:#2997ff] shadow-[0_30px_80px_-40px_rgb(0_0_0/0.55)] ring-1 ring-black/5 md:mt-14 md:h-[clamp(620px,calc(100svh_-_96px),820px)] lg:h-[clamp(560px,calc(100svh_-_120px),680px)] lg:rounded-[36px] dark:ring-white/12"
         style={{ background: STAGE_BG }}
       >
         <div className="absolute inset-0 flex flex-col p-4 sm:p-6 lg:p-8">
