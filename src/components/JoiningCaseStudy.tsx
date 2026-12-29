@@ -617,9 +617,10 @@ export default function JoiningCaseStudy({ project }: { project: PageCaseStudy }
             </Stagger>
             <Reveal className="mt-8">
               <p className={callout}>
-                I recommended building it inside A&nbsp;to&nbsp;Z, the app every Amazon employee already uses. It was the hardest to build,
-                because new hires don’t have an employee account yet. But A&nbsp;to&nbsp;Z already had sign-in, notifications and a
-                design system, and people keep using it after Day&nbsp;1.
+                I recommended building inside the A&nbsp;to&nbsp;Z app over a separate website or an email checklist. Every Amazon
+                employee already uses A&nbsp;to&nbsp;Z. It was the hardest option to build, because new hires don’t have an employee
+                account yet. But it already had sign-in, notifications and a design system, and people keep using it after
+                Day&nbsp;1.
               </p>
             </Reveal>
           </div>
