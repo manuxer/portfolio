@@ -1,214 +1,170 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Dose refill prototype</title>
-<script src="./support.js"></script>
+<title>Dose: prescription refill</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='500 16px "Atkinson Next"'>
 <style>
-body{margin:0}
-a{color:#0B6E62}a:hover{color:#08554B}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+/* A blister pack: what is left is what you see. Large type, slow motion, capsule-shaped actions. */
+.dose{position:absolute;inset:0;overflow:hidden;background:#D3E8E5;color:#0A3B37;font:500 17px/24px "Atkinson Next",Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;font-weight:500}
+b{font-weight:700}
+.calm{animation:calm .8s ease both}
+.sheet{animation:sheet .8s cubic-bezier(.3,.7,.2,1) both}
+.foil{position:relative;box-sizing:border-box;border-radius:30px;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.32) 0 1px,transparent 1px 6px),repeating-linear-gradient(-45deg,rgba(70,100,104,.12) 0 1px,transparent 1px 6px),
+  linear-gradient(115deg,#E9F0F0 0,#B9C8CA 22%,#E6EDED 42%,#C2CFD1 64%,#EEF3F3 82%,#BCCACC 100%);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 28px -18px rgba(8,50,48,.55)}
+.pack{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 7px;padding:14px}
+.pocket{position:relative;display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.55),rgba(255,255,255,.18) 58%,rgba(60,90,94,.28) 74%,rgba(255,255,255,.6) 78%)}
+.tablet{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff 0 46%,#EDF3F2 66%,#CFDCDA 100%);box-shadow:0 3px 5px rgba(20,60,60,.32)}
+.tablet::after{content:"";position:absolute;left:18%;right:18%;top:calc(50% - 1px);height:2px;background:#C2D1CF;border-radius:1px}
+.hole{position:absolute;inset:13%;overflow:visible}
+.press{animation:press .5s cubic-bezier(.3,1.3,.5,1) both}
+.cap{position:absolute;left:24px;right:24px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 21px/66px "Atkinson Next",Verdana,sans-serif;
+  background:linear-gradient(90deg,#063F39 0 calc(24% - 2px),#3C8F85 calc(24% - 2px) 24%,#0B6E62 24% 100%)}
+.cap.done{background:#fff;color:#0A5A50}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:86px}
+.link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;color:#0A5A50}
+.now{animation:now 1.8s ease-in-out infinite}
+.dim{animation:dim .7s ease both}
+.touch{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;box-sizing:border-box;border:2px solid #0A3B37;background:rgba(255,255,255,.62);pointer-events:none;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1),transform .2s ease}
+@keyframes calm{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(11,110,98,.45)}100%{box-shadow:0 0 0 12px rgba(11,110,98,0)}}
-@keyframes arc{from{stroke-dashoffset:151}to{stroke-dashoffset:136}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.dim{animation:fade .35s ease both}
-.sheet{animation:sheet .55s cubic-bezier(.2,.85,.25,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.pulse{animation:pulse 1.2s ease-out infinite}
-.arc{stroke-dasharray:151;animation:arc 1s .3s cubic-bezier(.4,0,.2,1) both}
-.fill{transition:height .6s cubic-bezier(.4,0,.2,1)}
-.btn{transition:background .3s ease,color .3s ease}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+@keyframes dim{from{opacity:0}to{opacity:1}}
+@keyframes press{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
+@keyframes now{0%,100%{transform:scale(.62)}50%{transform:scale(.86)}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="dose">
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73; height: 20px">Monday, Oct 26</div>
-      <h1 style="margin: 4px 0 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Good morning, Sam</h1>
-      <div class="rise" style="margin-top: 24px; height: 176px; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="display: flex; gap: 14px; align-items: center">
-          <div style="position: relative; width: 56px; height: 56px; flex: none">
-            <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true" style="transform: rotate(-90deg)">
-              <circle cx="28" cy="28" r="24" fill="none" stroke="#EDEDF0" stroke-width="6"></circle>
-              <circle class="arc" cx="28" cy="28" r="24" fill="none" stroke="#C2410C" stroke-width="6" stroke-linecap="round"></circle>
-            </svg>
-            <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700">3</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #B23A0A">Running low</span>
-            <span style="font-size: 18px; font-weight: 700">Atorvastatin 20 mg</span>
-            <span style="font-size: 14px; color: #6E6E73">3 days left · 1 refill remaining</span>
-          </div>
-        </div>
-        <button style="height: 48px; border: 0; border-radius: 24px; background: #0B6E62; color: #FFFFFF; font: 600 16px Inter, system-ui, sans-serif">Refill now</button>
-      </div>
-      <div style="margin-top: 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">Your medications</div>
-      <div class="rise" style="animation-delay: .1s; margin-top: 10px; background: #FFFFFF; border-radius: 22px; padding: 0 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-bottom: 1px solid #EDEDF0">
-          <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 600">Metformin 500 mg</span><span style="color: #6E6E73">21 days left</span></div>
-          <div style="height: 4px; border-radius: 2px; background: #EDEDF0"><div style="width: 70%; height: 4px; border-radius: 2px; background: #0B6E62"></div></div>
-        </div>
-        <div style="height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 8px">
-          <div style="display: flex; justify-content: space-between; font-size: 15px"><span style="font-weight: 600">Vitamin D3 2000 IU</span><span style="color: #6E6E73">40 days left</span></div>
-          <div style="height: 4px; border-radius: 2px; background: #EDEDF0"><div style="width: 88%; height: 4px; border-radius: 2px; background: #0B6E62"></div></div>
-        </div>
-      </div>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.32)"></div>
-    <div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; height: 520px; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 24px 0">
-      <div style="width: 40px; height: 5px; border-radius: 3px; background: #D1D1D6; margin: 0 auto"></div>
-      <h2 style="margin: 20px 0 4px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em">Refill Atorvastatin</h2>
-      <p style="margin: 0 0 12px; font-size: 14px; color: #6E6E73">20 mg · 30 tablets · Dr. Lee</p>
-      <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-        <div style="height: 62px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #EDEDF0">
-          <span style="width: 36px; height: 36px; border-radius: 10px; background: #E6F3F1; color: #0B6E62; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex: none">{{r.ic}}</span>
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
-            <span style="font-size: 12px; color: #6E6E73">{{r.k}}</span>
-            <span style="font-size: 15px; font-weight: 600">{{r.v}}</span>
-          </div>
-          <span style="font-size: 14px; font-weight: 600; color: #0B6E62">{{r.a}}</span>
-        </div>
-      </sc-for>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #0B6E62; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Refill for $4.00</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">{{title}}</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">Main Street Pharmacy · Atorvastatin 20 mg</p>
-      <div style="margin-top: 24px; background: #FFFFFF; border-radius: 22px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
-          <div style="height: 64px; display: flex; gap: 16px">
-            <div style="width: 20px; display: flex; flex-direction: column; align-items: center">
-              <span class="{{st.cls}}" style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; background: {{st.dot}}; border: 2px solid {{st.ring}}; display: flex; align-items: center; justify-content: center; flex: none">
-                <sc-if value="{{st.done}}" hint-placeholder-val="{{ false }}">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-                </sc-if>
-              </span>
-              <div style="flex: 1; width: 2px; background: #EDEDF0; position: relative; opacity: {{st.lineOp}}">
-                <div class="fill" style="position: absolute; left: 0; top: 0; width: 2px; height: {{st.lineH}}; background: #0B6E62"></div>
-              </div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 0">
-              <span style="font-size: 16px; font-weight: 600; color: {{st.fg}}">{{st.l}}</span>
-              <span style="font-size: 13px; color: #6E6E73">{{st.t}}</span>
-            </div>
-          </div>
+  <sc-if value="{{s0}}">
+    <div class="calm" style="position: absolute; inset: 0; padding: 60px 24px 0">
+      <div style="display: flex; justify-content: space-between"><h1 style="font-size: 17px; line-height: 24px">Good morning, Sam</h1><span>Monday, Oct 26</span></div>
+      <p style="margin: 12px 0 0 -4px; font-size: 74px; line-height: 70px; font-weight: 700; letter-spacing: -.05em; white-space: nowrap">3 days left</p>
+      <p style="margin-top: 10px; font-size: 22px; line-height: 28px"><b>Atorvastatin 20 mg</b></p>
+      <p>Running low · 1 refill remaining</p>
+      <div class="foil pack" style="margin-top: 18px">
+        <sc-for list="{{pack}}" as="t">
+          <span class="pocket">
+            <sc-if value="{{t.left}}"><i class="tablet"></i></sc-if>
+            <sc-if value="{{t.gone}}"><svg class="hole" viewBox="0 0 34 34" aria-hidden="true" style="transform: rotate({{t.r}}deg)"><path d="M8 6 15 3l8 1 7 6 1 8-3 8-8 5-8-1-7-5-2-9z" fill="#F4F8F8"></path><path d="M11 9 16 6l7 2 4 5v7l-4 5-7 2-7-3-2-7z" fill="#4F6A6D"></path><path d="M10 11 17 6l1 7zM27 15l-1 8-6-5z" fill="#DCE6E6"></path></svg></sc-if>
+          </span>
         </sc-for>
       </div>
-      <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
-        <div class="rise" style="margin-top: 14px; background: #0B6E62; color: #FFFFFF; border-radius: 22px; padding: 20px; display: flex; justify-content: space-between; align-items: center">
-          <div style="display: flex; flex-direction: column; gap: 4px">
-            <span style="font-size: 13px; font-weight: 600; opacity: 0.9">Pickup code</span>
-            <span style="font-size: 34px; font-weight: 700; letter-spacing: 0.08em">4829</span>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 13px">
-            <span style="font-weight: 600">Counter 2</span>
-            <span style="opacity: 0.9">Open until 9 PM</span>
-          </div>
-        </div>
-      </sc-if>
-      <sc-if value="{{otw}}" hint-placeholder-val="{{ false }}">
-        <div class="rise" style="position: absolute; left: 24px; right: 24px; bottom: 100px; background: #1D1D1F; color: #FFFFFF; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 20px">The pharmacy will have it waiting at the counter.</div>
-      </sc-if>
-      <sc-if value="{{ready}}" hint-placeholder-val="{{ false }}">
-        <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: {{ctaFg}}; font: 600 17px Inter, system-ui, sans-serif">{{ctaL}}</button>
-      </sc-if>
+      <div style="position: absolute; left: 24px; right: 24px; top: 676px">
+        <sc-for list="{{others}}" as="o"><div style="display: flex; justify-content: space-between; height: 38px; align-items: center"><span>{{o.n}}</span><b>{{o.d}}</b></div></sc-for>
+      </div>
+      <div class="cap" style="top: 590px">Refill now</div>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <sc-if value="{{s1}}">
+    <div>
+      <div class="dim" style="position: absolute; inset: 0; background: rgba(7,60,56,.5)"></div>
+      <div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; height: 640px; box-sizing: border-box; background: #fff; border-radius: 40px 40px 0 0; padding: 34px 28px 0">
+        <h2 style="font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -.03em">Refill Atorvastatin</h2>
+        <p style="margin: 8px 0 12px">20 mg · 30 tablets · Dr. Lee</p>
+        <sc-for list="{{rows}}" as="r">
+          <div class="row">
+            <div><span style="font-size: 16px; line-height: 22px; color: #3F6561">{{r.k}}</span><br><b style="font-size: 19px; line-height: 27px; letter-spacing: -.015em">{{r.v}}</b></div>
+            <span class="link">{{r.a}}</span>
+          </div>
+        </sc-for>
+        <div class="cap" style="bottom: 40px">Refill for $4.00</div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s2}}">
+    <div class="calm" style="position: absolute; inset: 0; padding: 64px 24px 0">
+      <h1 style="font-size: 41px; line-height: 44px; font-weight: 700; letter-spacing: -.035em">{{title}}</h1>
+      <p style="margin-top: 8px">Main Street Pharmacy · Atorvastatin 20 mg</p>
+
+      <sc-if value="{{waiting}}">
+        <div style="position: relative; margin-top: 20px; height: 416px">
+          <div class="foil" style="position: absolute; left: 0; top: 0; width: 104px; height: 416px; border-radius: 40px"></div>
+          <sc-for list="{{steps}}" as="st">
+            <div style="position: relative; display: flex; align-items: center; height: 104px">
+              <span class="pocket" style="flex: none; width: 80px; margin: 0 20px 0 12px">
+                <sc-if value="{{st.done}}"><i class="tablet press"></i></sc-if>
+                <sc-if value="{{st.cur}}"><i class="tablet now"></i></sc-if>
+              </span>
+              <div style="color: {{st.c}}"><b style="font-size: 19px; line-height: 26px; letter-spacing: -.01em">{{st.l}}</b><br>{{st.t}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{otw}}">
+        <div class="foil pack" style="margin-top: 22px">
+          <sc-for list="{{full}}" as="t"><span class="pocket"><i class="tablet press" style="animation-delay: {{t.d}}"></i></span></sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ready}}">
+        <div class="calm" style="position: absolute; left: 24px; right: 24px; top: {{codeY}}px; display: flex; justify-content: space-between; align-items: flex-end">
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; width: 220px">
+            <span style="width: 100%">Pickup code</span>
+            <sc-for list="{{code}}" as="d"><b style="width: 50px; height: 50px; border-radius: 50%; text-align: center; font-size: 27px; line-height: 50px; background: radial-gradient(circle at 42% 34%, #fff 0 46%, #EDF3F2 66%, #CFDCDA 100%); box-shadow: 0 3px 5px rgba(20,60,60,.32)">{{d.v}}</b></sc-for>
+          </div>
+          <div style="padding-bottom: 5px; font-size: 16px; line-height: 21px; text-align: right"><b>Counter 2</b><br>Open until 9 PM</div>
+        </div>
+      </sc-if>
+      <sc-if value="{{otw}}">
+        <p class="calm" style="position: absolute; left: 24px; right: 24px; top: 602px; font-size: 18px; line-height: 25px">The pharmacy will have it waiting at the counter.</p>
+      </sc-if>
+      <sc-if value="{{ready}}"><div class="{{capCls}}" style="bottom: 44px">{{ctaL}}</div></sc-if>
+    </div>
+  </sc-if>
+
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, stage: 1, otw: false, cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, stage: s.stage, otw: s.otw, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2400);
-    tap(195, 276, () => { s.scr = 1; }, 2200);
-    tap(195, 788, () => { s.scr = 2; s.stage = 1; }, 500);
-    s.cx = 300; s.cy = 920; snap(800);
-    s.stage = 2; snap(1100);
-    s.stage = 3; snap(1100);
-    s.stage = 4; snap(1800);
-    tap(195, 788, () => { s.otw = true; }, 600);
-    s.cx = 300; s.cy = 920; snap(2600);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, stage: 1, otw: false }, ({ s, snap, tap, leave }) => {
+      snap(2800);
+      tap(306, 624, () => { s.scr = 1; }, 2600);
+      tap(316, 772, () => { s.scr = 2; }, 500);
+      leave(); snap(1000);
+      s.stage = 2; snap(1200);
+      s.stage = 3; snap(1200);
+      s.stage = 4; snap(2000);
+      tap(316, 768, () => { s.otw = true; }, 600);
+      leave(); snap(3600);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const teal = '#0B6E62';
-    const labels = [
-      { l: 'Request sent', t: '9:41 AM' },
-      { l: 'Pharmacist reviewing', t: '9:52 AM' },
-      { l: 'Filling your prescription', t: '1:15 PM' },
-      { l: 'Ready for pickup', t: 'Today by 4:00 PM' }
-    ];
-    const steps = labels.map((x, idx) => {
-      const n = idx + 1;
-      const done = n < f.stage || (n === 4 && f.stage === 4);
-      const cur = n === f.stage && !done;
-      return {
-        l: x.l, t: x.t, done,
-        cls: cur ? 'pulse' : '',
-        dot: done ? teal : '#FFFFFF',
-        ring: done || cur ? teal : '#D1D1D6',
-        fg: done || cur ? '#1D1D1F' : '#8E8E93',
-        lineOp: idx === 3 ? 0 : 1,
-        lineH: n < f.stage ? '100%' : '0%'
-      };
-    });
+    const f = this.frame;
+    const list = [['Request sent', '9:41 AM'], ['Pharmacist reviewing', '9:52 AM'], ['Filling your prescription', '1:15 PM'], ['Ready for pickup', 'Today by 4:00 PM']];
     return {
-      s0: f.scr === 0 || f.scr === 1, s1: f.scr === 1, s2: f.scr === 2,
+      s0: f.scr < 2, s1: f.scr === 1, s2: f.scr === 2,
+      // Thirty pockets, the first twenty-seven pressed out.
+      pack: Array.from({ length: 30 }, (_, i) => ({ left: i >= 27, gone: i < 27, r: (i * 47) % 360 })),
+      full: Array.from({ length: 30 }, (_, i) => ({ d: (0.25 + i * 0.035).toFixed(3) + 's' })),
+      others: [{ n: 'Metformin 500 mg', d: '21 days left' }, { n: 'Vitamin D3 2000 IU', d: '40 days left' }],
       rows: [
-        { ic: 'Rx', k: 'Pharmacy', v: 'Main Street Pharmacy · 0.4 mi', a: 'Change' },
-        { ic: '4p', k: 'Ready by', v: 'Today, 4:00 PM', a: '' },
-        { ic: '✓', k: 'Insurance', v: 'Covered · $4.00 copay', a: '' },
-        { ic: '$', k: 'Payment', v: 'Visa ending 4417', a: 'Change' }
+        { k: 'Pharmacy', v: 'Main Street Pharmacy · 0.4 mi', a: 'Change' },
+        { k: 'Ready by', v: 'Today, 4:00 PM', a: '' },
+        { k: 'Insurance', v: 'Covered · $4.00 copay', a: '' },
+        { k: 'Payment', v: 'Visa ending 4417', a: 'Change' }
       ],
-      steps,
+      steps: list.map(([l, t], i) => {
+        const done = i + 1 < f.stage || f.stage === 4;
+        const cur = i + 1 === f.stage && !done;
+        return { l, t, done, cur, c: done || cur ? '#0A3B37' : '#3F6561' };
+      }),
       title: f.stage === 4 ? 'Ready for pickup' : 'Refill on its way',
-      ready: f.stage === 4,
-      otw: f.otw,
-      ctaBg: f.otw ? '#E3F5EA' : teal,
-      ctaFg: f.otw ? '#0B6B3A' : '#FFFFFF',
-      ctaL: f.otw ? 'Counter notified ✓' : 'I’m on my way',
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      ready: f.stage === 4, otw: f.otw, waiting: !f.otw,
+      code: '4829'.split('').map((v) => ({ v })),
+      codeY: f.otw ? 490 : 608,
+      capCls: f.otw ? 'cap done' : 'cap', ctaL: f.otw ? 'Counter notified' : 'I’m on my way',
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.8 : 1
     };
   }
 }

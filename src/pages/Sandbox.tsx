@@ -107,7 +107,7 @@ export function Component() {
                 <Brief study={study} />
               </Reveal>
               <Reveal delay={0.1} blur={false}>
-                <PhonePlayer file={study.file} label={study.name} />
+                <PhonePlayer file={study.file} label={study.name} screen={study.screen} />
               </Reveal>
             </div>
           </section>

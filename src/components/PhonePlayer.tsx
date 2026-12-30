@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ComponentType } from "react"
 import { createPortal } from "react-dom";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { buildPrototype, createControl, parsePrototype, setPaused, type ParsedPrototype } from "@/sandbox/runtime";
+import "@/sandbox/fonts.css";
 
 const SCREEN_W = 390;
 const SCREEN_H = 844;
@@ -20,32 +21,26 @@ function loadPrototype(file: string) {
   return pending;
 }
 
-/** Fonts are declared on the page: @font-face rules don't apply from inside a shadow root. */
-function useFonts(hrefs: string[] | undefined) {
-  useEffect(() => {
-    hrefs?.forEach((href) => {
-      if (document.head.querySelector(`link[data-sandbox-font="${CSS.escape(href)}"]`)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = href;
-      link.dataset.sandboxFont = href;
-      document.head.append(link);
-    });
-  }, [hrefs]);
-}
-
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* The prototype renders in its own shadow root, so the site's styles can't reach in and its styles can't leak out. */
+/*
+ * The prototype renders in its own shadow root, so the site's styles can't reach in and its styles can't leak out.
+ * With reduced motion every screen shows finished: entrances and moves jump to their end.
+ */
 const BASE_CSS = `
-.dc-root{all:initial;display:block;position:relative;width:${SCREEN_W}px;height:${SCREEN_H}px;overflow:hidden;background:#F5F5F7}
-.dc-root.is-paused,.dc-root.is-paused *{animation-play-state:paused!important}
+.dc-root{all:initial;display:block;position:relative;width:${SCREEN_W}px;height:${SCREEN_H}px;overflow:hidden}
+.dc-root.is-paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+.dc-root *,.dc-root.is-paused *{animation-play-state:running!important;animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:1ms!important;transition-delay:0s!important}
+}
 `;
 
 interface PhonePlayerProps {
   file: string;
   label: string;
+  /** The prototype's own ground, shown until it has loaded. */
+  screen: string;
 }
 
 /**
@@ -53,7 +48,7 @@ interface PhonePlayerProps {
  * screen (and starts from the beginning each time it comes into view), and it
  * can be paused or replayed. With reduced motion requested it starts paused.
  */
-export function PhonePlayer({ file, label }: PhonePlayerProps) {
+export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
@@ -62,8 +57,7 @@ export function PhonePlayer({ file, label }: PhonePlayerProps) {
   const [inView, setInView] = useState(false);
   const [paused, setPausedState] = useState(prefersReducedMotion);
   const [run, setRun] = useState(0);
-
-  useFonts(proto?.fonts);
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -85,11 +79,19 @@ export function PhonePlayer({ file, label }: PhonePlayerProps) {
     resize.observe(frame);
     const visible = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
     visible.observe(frame);
+    const approaching = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "900px" });
+    approaching.observe(frame);
     return () => {
       resize.disconnect();
       visible.disconnect();
+      approaching.disconnect();
     };
   }, []);
+
+  // Fetch the prototype's typefaces a little before it comes into view, so its first frame is already set in them.
+  useEffect(() => {
+    if (near) proto?.fonts.forEach(({ face, text }) => void document.fonts.load(face, text));
+  }, [near, proto]);
 
   // A fresh control and component per run, so Replay (and scrolling back into view) starts over.
   const { control, Prototype } = useMemo(() => {
@@ -109,8 +111,8 @@ export function PhonePlayer({ file, label }: PhonePlayerProps) {
       <div className="rounded-[56px] bg-[#0c0c0d] p-[10px] shadow-[0_2px_4px_rgb(0_0_0/0.08),0_40px_80px_-30px_rgb(0_0_0/0.45)] ring-1 ring-black/10 dark:ring-white/15">
         <div
           ref={frameRef}
-          className="relative overflow-hidden rounded-[46px] bg-[#F5F5F7]"
-          style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}` }}
+          className="relative overflow-hidden rounded-[46px]"
+          style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, background: screen }}
           role="img"
           aria-label={`Animated prototype: ${label}`}
         >

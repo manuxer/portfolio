@@ -1,0 +1,25 @@
+/*
+ * Typefaces of the Sandbox prototypes, one or two per product, served with the site.
+ * They are declared on the page because @font-face has no effect inside a shadow root.
+ * All are under the SIL Open Font License 1.1 (see fonts/LICENSES.md); each file is only
+ * fetched when text set in it is about to show.
+ */
+@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "B612"; src: url("./fonts/b612-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "B612"; src: url("./fonts/b612-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Atkinson Next"; src: url("./fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Zilla Slab"; src: url("./fonts/zilla-slab-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Zilla Slab"; src: url("./fonts/zilla-slab-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Bricolage"; src: url("./fonts/bricolage.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: block; }
+@font-face { font-family: "Unbounded"; src: url("./fonts/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Onest"; src: url("./fonts/onest.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Jost"; src: url("./fonts/jost.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Josefin Sans"; src: url("./fonts/josefin-sans.woff2") format("woff2"); font-weight: 100 700; font-display: block; }
+@font-face { font-family: "Josefin Sans"; src: url("./fonts/josefin-sans-ext.woff2") format("woff2"); font-weight: 100 700; font-display: block; unicode-range: U+20A0-20C0; }
+@font-face { font-family: "Shrikhand"; src: url("./fonts/shrikhand-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Rubik"; src: url("./fonts/rubik.woff2") format("woff2"); font-weight: 300 900; font-display: block; }
+@font-face { font-family: "League Gothic"; src: url("./fonts/league-gothic-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Archivo"; src: url("./fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Gilda Display"; src: url("./fonts/gilda-display-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Hanken Grotesk"; src: url("./fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: block; }

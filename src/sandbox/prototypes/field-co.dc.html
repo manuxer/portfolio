@@ -1,218 +1,180 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Field and Co checkout prototype</title>
-<script src="./support.js"></script>
+<title>Field &amp; Co.: checkout with a delivery date</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='500 16px "Zilla Slab"'>
+<meta name="font" content='700 16px "Zilla Slab"'>
 <style>
-body{margin:0}
-a{color:#A13A0B}a:hover{color:#7F2E09}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes bloom{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes tick{0%{transform:translateY(-8px);opacity:0}100%{transform:none;opacity:1}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.bloom{animation:bloom .5s cubic-bezier(.2,.9,.25,1.2) both}
-.draw{stroke-dasharray:60;animation:draw .55s .25s cubic-bezier(.6,0,.2,1) both}
-.spin{animation:spin .8s linear infinite}
-.tick{display:inline-block;animation:tick .35s cubic-bezier(.2,.8,.2,1) both}
-.tile{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
-.btn{transition:background .3s ease,width .3s ease}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+/* A mail-order shop: kraft paper, two printing inks, swing tags, one shipping label, a rubber stamp. */
+.shop{position:absolute;inset:0;overflow:hidden;--ink:#1B1712;--rust:#9E380A;--kraft:#CDA97C;color:var(--ink);font:500 18px/24px "Zilla Slab",Georgia,serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23A9855A' stroke-opacity='.55'%3E%3Cpath d='M12 20l9 3M70 8l6 8M130 30l10-3M40 62l3 9M96 74l11 2M150 96l-5 8M18 110l10-2M62 128l7 6M112 142l9-4M84 38l2 6'/%3E%3C/g%3E%3Cg stroke='%23E6CDA6' stroke-opacity='.8'%3E%3Cpath d='M30 40l8-2M108 16l3 8M146 62l-9 3M56 92l9 2M8 78l4 6M126 112l8 5M40 148l9-2M88 104l-3 7'/%3E%3C/g%3E%3C/svg%3E") #CDA97C}
+h1,h2,p{margin:0;font-weight:700}
+p{font-weight:500}
+b{font-weight:700}
+.art{position:absolute;overflow:visible;stroke:#1B1712;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.tag{position:absolute;box-sizing:border-box;background:#FFF9EC;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 calc(100% - 26px),0 26px);transform-origin:14px 50%;animation:swing 1.5s ease-out both}
+.tag::before{content:"";position:absolute;left:10px;top:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#CDA97C;box-shadow:inset 0 0 0 2px #1B1712}
+.tag.r{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 20px) 100%,0 100%);transform-origin:calc(100% - 14px) 50%}
+.tag.r::before{left:auto;right:10px}
+.line{display:flex;justify-content:space-between;align-items:center;height:46px;border-top:2px solid #1B1712}
+.go{position:absolute;left:24px;right:24px;height:70px;background:#1B1712;color:#FFF3DC;font:700 24px/70px "Zilla Slab",Georgia,serif;text-align:center;font-variant-numeric:lining-nums;clip-path:polygon(24px 0,100% 0,100% 100%,24px 100%,0 calc(100% - 24px),0 24px);transform-origin:20px 50%}
+.go::before{content:"";position:absolute;left:18px;top:28px;width:14px;height:14px;border-radius:50%;background:#CDA97C}
+.go.down{transform:rotate(-1.6deg)}
+.label{position:absolute;left:18px;right:18px;top:54px;background:#FFFCF4;border:3px solid #1B1712}
+.cell{border-top:3px solid #1B1712;padding:12px 15px}
+.edit{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.leaf{flex:1;box-sizing:border-box;height:172px;border:2px solid #1B1712;text-align:center;background:#FFFCF4;font-size:16px;line-height:18px}
+.leaf i{display:block;height:29px;background:#1B1712;color:#FFFCF4;font:700 17px/28px "Zilla Slab",Georgia,serif}
+.leaf.on{background:#9E380A;border-color:#9E380A;color:#FFFCF4;animation:tear .22s steps(3) both}
+.leaf.on i{background:#6F2404}
+.stamp{position:absolute;box-sizing:border-box;border:6px double #9E380A;border-width:10px;color:#9E380A;font:700 84px/84px "Zilla Slab",Georgia,serif;letter-spacing:-.03em;padding:4px 18px 12px;mix-blend-mode:multiply;transform:rotate(-13deg);animation:thump .2s cubic-bezier(.5,0,1,.6) both}
+.jolt{animation:jolt .24s .18s linear}
+.land{animation:land .46s cubic-bezier(.5,0,.9,.5) both}
+.touch{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;box-sizing:border-box;border:2.5px solid #1B1712;background:rgba(255,249,236,.72);pointer-events:none;transition:left .6s cubic-bezier(.5,0,.2,1),top .6s cubic-bezier(.5,0,.2,1),transform .12s}
+@keyframes swing{0%{transform:rotate(16deg)}22%{transform:rotate(-9deg)}44%{transform:rotate(5deg)}66%{transform:rotate(-3deg)}84%{transform:rotate(1deg)}100%{transform:none}}
+@keyframes tear{from{transform:translateY(-10px) rotate(-3deg)}to{transform:none}}
+@keyframes thump{from{transform:rotate(-13deg) scale(2.3);opacity:0}to{transform:rotate(-13deg);opacity:1}}
+@keyframes jolt{0%,100%{transform:none}30%{transform:translateY(5px)}65%{transform:translateY(-2px)}}
+@keyframes land{0%{transform:translateY(-420px)}78%{transform:none}88%{transform:translateY(-9px)}100%{transform:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="shop">
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Bag</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">2 items · Free returns for 30 days</p>
-      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
-        <div class="rise" style="background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; gap: 14px; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-          <div style="width: 88px; height: 88px; border-radius: 16px; background: #EDE4D6; display: flex; align-items: center; justify-content: center; flex: none">
-            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#7A5C3A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 8c1 3 3 4 6 4s5-1 6-4l9 4 3 10-6 2-1-4v20H13V20l-1 4-6-2 3-10z"></path><path d="M13 38h22"></path></svg>
-          </div>
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
-            <span style="font-size: 16px; font-weight: 600">Merino Crew Sweater</span>
-            <span style="font-size: 13px; color: #6E6E73">Oat · Size M</span>
-            <span style="font-size: 16px; font-weight: 700; margin-top: 6px">$98.00</span>
-          </div>
-        </div>
-        <div class="rise" style="animation-delay: .08s; background: #FFFFFF; border-radius: 22px; padding: 12px; display: flex; gap: 14px; align-items: center; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-          <div style="width: 88px; height: 88px; border-radius: 16px; background: #E3E6E8; display: flex; align-items: center; justify-content: center; flex: none">
-            <svg width="56" height="56" viewBox="0 0 48 48" fill="none" stroke="#4A5560" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 30c0-6 1-11 3-13l6 2c2 3 6 5 10 5l8 2c6 1 11 3 11 7v2H5z"></path><path d="M5 34h38"></path><path d="M17 20l2 3M21 21l2 3"></path></svg>
-          </div>
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
-            <span style="font-size: 16px; font-weight: 600">Everyday Canvas Sneaker</span>
-            <span style="font-size: 13px; color: #6E6E73">Chalk · Size 9</span>
-            <span style="font-size: 16px; font-weight: 700; margin-top: 6px">$85.00</span>
-          </div>
-        </div>
+  <sc-if value="{{s0}}">
+    <div>
+      <h1 style="position: absolute; left: 24px; top: 58px; font-size: 92px; line-height: 78px; letter-spacing: -.035em">Bag</h1>
+      <p style="position: absolute; left: 24px; top: 152px">2 items · Free returns for 30 days</p>
+
+      <svg class="art" role="img" aria-label="Merino Crew Sweater, Oat" viewBox="0 0 220 200" width="262" height="238" style="left: -22px; top: 184px">
+        <defs><pattern id="fc-knit" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M.5 1l4 5 4-5" stroke="#B39C74" stroke-width="1.5" fill="none"></path></pattern></defs>
+        <path d="M82 20c10 13 46 13 56 0l32 15c17 11 36 69 44 99l-30 12c-4-18-12-38-22-54l2 92c-36 6-72 6-108 0l2-92c-10 16-18 36-22 54L6 134c8-30 27-88 44-99z" fill="#EFE3CB"></path>
+        <path d="M82 20c10 13 46 13 56 0l32 15c17 11 36 69 44 99l-30 12c-4-18-12-38-22-54l2 92c-36 6-72 6-108 0l2-92c-10 16-18 36-22 54L6 134c8-30 27-88 44-99z" fill="url(#fc-knit)"></path>
+        <path d="M82 20c10 13 46 13 56 0l9 4c-13 23-61 23-74 0z" fill="#EFE3CB"></path>
+        <path d="M56 168c36 6 72 6 108 0v16c-36 6-72 6-108 0zM11 118l30 13-5 15L6 134zM209 118l-30 13 5 15 30-12z" fill="#EFE3CB"></path>
+        <path d="M70 171v14M84 173v14M98 173v15M112 173v15M126 173v14M140 171v14M153 170v14M18 122l-4 14M28 126l-4 14M202 122l4 14M192 126l4 14M92 31l-4 9M103 34l-2 9M117 34l2 9M128 31l4 9" stroke-width="2"></path>
+      </svg>
+      <svg class="art" viewBox="0 0 80 50" width="80" height="50" style="left: 142px; top: 230px" aria-hidden="true"><path d="M4 2c12 26 34 38 66 36" stroke="#9E380A" stroke-width="2.5"></path></svg>
+      <div class="tag" style="left: 200px; top: 214px; width: 174px; height: 114px; padding: 13px 10px 0 38px">
+        <b style="font-size: 18px; line-height: 20px; display: block">Merino Crew Sweater</b>Oat · Size M<br><b style="font-size: 24px; line-height: 24px">$98.00</b>
       </div>
-      <div style="margin-top: 20px; padding: 0 4px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-        <div style="display: flex; justify-content: space-between"><span style="color: #6E6E73">Subtotal</span><span style="font-weight: 600">$183.00</span></div>
-        <div style="display: flex; justify-content: space-between"><span style="color: #6E6E73">Delivery</span><span style="color: #6E6E73">From free · pick a date next</span></div>
+
+      <svg class="art" role="img" aria-label="Everyday Canvas Sneaker, Chalk" viewBox="0 0 240 124" width="252" height="130" style="left: 154px; top: 442px">
+        <path d="M18 98C13 76 15 44 22 27c13-7 38-9 52-5 9 18 25 25 42 31 24 8 44 17 70 21 22 4 37 11 39 24z" fill="#F7F3EA"></path>
+        <path d="M176 72c28 2 47 11 49 26h-54c-4-10-1-20 5-26z" fill="#fff"></path>
+        <path d="M14 98h212c8 0 12 5 10 11-1 7-7 9-13 9H25c-10 0-15-6-14-12 0-4 1-6 3-8z" fill="#fff"></path>
+        <path d="M13 107h222" stroke="#9E380A" stroke-width="4"></path>
+        <path d="M17 50h22l3 24H16z" fill="#9E380A"></path>
+        <path d="M74 22c-6 18-4 34 10 46 14 10 40 12 64 14" stroke-width="2" stroke-dasharray="5 5"></path>
+        <path d="M84 30l-10 14M97 40l-11 14M111 48l-10 15M126 54l-9 16M141 60l-8 15" stroke-width="4"></path>
+        <path d="M181 88h34M178 80h24" stroke-width="2"></path>
+      </svg>
+      <svg class="art" viewBox="0 0 80 50" width="80" height="50" style="left: 154px; top: 440px" aria-hidden="true"><path d="M76 14C56 2 30 12 6 42" stroke="#9E380A" stroke-width="2.5"></path></svg>
+      <div class="tag r" style="left: 14px; top: 418px; width: 162px; height: 132px; padding: 12px 32px 0 14px; animation-delay: .12s">
+        <b style="font-size: 18px; line-height: 20px; display: block">Everyday Canvas Sneaker</b>Chalk · Size 9<br><b style="font-size: 24px; line-height: 24px">$85.00</b>
       </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Checkout · $183.00</button>
+
+      <div style="position: absolute; left: 24px; right: 24px; top: 596px; border-bottom: 2px solid #1B1712">
+        <div class="line"><span>Subtotal</span><b style="font-size: 24px">$183.00</b></div>
+        <div class="line"><span>Delivery</span><b>From free · pick a date next</b></div>
+      </div>
+      <div class="{{goCls}}" style="top: 728px">Checkout · $183.00</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Checkout</h1>
-      <div style="margin-top: 20px; height: 76px; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
-        <div style="display: flex; flex-direction: column; gap: 2px">
-          <span style="font-size: 12px; color: #6E6E73">Ship to</span>
-          <span style="font-size: 15px; font-weight: 600">Sam Rivera · 214 Elm St, Apt 3</span>
+  <sc-if value="{{s1}}">
+    <div>
+      <div class="{{labelCls}}">
+        <div style="display: flex; justify-content: space-between; align-items: stretch; height: 66px">
+          <h1 style="padding-left: 15px; font-size: 42px; line-height: 62px; letter-spacing: -.035em">Checkout</h1>
+          <span style="width: 110px; background: #1B1712; color: #FFF3DC; font-weight: 700; line-height: 66px; text-align: center">Field &amp; Co.</span>
         </div>
-        <span style="font-size: 14px; font-weight: 600; color: #A13A0B">Edit</span>
+        <div class="cell" style="display: flex; justify-content: space-between">
+          <div>Ship to<br><b style="font-size: 21px; line-height: 26px">Sam Rivera</b><br><b>214 Elm St, Apt 3</b></div><span class="edit">Edit</span>
+        </div>
+        <div class="cell" style="padding: 12px 12px 14px">
+          <h2 style="margin: 0 3px 10px; font-size: 24px; line-height: 28px; letter-spacing: -.01em; word-spacing: .04em">When do you want it?</h2>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{leaves}}" as="t">
+              <div class="{{t.cls}}"><i>{{t.d}}</i><b style="display: block; margin-top: 8px; font-size: 62px; line-height: 50px; letter-spacing: -.05em">{{t.n}}</b><span style="display: block; height: 36px; margin-top: 8px">{{t.a}}<br>{{t.b}}</span><b style="font-size: 20px; line-height: 26px">{{t.p}}</b></div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="cell" style="display: flex; justify-content: space-between"><span>Visa ending 4417</span><span class="edit">Change</span></div>
+        <div class="cell" style="padding-bottom: 8px">
+          <sc-for list="{{sums}}" as="r"><div style="display: flex; justify-content: space-between; line-height: 27px"><span>{{r.k}}</span><span>{{r.v}}</span></div></sc-for>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; font-weight: 700; font-size: 32px; line-height: 42px; letter-spacing: -.02em"><span>Total</span><span>{{total}}</span></div>
+        </div>
       </div>
-      <div style="margin-top: 20px; height: 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">When do you want it?</div>
-      <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
-          <button class="tile" style="height: 96px; box-sizing: border-box; border-radius: 18px; background: {{t.bg}}; border: 2px solid {{t.bd}}; box-shadow: {{t.sh}}; padding: 12px 10px; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; font-family: Inter, system-ui, sans-serif; color: #1D1D1F; text-align: left">
-            <span style="font-size: 15px; font-weight: 700; line-height: 19px">{{t.d}}</span>
-            <span style="font-size: 12px; color: #6E6E73">{{t.sub}}</span>
-            <span style="font-size: 14px; font-weight: 600; color: {{t.pc}}">{{t.p}}</span>
-          </button>
-        </sc-for>
-      </div>
-      <div style="margin-top: 20px; height: 64px; box-sizing: border-box; background: #FFFFFF; border-radius: 20px; padding: 0 18px; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
-        <span style="width: 40px; height: 28px; border-radius: 6px; background: #1D1D1F; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">VISA</span>
-        <span style="flex: 1; font-size: 15px; font-weight: 600">Ending 4417</span>
-        <span style="font-size: 14px; font-weight: 600; color: #A13A0B">Change</span>
-      </div>
-      <div style="margin-top: 20px; padding: 0 4px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-        <div style="display: flex; justify-content: space-between"><span style="color: #6E6E73">Subtotal</span><span>$183.00</span></div>
-        <div style="display: flex; justify-content: space-between"><span style="color: #6E6E73">Delivery</span><sc-if value="{{fast}}" hint-placeholder-val="{{ false }}"><span class="tick">$12.00</span></sc-if><sc-if value="{{slow}}" hint-placeholder-val="{{ true }}"><span>Free</span></sc-if></div>
-        <div style="display: flex; justify-content: space-between"><span style="color: #6E6E73">Estimated tax</span><span>$14.64</span></div>
-        <div style="height: 1px; background: #E5E5EA"></div>
-        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700"><span>Total</span><sc-if value="{{fast}}" hint-placeholder-val="{{ false }}"><span class="tick">$209.64</span></sc-if><sc-if value="{{slow}}" hint-placeholder-val="{{ true }}"><span>$197.64</span></sc-if></div>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{payBg}}; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px">
-        <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><span>Pay {{total}}</span></sc-if>
-        <sc-if value="{{paying}}" hint-placeholder-val="{{ false }}">
-          <svg class="spin" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,0.3)" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path></svg>
-          <span>Processing</span>
-        </sc-if>
-        <sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
-          <svg class="pop" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-          <span>Paid</span>
-        </sc-if>
-      </button>
+      <sc-if value="{{paid}}"><div class="stamp" style="left: 74px; top: 470px" aria-hidden="true">Paid</div></sc-if>
+      <div class="{{goCls}}" style="top: 742px">{{payL}}</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 104px 24px 0; display: flex; flex-direction: column; align-items: center">
-      <div class="bloom" style="width: 88px; height: 88px; border-radius: 44px; background: #0B7A3E; display: flex; align-items: center; justify-content: center">
-        <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="draw" d="M13 25l7 7 15-16" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </div>
-      <h1 style="margin: 24px 0 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.025em">It’s on the way</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; color: #6E6E73">Arriving tomorrow by 8 PM · Order FC-20417</p>
-      <div class="rise" style="animation-delay: .2s; margin-top: 32px; width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; padding: 22px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <span style="width: 16px; height: 16px; border-radius: 8px; background: #0B7A3E"></span>
-            <span style="font-size: 12px; font-weight: 600">Ordered</span>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; border: 2px solid #C7C7CC; background: #FFFFFF"></span>
-            <span style="font-size: 12px; color: #6E6E73">Packed</span>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; border: 2px solid #C7C7CC; background: #FFFFFF"></span>
-            <span style="font-size: 12px; color: #6E6E73; text-align: center">Out for delivery</span>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 8px; border: 2px solid #C7C7CC; background: #FFFFFF"></span>
-            <span style="font-size: 12px; color: #6E6E73">Tomorrow</span>
-          </div>
+  <sc-if value="{{s2}}">
+    <div style="position: absolute; inset: 0; background: #9E380A; color: #FFF3DC">
+      <h1 style="position: absolute; left: 24px; top: 62px; font-size: 62px; line-height: 54px; letter-spacing: -.03em; word-spacing: .06em">It’s on<br>the way</h1>
+      <p style="position: absolute; left: 24px; top: 178px"><b style="font-size: 20px">Arriving tomorrow by 8 PM</b><br>Order FC-20417</p>
+      <div class="land" style="position: absolute; left: 24px; top: 242px; width: 342px; height: 316px; color: #1B1712">
+        <svg class="art" viewBox="0 0 342 316" width="342" height="316" style="left: 0; top: 0" aria-hidden="true">
+          <path d="M34 2h274l32 58H2z" fill="#E2C498"></path>
+          <path d="M2 60h338v254H2z" fill="#CDA97C"></path>
+          <path d="M150 2h42l6 58v62l-6-7-7 7-7-7-7 7-7-7-7 7-7-7-7 7V60z" fill="#F0DDB8"></path>
+          <path d="M2 60h338"></path>
+          <g transform="translate(20 236) scale(.31)" stroke-width="8"><path d="M82 20c10 13 46 13 56 0l32 15c17 11 36 69 44 99l-30 12c-4-18-12-38-22-54l2 92c-36 6-72 6-108 0l2-92c-10 16-18 36-22 54L6 134c8-30 27-88 44-99z"></path></g>
+          <g transform="translate(100 256) scale(.33)" stroke-width="8"><path d="M18 98C13 76 15 44 22 27c13-7 38-9 52-5 9 18 25 25 42 31 24 8 44 17 70 21 22 4 37 11 39 24zM14 98h212v20H14zM84 30 74 44M97 40 86 54M111 48l-10 15"></path></g>
+        </svg>
+        <div style="position: absolute; left: 20px; top: 138px; width: 302px; height: 92px; box-sizing: border-box; background: #FFFCF4; border: 3px solid #1B1712; display: flex; justify-content: space-between; padding: 9px 12px">
+          <div>Ship to<br><b style="font-size: 21px; line-height: 23px">Sam Rivera</b><br><b>214 Elm St, Apt 3</b></div>
+          <svg width="92" height="68" viewBox="0 0 92 68" aria-hidden="true"><path fill="#1B1712" d="M0 0h4v68H0zM7 0h2v68H7zM12 0h6v68h-6zM21 0h2v68h-2zM26 0h2v68h-2zM31 0h5v68h-5zM40 0h2v68h-2zM45 0h7v68h-7zM55 0h2v68h-2zM60 0h4v68h-4zM68 0h2v68h-2zM73 0h2v68h-2zM78 0h6v68h-6zM88 0h4v68h-4z"></path></svg>
         </div>
-        <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid #EDEDF0; display: flex; align-items: center; gap: 10px">
-          <div role="img" aria-label="Merino Crew Sweater, Oat" style="width: 48px; height: 48px; border-radius: 12px; background: #EDE4D6; display: flex; align-items: center; justify-content: center; flex: none">
-            <svg width="30" height="30" viewBox="0 0 48 48" fill="none" stroke="#7A5C3A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 8c1 3 3 4 6 4s5-1 6-4l9 4 3 10-6 2-1-4v20H13V20l-1 4-6-2 3-10z"></path><path d="M13 38h22"></path></svg>
-          </div>
-          <div role="img" aria-label="Everyday Canvas Sneaker, Chalk" style="width: 48px; height: 48px; border-radius: 12px; background: #E3E6E8; display: flex; align-items: center; justify-content: center; flex: none">
-            <svg width="32" height="32" viewBox="0 0 48 48" fill="none" stroke="#4A5560" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 30c0-6 1-11 3-13l6 2c2 3 6 5 10 5l8 2c6 1 11 3 11 7v2H5z"></path><path d="M5 34h38"></path><path d="M17 20l2 3M21 21l2 3"></path></svg>
-          </div>
-          <span style="font-size: 13px; color: #6E6E73">2 items</span>
-          <span style="margin-left: auto; font-size: 16px; font-weight: 700">$209.64</span>
-        </div>
+        <div style="position: absolute; right: 20px; top: 250px; text-align: right">2 items<br><b style="font-size: 24px; line-height: 26px">$209.64</b></div>
       </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Track order</button>
+      <div style="position: absolute; left: 24px; right: 24px; top: 584px; height: 2px; margin-top: 12px; background: #FFF3DC"></div>
+      <div style="position: absolute; left: 24px; right: 24px; top: 584px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; line-height: 20px">
+        <sc-for list="{{track}}" as="k"><div><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" style="display: block; margin-bottom: 8px"><path d="M1.5 1.5h23v23h-23z" fill="{{k.f}}" stroke="#FFF3DC" stroke-width="3"></path><path d="M7 13.5l4.500 4.500L19.500 8" fill="none" stroke="#9E380A" stroke-width="4" opacity="{{k.o}}"></path></svg>{{k.a}}<br>{{k.b}}</div></sc-for>
+      </div>
+      <div class="go" style="top: 728px">Track order</div>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, del: 0, pay: 'idle', cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, del: s.del, pay: s.pay, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2300);
-    tap(195, 788, () => { s.scr = 1; }, 1600);
-    tap(195, 288, () => { s.del = 1; }, 1500);
-    tap(195, 788, () => { s.pay = 'paying'; }, 1400);
-    s.pay = 'paid'; snap(800);
-    s.scr = 2; s.cx = 300; s.cy = 920; snap(3600);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, del: 0, pay: 0 }, ({ s, snap, tap, leave }) => {
+      snap(2900);
+      tap(322, 764, () => { s.scr = 1; }, 1900);
+      tap(195, 330, () => { s.del = 1; }, 1700);
+      tap(322, 778, () => { s.pay = 1; }, 1200);
+      s.pay = 2; snap(1500);
+      s.scr = 2; leave(); snap(3900);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const rust = '#A13A0B';
-    const raw = [
-      { d: 'Fri, Oct 30', sub: 'Delivery', p: 'Free' },
-      { d: 'Tomorrow', sub: 'By 8 PM', p: '$12.00' },
-      { d: 'Today', sub: 'Pickup · Union St', p: 'Free' }
-    ];
-    const tiles = raw.map((t, idx) => {
-      const on = idx === f.del;
-      return Object.assign({}, t, {
-        bg: on ? '#FFF5EF' : '#FFFFFF',
-        bd: on ? rust : 'transparent',
-        sh: on ? '0 8px 22px rgba(161,58,11,0.16)' : '0 1px 2px rgba(0,0,0,0.04)',
-        pc: on ? rust : '#1D1D1F'
-      });
-    });
+    const f = this.frame;
+    const fast = f.del === 1;
+    const total = fast ? '$209.64' : '$197.64';
     return {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2,
-      tiles,
-      fast: f.del === 1, slow: f.del !== 1,
-      total: f.del === 1 ? '$209.64' : '$197.64',
-      idle: f.pay === 'idle', paying: f.pay === 'paying', paid: f.pay === 'paid',
-      payBg: f.pay === 'paid' ? '#0B7A3E' : '#1D1D1F',
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      leaves: [
+        { d: 'Fri, Oct', n: '30', a: 'Delivery', b: '', p: 'Free' },
+        { d: 'Tomorrow', n: '27', a: 'By 8 PM', b: '', p: '$12.00' },
+        { d: 'Today', n: '26', a: 'Pickup', b: 'Union St', p: 'Free' }
+      ].map((t, i) => ({ ...t, cls: i === f.del ? 'leaf on' : 'leaf' })),
+      sums: [{ k: 'Subtotal', v: '$183.00' }, { k: 'Delivery', v: fast ? '$12.00' : 'Free' }, { k: 'Estimated tax', v: '$14.64' }],
+      total, paid: f.pay === 2,
+      labelCls: f.pay === 2 ? 'label jolt' : 'label',
+      payL: ['Pay ' + total, 'Processing', 'Paid'][f.pay],
+      goCls: f.down && f.cy > 700 ? 'go down' : 'go',
+      track: [['Ordered', ''], ['Packed', ''], ['Out for', 'delivery'], ['Tomorrow', '']].map(([a, b], i) => ({ a, b, f: i ? '#9E380A' : '#FFF3DC', o: i ? 0 : 1 })),
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.78 : 1
     };
   }
 }

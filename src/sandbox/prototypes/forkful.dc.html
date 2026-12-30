@@ -1,213 +1,184 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Forkful wrong order prototype</title>
-<script src="./support.js"></script>
+<title>Forkful: reporting a missing item</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='500 16px Bricolage'>
+<meta name="font" content='800 16px Bricolage'>
 <style>
-body{margin:0}
-a{color:#B4232F}a:hover{color:#8E1B25}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes open{from{opacity:0;max-height:0}to{opacity:1;max-height:56px}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes bloom{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.open{overflow:hidden;animation:open .4s cubic-bezier(.2,.8,.2,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.bloom{animation:bloom .5s cubic-bezier(.2,.9,.25,1.2) both}
-.draw{stroke-dasharray:60;animation:draw .55s .25s cubic-bezier(.6,0,.2,1) both}
-.card{transition:border-color .25s ease,box-shadow .25s ease}
-.chip{transition:background .25s ease,color .25s ease,border-color .25s ease}
-.btn{transition:background .3s ease,color .3s ease}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+/* A table seen from above: a banana leaf, dishes cut from flat color, condensed market lettering. */
+.fork{position:absolute;inset:0;overflow:hidden;background:#1E6B45;color:#FFF3D6;--deep:#10382A;--lime:#C9E265;--chili:#C92C1A;font:500 17px/23px Bricolage,Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}
+h1,.loud{font-weight:800;font-stretch:75%;letter-spacing:-.02em}
+b{font-weight:800}
+.page{position:absolute;inset:0}
+.at{position:absolute;overflow:visible}
+symbol{overflow:visible}
+.dish{position:absolute;overflow:visible;animation:serve .7s cubic-bezier(.2,.9,.3,1.05) both}
+.cut{position:absolute;left:22px;right:22px;height:70px;display:flex;align-items:center;justify-content:center;background:#C9E265;color:#10382A;font:800 23px/28px Bricolage,Verdana,sans-serif;font-stretch:88%;border-radius:30px 42px 26px 44px/42px 28px 44px 30px;transform:rotate(-1.2deg);transition:background .2s,color .2s,transform .15s}
+.cut.off{background:#155236;color:#BFD6B0}
+.cut.down{transform:rotate(-1.2deg) scale(.96)}
+.why{white-space:nowrap;padding:0 17px;height:52px;line-height:52px;font-size:19px;font-weight:800;font-stretch:88%;background:#FFF3D6;color:#10382A;border-radius:22px 30px 20px 32px/30px 20px 32px 22px;animation:pop .32s cubic-bezier(.2,.9,.3,1.2) both}
+.why.on{background:#C92C1A;color:#fff}
+.rolls{transition:transform .32s cubic-bezier(.6,-.2,.8,.5),opacity .1s .26s;transform-origin:100px 100px}
+.rolls.gone{transform:scale(.1) rotate(60deg);opacity:0}
+.gap{stroke-dasharray:11 8;animation:march 1.1s linear both}
+.plate{transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
+.plate circle{transition:fill .25s}
+.coin{animation:coin .6s cubic-bezier(.3,1.1,.4,1) both;transform-origin:100px 100px}
+.line{display:flex;justify-content:space-between;height:43px;align-items:center;font-size:18px}
+.touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-sizing:border-box;border:3px solid #10382A;background:rgba(255,255,255,.75);pointer-events:none;transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s}
+@keyframes serve{from{transform:translateY(-40px) rotate(-38deg) scale(1.3);opacity:0}45%{opacity:1}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes march{from{stroke-dashoffset:60;opacity:0}30%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes coin{from{transform:translateY(-150px) rotate(-200deg)}to{transform:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="fork">
+  <svg width="0" height="0" class="at" aria-hidden="true">
+    <defs>
+      <symbol id="fk-leaf" viewBox="0 0 520 900" overflow="visible"><path d="M470-40C250 10 60 190 30 430c-22 190 50 380 170 500 210-90 340-300 350-520 6-170-30-330-80-450z" fill="#267650"></path><path d="M470-40C400 260 300 600 200 930M424 130C330 150 200 210 60 330M394 240c-110 30-250 110-356 230M362 350c-110 40-220 120-316 240M326 470c-90 40-170 100-250 210M290 590c-70 40-120 90-170 170M424 130c50 30 90 70 118 130M394 240c60 40 110 90 156 160M362 350c60 40 120 100 176 180M326 470c60 40 110 90 170 160M290 590c50 40 90 80 130 140" fill="none" stroke="#33865D" stroke-width="4"></path></symbol>
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Orders</h1>
-      <div class="rise" style="margin-top: 24px; height: 160px; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="height: 40px; display: flex; align-items: center; gap: 12px">
-          <span style="width: 40px; height: 40px; border-radius: 12px; background: #FBE7E3; color: #B4232F; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">PS</span>
-          <div style="flex: 1; display: flex; flex-direction: column">
-            <span style="font-size: 16px; font-weight: 700">Pho Saigon</span>
-            <span style="font-size: 13px; color: #0B6B3A; font-weight: 600">Delivered 12 min ago</span>
-          </div>
-          <span style="font-size: 16px; font-weight: 700">$31.40</span>
+      <symbol id="fk-pho" viewBox="0 0 200 200" overflow="visible">
+        <circle cx="100" cy="100" r="98" fill="#FFF8E8"></circle><circle cx="100" cy="100" r="88" fill="none" stroke="#C92C1A" stroke-width="5" stroke-dasharray="17 6"></circle>
+        <circle cx="100" cy="100" r="77" fill="#D9842F"></circle><circle cx="100" cy="106" r="69" fill="#E79A44"></circle>
+        <path d="M48 108c18-30 60-34 92-14M44 122c22-26 66-30 100-6M52 136c22-20 58-22 86-2M66 150c18-12 44-12 62 0M58 92c16-20 44-26 70-18" fill="none" stroke="#FFF0C7" stroke-width="7" stroke-linecap="round"></path>
+        <path d="M60 62c16-14 38-12 44 2 4 12-8 22-26 22-16 0-28-14-18-24zM110 74c10-14 34-14 42 0 6 12-4 24-20 22-16 0-30-10-22-22z" fill="#8B3527"></path><path d="M66 70c10-8 22-8 30-2M118 80c8-7 18-7 26 0" stroke="#D99A84" stroke-width="4" fill="none" stroke-linecap="round"></path>
+        <path d="M112 128c14-12 34-10 40 0-10 12-30 14-40 0zM92 116c-2-16 8-28 18-32 6 14-2 28-18 32z" fill="#2E8B4C"></path>
+        <circle cx="72" cy="112" r="6" fill="none" stroke="#7FBF4B" stroke-width="4"></circle><circle cx="88" cy="146" r="5" fill="none" stroke="#7FBF4B" stroke-width="4"></circle><circle cx="146" cy="108" r="5" fill="none" stroke="#C92C1A" stroke-width="4"></circle><circle cx="104" cy="54" r="5" fill="none" stroke="#7FBF4B" stroke-width="4"></circle>
+      </symbol>
+
+      <symbol id="fk-tea" viewBox="0 0 100 100" overflow="visible"><circle cx="50" cy="50" r="48" fill="#FFF8E8"></circle><circle cx="50" cy="50" r="39" fill="#CF5A1C"></circle><path d="M20 50c12-20 34-24 50-12 10 8 8 22-4 26-10 3-18-4-14-12" fill="none" stroke="#F8D9A4" stroke-width="7" stroke-linecap="round"></path><rect x="28" y="56" width="18" height="18" rx="4" fill="#F3B27A" transform="rotate(-14 37 65)"></rect><rect x="54" y="24" width="17" height="17" rx="4" fill="#F3B27A" transform="rotate(20 62 32)"></rect><path d="M56 60 104 104" stroke="#C92C1A" stroke-width="9" stroke-linecap="round"></path></symbol>
+
+      <symbol id="fk-lime" viewBox="0 0 100 100" overflow="visible"><circle cx="50" cy="50" r="48" fill="#4F9A35"></circle><circle cx="50" cy="50" r="41" fill="#F1F7CC"></circle><path fill="#B9DB52" d="M50 46 39 14c7-3 15-3 22 0zM54 47l15-29c7 4 12 9 16 16zM55 52l31-11c2 7 2 14 0 21zM53 55l29 14c-4 7-9 12-16 16zM50 57l11 29c-7 3-15 3-22 0zM46 55 33 85c-7-4-12-9-16-16zM45 51 14 62c-2-7-2-14 0-21zM46 47 17 34c4-7 9-12 16-16z"></path></symbol>
+
+      <symbol id="fk-rolls" viewBox="0 0 200 200" overflow="visible"><g transform="rotate(-24 100 100)"><rect x="34" y="58" width="122" height="37" rx="17" fill="#E2A044"></rect><rect x="40" y="106" width="122" height="37" rx="17" fill="#D9933A"></rect><path d="M62 59c10 10 10 26 2 35M92 58c10 10 10 27 2 37M122 58c10 10 10 27 2 37M70 107c10 10 10 26 2 35M100 106c10 10 10 27 2 37M130 106c10 10 10 27 2 37" fill="none" stroke="#A9641F" stroke-width="4" stroke-linecap="round"></path></g></symbol>
+    </defs>
+  </svg>
+
+  <sc-if value="{{s0}}">
+    <div class="page">
+      <svg class="at" width="520" height="900" style="left: -60px; top: -20px" aria-hidden="true"><use href="#fk-leaf"></use></svg>
+      <h1 class="at" style="left: 22px; top: 56px; font-size: 104px; line-height: 84px">Orders</h1>
+      <svg class="dish" width="268" height="268" style="left: -34px; top: 166px" role="img" aria-label="Beef pho"><use href="#fk-pho" width="268" height="268"></use></svg>
+      <svg class="dish" viewBox="0 0 200 200" width="176" height="176" style="left: 222px; top: 142px; animation-delay: .12s" role="img" aria-label="Spring rolls"><circle cx="100" cy="100" r="96" fill="#FFF8E8"></circle><circle cx="100" cy="100" r="86" fill="none" stroke="#C92C1A" stroke-width="5"></circle><use href="#fk-rolls" width="200" height="200"></use></svg>
+      <svg class="dish" width="100" height="100" style="left: 246px; top: 330px; animation-delay: .24s" role="img" aria-label="Thai iced tea"><use href="#fk-tea" width="100" height="100"></use></svg>
+      <div class="at" style="left: 24px; right: 24px; top: 452px">
+        <div class="loud" style="display: flex; justify-content: space-between; font-size: 42px; line-height: 44px"><span>Pho Saigon</span><span>$31.40</span></div>
+        <p>Delivered 12 min ago</p>
+        <p style="margin-top: 5px; font-size: 16px; white-space: nowrap">Beef pho · Spring rolls × 2 · Thai iced tea</p>
+      </div>
+      <div class="{{cut}}" style="top: 582px; font-size: 21px">Something wrong with this order?</div>
+      <div class="at" style="left: 24px; right: 24px; top: 680px">
+        <b>Earlier</b>
+        <sc-for list="{{earlier}}" as="e"><div style="display: flex; align-items: baseline; height: 38px; padding-top: 7px; box-sizing: border-box"><b style="font-size: 19px">{{e.n}}</b><span style="flex: 1; padding-left: 10px">{{e.d}}</span><span style="text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px">Reorder</span></div></sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s1}}">
+    <div class="page">
+      <svg class="at" width="520" height="900" style="left: -150px; top: 60px; transform: scaleX(-1)" aria-hidden="true"><use href="#fk-leaf"></use></svg>
+      <h1 class="at" style="left: 24px; top: 58px; font-size: 68px; line-height: 58px">What went<br>wrong?</h1>
+      <p class="at" style="left: 24px; top: 184px; font-size: 18px">Tap the item that wasn’t right.</p>
+
+      <svg class="dish" width="190" height="190" style="left: 2px; top: 226px" role="img" aria-label="Beef pho"><use href="#fk-pho" width="190" height="190"></use></svg>
+      <svg class="dish" viewBox="0 0 200 200" width="180" height="180" style="left: 202px; top: 232px; animation-delay: .08s" role="img" aria-label="Spring rolls">
+        <circle cx="100" cy="100" r="96" fill="#FFF8E8"></circle><circle cx="100" cy="100" r="86" fill="none" stroke="#C92C1A" stroke-width="5"></circle>
+        <sc-if value="{{hit}}"><g class="gap" transform="rotate(-24 100 100)" fill="none" stroke="#C92C1A" stroke-width="4"><rect x="34" y="58" width="122" height="37" rx="17"></rect><rect x="40" y="106" width="122" height="37" rx="17"></rect></g></sc-if>
+        <g class="{{rolls}}"><use href="#fk-rolls" width="200" height="200"></use></g>
+      </svg>
+      <svg class="dish" width="104" height="104" style="left: 44px; top: 484px; animation-delay: .16s" role="img" aria-label="Thai iced tea"><use href="#fk-tea" width="104" height="104"></use></svg>
+      <svg class="dish" width="84" height="84" style="left: 250px; top: 494px; animation-delay: .24s" role="img" aria-label="Extra lime"><use href="#fk-lime" width="84" height="84"></use></svg>
+      <sc-for list="{{names}}" as="n"><div class="at" style="left: {{n.x}}px; top: {{n.y}}px; width: 186px; text-align: center"><b style="font-size: 19px">{{n.n}}</b><br>{{n.p}}</div></sc-for>
+      <sc-if value="{{hit}}">
+        <div class="at" style="left: 22px; right: 22px; top: 664px; display: flex; justify-content: space-between">
+          <sc-for list="{{why}}" as="r"><span class="{{r.cls}}" style="animation-delay: {{r.d}}">{{r.l}}</span></sc-for>
         </div>
-        <div style="height: 20px; font-size: 14px; color: #6E6E73; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Beef pho · Spring rolls × 2 · Thai iced tea</div>
-        <button style="height: 44px; border: 0; border-radius: 22px; background: #FBE7E3; color: #9C1E29; font: 600 15px Inter, system-ui, sans-serif">Something wrong with this order?</button>
-      </div>
-      <div style="margin-top: 28px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">Earlier</div>
-      <div class="rise" style="animation-delay: .08s; margin-top: 10px; background: #FFFFFF; border-radius: 22px; padding: 0 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04)">
-        <div style="height: 72px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EDEDF0">
-          <span style="width: 40px; height: 40px; border-radius: 12px; background: #EEF1E6; color: #4A5A23; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">GB</span>
-          <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Green Bowl</span><span style="font-size: 13px; color: #6E6E73">Fri · 2 items</span></div>
-          <span style="font-size: 14px; font-weight: 600; color: #B4232F">Reorder</span>
-        </div>
-        <div style="height: 72px; display: flex; align-items: center; gap: 12px">
-          <span style="width: 40px; height: 40px; border-radius: 12px; background: #F3EBDD; color: #6B4E1F; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center">TC</span>
-          <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Taqueria Centro</span><span style="font-size: 13px; color: #6E6E73">Tue · 4 items</span></div>
-          <span style="font-size: 14px; font-weight: 600; color: #B4232F">Reorder</span>
-        </div>
-      </div>
+      </sc-if>
+      <div class="{{cut1}}" style="top: 740px">Continue</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">What went wrong?</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">Tap the item that wasn’t right.</p>
-      <div style="margin-top: 24px; background: #FFFFFF; border-radius: 22px; padding: 0 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
-          <div>
-            <div style="height: 64px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid {{it.line}}">
-              <span class="chip" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; border: 2px solid {{it.rb}}; background: {{it.rf}}; display: flex; align-items: center; justify-content: center; flex: none">
-                <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
-                  <svg class="pop" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-                </sc-if>
-              </span>
-              <span style="flex: 1; font-size: 16px; font-weight: 600">{{it.n}}</span>
-              <span style="font-size: 15px; color: #6E6E73">{{it.p}}</span>
-            </div>
-            <sc-if value="{{it.on}}" hint-placeholder-val="{{ false }}">
-              <div class="open" style="height: 56px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: center; border-bottom: 1px solid #EDEDF0">
-                <sc-for list="{{reasons}}" as="r" hint-placeholder-count="3">
-                  <button class="chip" style="height: 40px; border-radius: 20px; border: 1.5px solid {{r.bd}}; background: {{r.bg}}; color: {{r.fg}}; font: 600 14px Inter, system-ui, sans-serif">{{r.l}}</button>
-                </sc-for>
-              </div>
-            </sc-if>
-          </div>
-        </sc-for>
+  <sc-if value="{{s2}}">
+    <div class="page">
+      <svg class="at" width="520" height="900" style="left: -60px; top: 30px" aria-hidden="true"><use href="#fk-leaf"></use></svg>
+      <h1 class="at" style="left: 24px; top: 58px; font-size: 68px; line-height: 58px">Sorry<br>about that</h1>
+      <p class="at" style="left: 24px; right: 40px; top: 184px; font-size: 18px; line-height: 24px">Spring rolls × 2 were missing.<br>How should we fix it?</p>
+
+      <div class="at plate" style="left: 6px; top: 246px; transform: scale({{p0}})">
+        <svg class="dish" viewBox="0 0 200 200" width="196" height="196" style="position: relative; display: block" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="{{f0}}"></circle><circle cx="100" cy="100" r="84" fill="none" stroke="#10382A" stroke-width="3"></circle><text x="100" y="121" text-anchor="middle" style="font: 800 64px Bricolage, Verdana, sans-serif; font-stretch: 75%; letter-spacing: -.03em" fill="#10382A">$8.00</text></svg>
       </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: {{ctaFg}}; font: 600 17px Inter, system-ui, sans-serif">Continue</button>
+      <div class="at" style="left: 218px; top: 292px; width: 150px"><div class="loud" style="font-size: 38px; line-height: 35px">Refund $8.00</div><p style="margin-top: 8px">To Visa ending 4417 ·&nbsp;instant</p></div>
+
+      <div class="at plate" style="left: 188px; top: 438px; transform: scale({{p1}})">
+        <svg class="dish" viewBox="0 0 200 200" width="196" height="196" style="position: relative; display: block; animation-delay: .1s" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#FFF8E8"></circle><circle cx="100" cy="100" r="84" fill="none" stroke="#10382A" stroke-width="3"></circle><use href="#fk-rolls" width="200" height="200"></use></svg>
+      </div>
+      <div class="at" style="left: 24px; top: 488px; width: 164px"><div class="loud" style="font-size: 38px; line-height: 35px">Redeliver</div><p style="margin-top: 8px">Fresh spring rolls in ~25 min</p></div>
+
+      <svg class="dish" width="50" height="50" style="left: 24px; top: 662px; animation-delay: .5s" aria-hidden="true"><use href="#fk-lime" width="50" height="50"></use></svg>
+      <p class="at" style="left: 88px; right: 24px; top: 664px">We’re also adding <b>$5 credit</b> to your next order.</p>
+      <div class="{{cut2}}" style="top: 740px">{{ctaL}}</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Sorry about that</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">Spring rolls × 2 were missing. How should we fix it?</p>
-      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{opts}}" as="o" hint-placeholder-count="2">
-          <div class="card rise" style="animation-delay: {{o.delay}}; height: 104px; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; border: 2px solid {{o.bd}}; box-shadow: {{o.sh}}; padding: 0 18px; display: flex; align-items: center; gap: 14px">
-            <span style="width: 44px; height: 44px; border-radius: 14px; background: {{o.ibg}}; color: {{o.ifg}}; display: flex; align-items: center; justify-content: center; flex: none; font-size: 18px; font-weight: 700">{{o.ic}}</span>
-            <div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
-              <span style="font-size: 17px; font-weight: 700">{{o.t}}</span>
-              <span style="font-size: 14px; color: #6E6E73">{{o.s}}</span>
-            </div>
-            <span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid {{o.rb}}; background: {{o.rf}}; display: flex; align-items: center; justify-content: center; flex: none">
-              <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span class="pop" style="width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF"></span></sc-if>
-            </span>
-          </div>
-        </sc-for>
+  <sc-if value="{{s3}}">
+    <div class="page" style="background: #C9E265; color: #10382A">
+      <h1 class="at" style="left: 22px; top: 60px; font-size: 106px; line-height: 86px; letter-spacing: -.03em">$8.00<br>refunded</h1>
+      <p class="at" style="left: 24px; top: 246px; font-size: 18px; line-height: 24px">Back on your Visa ending 4417 instantly.</p>
+      <svg class="dish" width="216" height="216" style="left: -40px; top: 306px" aria-hidden="true"><use href="#fk-pho" width="216" height="216"></use></svg>
+      <svg class="dish" viewBox="0 0 200 200" width="196" height="196" style="left: 182px; top: 290px; animation-delay: .08s" aria-hidden="true">
+        <circle cx="100" cy="100" r="97" fill="#FFF8E8"></circle><circle cx="100" cy="100" r="86" fill="none" stroke="#C92C1A" stroke-width="5"></circle>
+        <g class="coin" style="animation-delay: .7s"><circle cx="100" cy="100" r="62" fill="#1E6B45"></circle><text x="100" y="116" text-anchor="middle" style="font: 800 46px Bricolage, Verdana, sans-serif; font-stretch: 75%; letter-spacing: -.02em" fill="#FFF3D6">$8.00</text></g>
+      </svg>
+      <svg class="dish" width="92" height="92" style="left: 178px; top: 478px; animation-delay: .16s" aria-hidden="true"><use href="#fk-tea" width="92" height="92"></use></svg>
+      <div class="at" style="left: 24px; right: 24px; top: 590px">
+        <sc-for list="{{sums}}" as="r"><div class="line"><span>{{r.k}}</span><b style="font-size: 20px">{{r.v}}</b></div></sc-for>
       </div>
-      <div class="rise" style="animation-delay: .2s; margin-top: 16px; background: #FFF6E5; border-radius: 16px; padding: 14px 16px; display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 20px; color: #6B4300">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A5600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="8" width="18" height="13" rx="2"></rect><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1"></path></svg>
-        <span>We’re also adding <b>$5 credit</b> to your next order.</span>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg2}}; color: {{ctaFg2}}; font: 600 17px Inter, system-ui, sans-serif">{{ctaL2}}</button>
+      <div class="cut" style="top: 740px; background: #10382A; color: #FFF3D6">Done</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 112px 24px 0; display: flex; flex-direction: column; align-items: center">
-      <div class="bloom" style="width: 92px; height: 92px; border-radius: 46px; background: #0B7A3E; display: flex; align-items: center; justify-content: center">
-        <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="draw" d="M13 25l7 7 15-16" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </div>
-      <h1 style="margin: 26px 0 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.025em">$8.00 refunded</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; color: #6E6E73; text-align: center">Back on your Visa ending 4417 instantly.</p>
-      <div class="rise" style="animation-delay: .25s; margin-top: 32px; width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; padding: 0 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="height: 56px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EDEDF0; font-size: 15px"><span style="color: #6E6E73">Refund</span><span style="font-weight: 600">$8.00</span></div>
-        <div style="height: 56px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #EDEDF0; font-size: 15px"><span style="color: #6E6E73">Credit for next order</span><span style="font-weight: 600; color: #0B6B3A">+$5.00</span></div>
-        <div style="height: 56px; display: flex; justify-content: space-between; align-items: center; font-size: 15px"><span style="color: #6E6E73">Pho Saigon</span><span style="font-weight: 600">Notified</span></div>
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Done</button>
-    </div>
-  </sc-if>
-
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, item: false, reason: false, pick: false, cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, item: s.item, reason: s.reason, pick: s.pick, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2200);
-    tap(195, 240, () => { s.scr = 1; }, 1300);
-    tap(195, 242, () => { s.item = true; }, 900);
-    tap(90, 302, () => { s.reason = true; }, 900);
-    tap(195, 788, () => { s.scr = 2; }, 1500);
-    tap(195, 198, () => { s.pick = true; }, 900);
-    tap(195, 788, () => { s.scr = 3; }, 500);
-    s.cx = 300; s.cy = 920; snap(3200);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, item: false, reason: false, pick: false }, ({ s, snap, tap, leave }) => {
+      snap(2800);
+      tap(350, 640, () => { s.scr = 1; }, 1600);
+      tap(330, 372, () => { s.item = true; }, 1000);
+      tap(66, 712, () => { s.reason = true; }, 900);
+      tap(310, 776, () => { s.scr = 2; }, 1900);
+      tap(104, 412, () => { s.pick = true; }, 1000);
+      tap(330, 776, () => { s.scr = 3; }, 500);
+      leave(); snap(3600);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const red = '#B4232F';
-    const raw = [
-      { n: 'Beef pho', p: '$15.50' },
-      { n: 'Spring rolls × 2', p: '$8.00' },
-      { n: 'Thai iced tea', p: '$5.50' },
-      { n: 'Extra lime', p: 'Free' }
-    ];
-    const items = raw.map((x, idx) => {
-      const on = idx === 1 && f.item;
-      return Object.assign({}, x, { on, rb: on ? red : '#C7C7CC', rf: on ? red : '#FFFFFF', line: idx === 3 || on ? 'transparent' : '#EDEDF0' });
-    });
-    const reasons = ['Missing', 'Wrong item', 'Damaged'].map((l, idx) => {
-      const on = idx === 0 && f.reason;
-      return { l, bd: on ? red : '#E5E5EA', bg: on ? red : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F' };
-    });
-    const opts = [
-      { ic: '$', t: 'Refund $8.00', s: 'To Visa ending 4417 · instant', ibg: '#E3F5EA', ifg: '#0B6B3A' },
-      { ic: '↻', t: 'Redeliver', s: 'Fresh spring rolls in ~25 min', ibg: '#FBE7E3', ifg: red }
-    ].map((o, idx) => {
-      const on = idx === 0 && f.pick;
-      return Object.assign({}, o, {
-        on, delay: (idx * 0.07) + 's',
-        bd: on ? red : 'transparent',
-        sh: on ? '0 10px 28px rgba(180,35,47,0.16)' : '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)',
-        rb: on ? red : '#C7C7CC', rf: on ? red : '#FFFFFF'
-      });
-    });
-    const ready = f.item && f.reason;
+    const f = this.frame;
+    const cut = (on) => 'cut' + (on ? '' : ' off') + (f.down && f.cx > 300 ? ' down' : '');
     return {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2, s3: f.scr === 3,
-      items, reasons, opts,
-      ctaBg: ready ? '#1D1D1F' : '#E8E8ED', ctaFg: ready ? '#FFFFFF' : '#6E6E73',
-      ctaBg2: f.pick ? red : '#E8E8ED', ctaFg2: f.pick ? '#FFFFFF' : '#6E6E73',
-      ctaL2: f.pick ? 'Refund $8.00 now' : 'Choose a fix',
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      earlier: [{ n: 'Green Bowl', d: 'Fri · 2 items' }, { n: 'Taqueria Centro', d: 'Tue · 4 items' }],
+      names: [
+        { n: 'Beef pho', p: '$15.50', x: 4, y: 422 },
+        { n: 'Spring rolls × 2', p: '$8.00', x: 199, y: 422 },
+        { n: 'Thai iced tea', p: '$5.50', x: 4, y: 594 },
+        { n: 'Extra lime', p: 'Free', x: 199, y: 594 }
+      ],
+      hit: f.item, rolls: f.item ? 'rolls gone' : 'rolls',
+      why: ['Missing', 'Wrong item', 'Damaged'].map((l, i) => ({ l, d: (0.25 + i * 0.07) + 's', cls: i === 0 && f.reason ? 'why on' : 'why' })),
+      p0: f.pick ? 1.06 : 1, p1: f.pick ? 0.84 : 1, f0: f.pick ? '#C9E265' : '#FFF8E8',
+      cut: cut(true), cut1: cut(f.reason), cut2: cut(f.pick),
+      ctaL: f.pick ? 'Refund $8.00 now' : 'Choose a fix',
+      sums: [{ k: 'Refund', v: '$8.00' }, { k: 'Credit for next order', v: '+$5.00' }, { k: 'Pho Saigon', v: 'Notified' }],
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.78 : 1
     };
   }
 }

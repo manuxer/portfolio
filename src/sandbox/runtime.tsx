@@ -5,9 +5,11 @@ import { Component, Fragment, createElement, type ComponentType, type CSSPropert
  *
  * Each prototype is a self-contained `.dc.html` file: an HTML template with
  * {{holes}}, <sc-if> / <sc-for> blocks, a <helmet> of styles, and a logic class
- * (`class Component extends DCLogic`) that steps through a timed sequence of
- * frames. The template is parsed once and rendered with React, so elements keep
- * their identity between frames and CSS transitions/animations play as designed.
+ * (`class Component extends DCLogic`). The class describes its story in `build()`
+ * as a list of timed frames and turns the current frame into template values in
+ * `renderVals()`; the base class steps through the frames on a loop. The template
+ * is parsed once and rendered with React, so elements keep their identity between
+ * frames and CSS transitions/animations play as designed.
  */
 
 type Scope = Record<string, unknown>;
@@ -21,7 +23,8 @@ type TNode =
 export interface ParsedPrototype {
   title: string;
   css: string;
-  fonts: string[];
+  /** Typefaces the prototype uses, to fetch ahead: `<meta name="font" content="500 16px Jost" data-text="sample characters">`. */
+  fonts: { face: string; text?: string }[];
   nodes: TNode[];
   script: string;
 }
@@ -53,9 +56,7 @@ export function parsePrototype(source: string): ParsedPrototype {
   if (!root) throw new Error("Prototype has no <x-dc> root");
   const helmet = root.querySelector("helmet");
   const css = helmet ? [...helmet.querySelectorAll("style")].map((s) => s.textContent ?? "").join("\n") : "";
-  const fonts = helmet
-    ? [...helmet.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute("href") ?? "").filter(Boolean)
-    : [];
+  const fonts = [...(helmet?.querySelectorAll<HTMLMetaElement>('meta[name="font"]') ?? [])].map((m) => ({ face: m.content, text: m.dataset.text }));
   helmet?.remove();
   const nodes = [...root.childNodes].map(compile).filter((n): n is TNode => n !== null);
   const script = doc.querySelector("script[data-dc-script]")?.textContent ?? "";
@@ -187,17 +188,39 @@ export function setPaused(control: PlaybackControl, paused: boolean) {
 
 type Updater = Parameters<Component["setState"]>[0];
 
+/** One moment of a prototype's story: its state, where the touch dot is, and how long it stays (ms). */
+interface Frame extends Scope {
+  cx: number;
+  cy: number;
+  down: boolean;
+  dur: number;
+}
+
+interface Script {
+  /** The state being told; change it, then `snap` it. */
+  s: Record<string, unknown> & { cx: number; cy: number; down: boolean };
+  snap: (dur: number) => void;
+  /** Moves the touch dot to a point, presses, applies the change and waits. */
+  tap: (x: number, y: number, act: () => void, wait?: number) => void;
+  /** Takes the touch dot off the screen with the next frame. */
+  leave: () => void;
+}
+
 /**
  * Turns a parsed prototype into a React component. The prototype's own logic
  * class extends the DCLogic base defined here; pausing holds back the next
  * frame update until playback resumes.
  */
 export function buildPrototype(proto: ParsedPrototype, control: PlaybackControl): ComponentType {
-  class DCLogic extends Component<Record<string, unknown>, Record<string, unknown>> {
+  class DCLogic extends Component<Record<string, unknown>, { i: number }> {
     private pending: [Updater, (() => void) | undefined] | null = null;
+    private timer = 0;
+    frames: Frame[];
 
     constructor(props: Record<string, unknown>) {
       super(props);
+      this.state = { i: 0 };
+      this.frames = this.build();
       control.resumers.add(() => {
         const next = this.pending;
         if (!next) return;
@@ -206,12 +229,52 @@ export function buildPrototype(proto: ParsedPrototype, control: PlaybackControl)
       });
     }
 
+    build(): Frame[] {
+      return [];
+    }
+
+    timeline(start: Scope, script: (tools: Script) => void): Frame[] {
+      const frames: Frame[] = [];
+      const s: Script["s"] = { cx: 300, cy: 920, down: false, ...start };
+      const snap = (dur: number) => void frames.push({ ...structuredClone(s), dur });
+      const tap: Script["tap"] = (x, y, act, wait = 600) => {
+        Object.assign(s, { cx: x, cy: y, down: false });
+        snap(650);
+        s.down = true;
+        snap(170);
+        act();
+        s.down = false;
+        snap(wait);
+      };
+      script({ s, snap, tap, leave: () => void Object.assign(s, { cx: 300, cy: 920 }) });
+      return frames;
+    }
+
+    /** The frame to show now. */
+    get frame(): Frame {
+      return this.frames[this.state.i] ?? this.frames[0];
+    }
+
+    componentDidMount() {
+      this.run();
+    }
+
+    componentWillUnmount() {
+      window.clearTimeout(this.timer);
+    }
+
+    run() {
+      this.timer = window.setTimeout(() => {
+        this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
+      }, this.frame.dur);
+    }
+
     setState(update: Updater, callback?: () => void) {
       if (control.paused) {
         this.pending = [update, callback];
         return;
       }
-      super.setState(update, callback);
+      super.setState(update as { i: number }, callback);
     }
 
     renderVals(): Scope {

@@ -1,191 +1,206 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Tab split the bill prototype</title>
-<script src="./support.js"></script>
+<title>Tab: bill splitting</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='400 16px "DM Mono"'>
+<meta name="font" content='500 16px "DM Mono"'>
 <style>
-body{margin:0}
-a{color:#3A3FD8}a:hover{color:#2B2FB0}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes draw{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-@keyframes bloom{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.bloom{animation:bloom .5s cubic-bezier(.2,.9,.25,1.2) both}
-.draw{stroke-dasharray:60;animation:draw .55s .25s cubic-bezier(.6,0,.2,1) both}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
-.chip{transition:border-color .25s ease,box-shadow .25s ease}
-.amt{transition:color .3s ease}
+/* A printed receipt on a trattoria's checked cloth. One marker color per person. */
+.tab{position:absolute;inset:0;overflow:hidden;font:400 16px/1.3 "DM Mono",ui-monospace,monospace;color:#1B1917;--paper:#FFFDF8;
+  background:#FFF3EA linear-gradient(90deg,rgba(204,45,34,.56) 50%,transparent 50%) -10px 0/52px 52px;-webkit-font-smoothing:antialiased}
+.tab::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(204,45,34,.56) 50%,transparent 50%) 0 -14px/52px 52px}
+h1,p{margin:0;font-weight:400}
+b{font-weight:500}
+.paper{position:absolute;filter:drop-shadow(0 2px 2px rgba(60,8,4,.28)) drop-shadow(0 14px 16px rgba(60,8,4,.3))}
+.sheet{position:relative;box-sizing:border-box;height:100%;background:linear-gradient(90deg,rgba(60,40,20,.07),transparent 9%,transparent 91%,rgba(60,40,20,.07)) var(--paper)}
+.end,.start{position:absolute;left:0;right:0;height:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11.4' height='7'%3E%3Cpath d='M0 0H11.4L5.7 7Z' fill='%23FBF8F1'/%3E%3C/svg%3E") 0 0/11.4px 7px repeat-x}
+.end{top:100%}.start{bottom:100%;transform:scaleY(-1)}
+/* A receipt printer prints headings at double height. */
+.tall{display:block;transform:scaleY(1.55);transform-origin:0 0;letter-spacing:-.045em;font-weight:500;white-space:nowrap}
+.rule{height:0;border-top:2px dashed #1B1917;opacity:.75}
+.line{display:flex;align-items:baseline}
+.dots{flex:1;margin:0 9px;border-bottom:2px dotted rgba(27,25,23,.45);transform:translateY(-4px)}
+.block{display:flex;align-items:center;justify-content:center;background:#1B1917;color:#FFFDF8;font-weight:500;transition:background .12s}
+.soft{color:#57514B}
+.mark{position:absolute;left:-10px;width:310px;height:31px;overflow:visible;mix-blend-mode:multiply}
+.sweep{animation:sweep .36s cubic-bezier(.3,.1,.3,1) both}
+.sweep2{animation:sweep2 .42s cubic-bezier(.3,.1,.3,1) both}
+.strike{position:absolute;right:-8px;top:22px;height:4px;background:#1B1917;border-radius:2px;width:116px;transform-origin:0 50%;animation:strike .34s .2s cubic-bezier(.3,.1,.3,1) both}
+.feed{animation:feed 1.5s steps(24) both}
+.grow{transition:height .5s steps(9)}
+.print{animation:print .5s steps(8) both}
+.drop{animation:feed2 .5s steps(8) both}
+.rip{animation:rip .55s .1s cubic-bezier(.3,.9,.3,1) both}
+.up{animation:up .5s .1s cubic-bezier(.2,.8,.2,1) both}
+.stamp{animation:stamp .24s steps(3) both}
+.who{transition:transform .22s cubic-bezier(.3,1.3,.5,1);transform-origin:50% 100%}
+.touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-sizing:border-box;border:2px solid #1B1917;pointer-events:none;transition:left .55s cubic-bezier(.45,0,.2,1),top .55s cubic-bezier(.45,0,.2,1),transform .14s ease,background .2s ease}
+@keyframes feed{from{transform:translateY(-740px)}to{transform:none}}
+@keyframes feed2{from{transform:translateY(-190px)}to{transform:none}}
+@keyframes print{from{clip-path:inset(0 -12px 100% -12px)}to{clip-path:inset(0 -12px 0 -12px)}}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+@keyframes sweep2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -3% 0 0)}}
+@keyframes strike{from{transform:rotate(-4deg) scaleX(0)}to{transform:rotate(-4deg)}}
+@keyframes rip{from{transform:translateY(var(--from)) rotate(0)}to{transform:rotate(var(--turn))}}
+@keyframes up{from{transform:translateY(260px)}to{transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.5)}to{opacity:1;transform:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="tab">
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">Trattoria Nove · Tonight</div>
-      <h1 style="margin: 4px 0 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Here’s the bill</h1>
-      <div class="rise" style="margin-top: 24px; background: #FFFFFF; border-radius: 22px; padding: 6px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{receipt}}" as="r" hint-placeholder-count="4">
-          <div style="display: flex; justify-content: space-between; align-items: center; height: 50px; border-bottom: 1px solid #EDEDF0; font-size: 16px">
-            <span>{{r.n}}</span><span style="font-variant-numeric: tabular-nums">{{r.price}}</span>
-          </div>
-        </sc-for>
-        <div style="display: flex; justify-content: space-between; align-items: center; height: 40px; font-size: 14px; color: #6E6E73"><span>Tax</span><span>$5.85</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center; height: 32px; font-size: 14px; color: #6E6E73"><span>Tip · 20%</span><span>$13.00</span></div>
-        <div style="display: flex; justify-content: space-between; align-items: center; height: 56px; font-size: 18px; font-weight: 700"><span>Total</span><span>$83.85</span></div>
-      </div>
-      <div style="margin-top: 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6E6E73">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-        Scanned from your photo · 4 items found
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Split it</button>
-    </div>
-  </sc-if>
+  <sc-if value="{{bill}}">
+    <div class="paper feed grow" style="left: 24px; top: -12px; width: 342px; height: {{billH}}px">
+      <div class="sheet" style="padding: 66px 26px 0">
 
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Who had what?</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">Tap a person, then their items.</p>
-      <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-        <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
-          <button class="chip" style="height: 56px; box-sizing: border-box; border-radius: 28px; background: #FFFFFF; border: 2px solid {{p.bd}}; box-shadow: {{p.sh}}; display: flex; align-items: center; gap: 8px; padding: 0 10px; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">
-            <span style="width: 32px; height: 32px; border-radius: 16px; background: {{p.c}}; color: #FFFFFF; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{p.i}}</span>{{p.n}}
-          </button>
-        </sc-for>
-      </div>
-      <div style="margin-top: 20px; background: #FFFFFF; border-radius: 22px; padding: 0 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
-          <div style="height: 64px; box-sizing: border-box; border-bottom: 1px solid {{r.line}}; display: flex; align-items: center; justify-content: space-between">
-            <div style="display: flex; flex-direction: column; gap: 2px">
-              <span style="font-size: 16px; font-weight: 600">{{r.n}}</span>
-              <span style="font-size: 13px; color: #6E6E73">{{r.price}}</span>
+        <sc-if value="{{s0}}">
+          <div>
+            <p style="font-size: 14px; text-align: center">Trattoria Nove · Tonight</p>
+            <h1 style="height: 62px; margin-top: 8px; text-align: center"><span class="tall" style="font-size: 32px; line-height: 38px; transform-origin: 50% 0">Here’s the bill</span></h1>
+            <div class="rule" style="margin-top: 10px"></div>
+            <div style="padding: 8px 0">
+              <sc-for list="{{receipt}}" as="r">
+                <div class="line" style="height: 50px; line-height: 50px; font-size: 18px"><b>{{r.n}}</b><span class="dots"></span><span>{{r.price}}</span></div>
+              </sc-for>
+              <div class="line soft" style="height: 32px; line-height: 32px; font-size: 15px"><span>Tax</span><span class="dots"></span><span>$5.85</span></div>
+              <div class="line soft" style="height: 32px; line-height: 32px; font-size: 15px"><span>Tip · 20%</span><span class="dots"></span><span>$13.00</span></div>
             </div>
-            <div style="display: flex; align-items: center">
-              <sc-if value="{{r.empty}}" hint-placeholder-val="{{ true }}">
-                <span style="font-size: 13px; color: #6E6E73">Unassigned</span>
-              </sc-if>
-              <sc-for list="{{r.avs}}" as="a" hint-placeholder-count="0">
-                <span class="pop" style="width: 28px; height: 28px; margin-left: -6px; border-radius: 14px; border: 2px solid #FFFFFF; background: {{a.c}}; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{a.i}}</span>
+            <div class="rule"></div>
+            <div style="display: flex; justify-content: space-between; height: 74px; padding-top: 12px; box-sizing: border-box; font-size: 34px; line-height: 36px"><span class="tall">Total</span><span class="tall" style="transform-origin: 100% 0">$83.85</span></div>
+            <div class="rule"></div>
+            <p class="soft" style="margin-top: 14px; font-size: 13px; text-align: center">Scanned from your photo<br>4 items found</p>
+            <div class="block" style="margin-top: 20px; height: 58px; font-size: 18px">Split it</div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s1}}">
+          <div class="print">
+            <h1 style="height: 52px"><span class="tall" style="font-size: 31px; line-height: 34px">Who had what?</span></h1>
+            <p class="soft" style="margin-top: 8px; font-size: 14px">Tap a person, then their items.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px">
+              <sc-for list="{{people}}" as="p">
+                <div style="position: relative; height: 46px; display: flex; align-items: center; justify-content: center">
+                  <svg class="who" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleY({{p.lift}})"><path fill="{{p.c}}" d="M3 4 L62 2 L140 3 L232 1 L298 3 L299 12 L297 24 L299 37 L214 39 L120 37 L52 39 L2 37 L1 26 L4 15Z"></path></svg>
+                  <b style="position: relative; font-size: 18px">{{p.n}}</b>
+                </div>
               </sc-for>
             </div>
-          </div>
-        </sc-for>
-      </div>
-      <div style="position: absolute; left: 24px; right: 24px; bottom: 104px; height: 84px; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; padding: 0 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
-            <span style="font-size: 12px; font-weight: 600; color: #6E6E73">{{p.n}}</span>
-            <span class="amt" style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: {{p.amtC}}">{{p.amt}}</span>
-          </div>
-        </sc-for>
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Review split</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Looks right?</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">Tax and tip split by what each person ordered.</p>
-      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{review}}" as="p" hint-placeholder-count="3">
-          <div class="rise" style="animation-delay: {{p.delay}}; background: #FFFFFF; border-radius: 22px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-            <span style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: {{p.c}}; color: #FFFFFF; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{p.i}}</span>
-            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
-              <span style="font-size: 17px; font-weight: 600">{{p.n}}</span>
-              <span style="font-size: 13px; color: #6E6E73">{{p.items}}</span>
+            <div class="rule" style="margin-top: 20px"></div>
+            <div style="padding: 6px 0">
+              <sc-for list="{{rows}}" as="r">
+                <div style="position: relative; height: 72px">
+                  <sc-for list="{{r.marks}}" as="m">
+                    <svg class="{{m.cls}}" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="top: {{m.y}}px; animation-delay: {{m.d}}"><path fill="{{m.c}}" d="M3 4 L62 2 L140 3 L232 1 L298 3 L299 12 L297 24 L299 37 L214 39 L120 37 L52 39 L2 37 L1 26 L4 15Z"></path></svg>
+                  </sc-for>
+                  <div class="line" style="position: relative; padding-top: 11px; font-size: 19px"><b>{{r.n}}</b><span style="flex: 1"></span><span>{{r.price}}</span></div>
+                  <p class="{{r.tone}}" style="position: relative; margin-top: 3px; font-size: 13px">{{r.who}}</p>
+                </div>
+              </sc-for>
             </div>
-            <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{p.amt}}</span>
+            <div class="rule"></div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 14px">
+              <sc-for list="{{people}}" as="p">
+                <div>
+                  <p style="font-size: 13px"><span style="border-bottom: 6px solid {{p.c}}">{{p.n}}</span></p>
+                  <span class="tall" style="margin-top: 8px; height: 40px; font-size: 21px; line-height: 24px; color: {{p.ac}}">{{p.amt}}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div class="block" style="margin-top: 12px; height: 58px; font-size: 18px">Review split</div>
           </div>
-        </sc-for>
+        </sc-if>
+
       </div>
-      <div style="margin-top: 16px; display: flex; justify-content: space-between; padding: 0 4px; font-size: 14px; color: #6E6E73"><span>Bill total</span><span>$83.85 · balanced</span></div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #3A3FD8; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Request {{request}} from 2 friends</button>
+      <i class="end"></i>
     </div>
   </sc-if>
 
-  <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 120px 24px 0; display: flex; flex-direction: column; align-items: center">
-      <div class="bloom" style="width: 96px; height: 96px; border-radius: 48px; background: #3A3FD8; display: flex; align-items: center; justify-content: center">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path class="draw" d="M13 25l7 7 15-16" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <sc-if value="{{torn}}">
+    <div>
+      <div class="paper drop" style="left: 24px; top: -12px; width: 342px; height: {{headH}}px">
+        <div class="sheet" style="padding: 66px 26px 0">
+          <h1 style="height: 52px"><span class="tall" style="font-size: 31px; line-height: 34px">{{title}}</span></h1>
+          <p class="soft" style="margin-top: 8px; font-size: 14px; line-height: 20px">{{note}}</p>
+        </div>
+        <i class="end"></i>
       </div>
-      <h1 style="margin: 28px 0 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.025em">Requests sent</h1>
-      <p style="margin: 8px 0 0; font-size: 15px; line-height: 22px; color: #6E6E73; text-align: center">We’ll send a gentle nudge tomorrow<br>if anyone hasn’t paid.</p>
-      <div class="rise" style="animation-delay: .25s; margin-top: 36px; width: 100%; background: #FFFFFF; border-radius: 22px; padding: 0 20px; box-sizing: border-box; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <div style="height: 72px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #EDEDF0">
-          <span style="width: 36px; height: 36px; border-radius: 18px; background: #C2410C; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">M</span>
-          <span style="flex: 1; font-size: 16px; font-weight: 600">Maya</span>
-          <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">$38.70</span>
-          <sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
-            <span class="pop" style="padding: 5px 10px; border-radius: 12px; background: #E3F5EA; color: #0B6B3A; font-size: 13px; font-weight: 600">Paid</span>
+
+      <sc-for list="{{slips}}" as="p">
+        <div class="paper rip" style="left: 34px; top: {{p.y}}px; width: 322px; height: 104px; --from: {{p.from}}; --turn: {{p.turn}}; transform: rotate({{p.turn}}); transition: top .5s cubic-bezier(.3,.9,.3,1)">
+          <i class="start"></i>
+          <div class="sheet" style="padding: 14px 20px 0; display: flex; justify-content: space-between">
+            <div style="width: 168px">
+              <div style="position: relative; display: inline-block; padding: 2px 8px; margin-left: -8px">
+                <svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"><path fill="{{p.c}}" d="M3 4 L62 2 L140 3 L232 1 L298 3 L299 12 L297 24 L299 37 L214 39 L120 37 L52 39 L2 37 L1 26 L4 15Z"></path></svg>
+                <b style="position: relative; font-size: 20px">{{p.n}}</b>
+              </div>
+              <sc-if value="{{s2}}">
+                <p class="soft" style="margin-top: 6px; font-size: 13px; line-height: 18px">{{p.items}}</p>
+              </sc-if>
+              <sc-if value="{{s3}}">
+                <div style="margin-top: 10px; height: 28px">
+                  <sc-if value="{{p.paid}}"><span class="block stamp" style="width: 62px; height: 28px; font-size: 15px">Paid</span></sc-if>
+                  <sc-if value="{{p.pending}}"><span style="display: inline-block; padding: 3px 10px; border: 1.5px solid #1B1917; font-size: 14px">Pending</span></sc-if>
+                </div>
+              </sc-if>
+            </div>
+            <div style="position: relative; margin-top: 4px; height: 50px">
+              <span class="tall" style="font-size: 30px; line-height: 34px; transform-origin: 100% 0">{{p.amt}}</span>
+              <sc-if value="{{p.paid}}"><i class="strike"></i></sc-if>
+            </div>
+          </div>
+          <i class="end"></i>
+        </div>
+      </sc-for>
+
+      <div class="paper up" style="left: 24px; top: {{footY}}px; width: 342px; height: 300px">
+        <i class="start"></i>
+        <div class="sheet" style="padding: 20px 26px 0">
+          <sc-if value="{{s2}}">
+            <div>
+              <div class="line" style="font-size: 15px"><span>Bill total</span><span class="dots"></span><span>$83.85 · balanced</span></div>
+              <div class="block" style="margin-top: 22px; height: 58px; font-size: 16px; letter-spacing: -.02em">Request {{request}} from 2 friends</div>
+            </div>
           </sc-if>
-          <sc-if value="{{pending}}" hint-placeholder-val="{{ true }}">
-            <span style="padding: 5px 10px; border-radius: 12px; background: #F2F2F7; color: #6E6E73; font-size: 13px; font-weight: 600">Pending</span>
+          <sc-if value="{{s3}}">
+            <div class="block" style="height: 58px; font-size: 18px">Done</div>
           </sc-if>
         </div>
-        <div style="height: 72px; display: flex; align-items: center; gap: 12px">
-          <span style="width: 36px; height: 36px; border-radius: 18px; background: #0F766E; color: #FFFFFF; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">L</span>
-          <span style="flex: 1; font-size: 16px; font-weight: 600">Leo</span>
-          <span style="font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums">$29.67</span>
-          <span style="padding: 5px 10px; border-radius: 12px; background: #F2F2F7; color: #6E6E73; font-size: 13px; font-weight: 600">Pending</span>
-        </div>
       </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #E8E8ED; color: #1D1D1F; font: 600 17px Inter, system-ui, sans-serif">Done</button>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}}); background: {{cb}}"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, sel: '', a: { m: [], b: [], s: [], t: [] }, paid: false, cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, sel: s.sel, a: { m: s.a.m.slice(), b: s.a.b.slice(), s: s.a.s.slice(), t: s.a.t.slice() }, paid: s.paid, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(650); s.down = true; snap(170); fn(); s.down = false; snap(wait || 520); };
-    snap(1900);
-    tap(195, 788, () => { s.scr = 1; }, 1300);
-    tap(195, 174, () => { s.sel = 'm'; });
-    tap(170, 254, () => { s.a.m.push('m'); });
-    tap(170, 382, () => { s.a.s.push('m'); });
-    tap(312, 174, () => { s.sel = 'l'; });
-    tap(170, 318, () => { s.a.b.push('l'); });
-    tap(170, 446, () => { s.a.t.push('l'); });
-    tap(78, 174, () => { s.sel = 'y'; });
-    tap(170, 382, () => { s.a.s.push('y'); }, 1300);
-    tap(195, 788, () => { s.scr = 2; s.sel = ''; }, 2400);
-    tap(195, 788, () => { s.scr = 3; }, 600);
-    s.cx = 300; s.cy = 920; snap(1200);
-    s.paid = true; snap(2800);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, sel: '', a: { m: [], b: [], s: [], t: [] }, paid: false }, ({ s, snap, tap, leave }) => {
+      snap(3000);
+      tap(195, 629, () => { s.scr = 1; }, 1300);
+      tap(195, 193, () => { s.sel = 'm'; });
+      tap(170, 268, () => { s.a.m.push('m'); });
+      tap(170, 412, () => { s.a.s.push('m'); });
+      tap(295, 193, () => { s.sel = 'l'; });
+      tap(170, 340, () => { s.a.b.push('l'); });
+      tap(170, 484, () => { s.a.t.push('l'); });
+      tap(95, 193, () => { s.sel = 'y'; });
+      tap(170, 412, () => { s.a.s.push('y'); }, 1500);
+      tap(195, 662, () => { s.scr = 2; s.sel = ''; }, 2600);
+      tap(195, 742, () => { s.scr = 3; }, 600);
+      leave(); snap(1300);
+      s.paid = true; snap(3000);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const P = { y: { n: 'You', i: 'Y', c: '#3A3FD8' }, m: { n: 'Maya', i: 'M', c: '#C2410C' }, l: { n: 'Leo', i: 'L', c: '#0F766E' } };
+    const f = this.frame;
+    const P = { y: { n: 'You', c: '#93CDFF' }, m: { n: 'Maya', c: '#FF9FC0' }, l: { n: 'Leo', c: '#FFE255' } };
+    const ids = ['y', 'm', 'l'];
     const items = [{ k: 'm', n: 'Margherita', p: 18 }, { k: 'b', n: 'Burrata', p: 14 }, { k: 's', n: 'Spritz × 2', p: 24 }, { k: 't', n: 'Tiramisu', p: 9 }];
     const money = (v) => '$' + v.toFixed(2);
     const share = { y: 0, m: 0, l: 0 };
@@ -194,30 +209,33 @@ class Component extends DCLogic {
       const w = f.a[it.k];
       w.forEach((id) => { share[id] += it.p / w.length; owned[id].push(w.length > 1 ? it.n.replace(' × 2', '') + ' (shared)' : it.n); });
     });
-    const k = 83.85 / 65;
-    const tot = { y: Math.round(share.y * k * 100) / 100, m: Math.round(share.m * k * 100) / 100, l: Math.round(share.l * k * 100) / 100 };
-    const ids = ['y', 'm', 'l'];
+    // Tax and tip follow what each person ordered: $83.85 paid for $65.00 of food.
+    const total = (id) => Math.round(share[id] * (83.85 / 65) * 100) / 100;
+    const slip = (id, y, from, turn) => ({ n: P[id].n, c: P[id].c, amt: money(total(id)), items: owned[id].join(', '), y, from, turn, paid: id === 'm' && f.paid, pending: !(id === 'm' && f.paid) });
     return {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2, s3: f.scr === 3,
+      bill: f.scr < 2, billH: f.scr === 0 ? 700 : 732, torn: f.scr >= 2,
       receipt: items.map((it) => ({ n: it.n, price: money(it.p) })),
-      people: ids.map((id) => ({
-        n: P[id].n, i: P[id].i, c: P[id].c,
-        bd: f.sel === id ? P[id].c : '#E5E5EA',
-        sh: f.sel === id ? '0 6px 18px rgba(0,0,0,0.10)' : 'none',
-        amt: money(tot[id]),
-        amtC: tot[id] > 0 ? '#1D1D1F' : '#AEAEB2'
-      })),
-      rows: items.map((it, idx) => ({
-        n: it.n, price: money(it.p), line: idx === 3 ? 'transparent' : '#EDEDF0',
-        empty: f.a[it.k].length === 0,
-        avs: f.a[it.k].map((id) => ({ i: P[id].i, c: P[id].c }))
-      })),
-      review: ['m', 'l', 'y'].map((id, idx) => ({ n: P[id].n, i: P[id].i, c: P[id].c, amt: money(tot[id]), items: owned[id].join(' · '), delay: (idx * 0.08) + 's' })),
-      request: money(tot.m + tot.l),
-      paid: f.paid, pending: !f.paid,
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      people: ids.map((id) => ({ n: P[id].n, c: P[id].c, lift: f.sel === id ? 1 : 0.2, amt: money(total(id)), ac: total(id) ? '#1B1917' : '#8A837B' })),
+      rows: items.map((it) => {
+        const w = f.a[it.k];
+        return {
+          n: it.n, price: money(it.p),
+          who: w.length ? w.map((id) => P[id].n).join(' + ') : 'Unassigned', tone: w.length ? '' : 'soft',
+          // Two passes of the marker per item; sharing hands the lower pass to the second person.
+          marks: w.length ? [{ c: P[w[0]].c, y: 5, d: '0s', cls: 'mark sweep' }, { c: P[w[w.length - 1]].c, y: 31, d: w.length > 1 ? '0s' : '.16s', cls: w.length > 1 ? 'mark sweep2' : 'mark sweep' }] : []
+        };
+      }),
+      title: f.scr === 2 ? 'Looks right?' : 'Requests sent',
+      note: f.scr === 2 ? 'Tax and tip split by what each person ordered.' : 'We’ll send a gentle nudge tomorrow if anyone hasn’t paid.',
+      headH: 184,
+      slips: f.scr === 2
+        ? [slip('m', 212, '-30px', '-1.6deg'), slip('l', 338, '-52px', '1.2deg'), slip('y', 464, '-74px', '-.8deg')]
+        : [slip('m', 284, '0px', '-1.6deg'), slip('l', 430, '0px', '1.2deg')],
+      footY: f.scr === 2 ? 640 : 712,
+      request: money(total('m') + total('l')),
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.78 : 1,
+      cb: f.sel ? P[f.sel].c : 'rgba(255,253,248,.72)'
     };
   }
 }

@@ -1,253 +1,201 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Aloft rebooking prototype</title>
-<script src="./support.js"></script>
+<title>Aloft: rebooking a missed connection</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content="400 16px B612">
+<meta name="font" content="700 16px B612">
 <style>
-body{margin:0}
-a{color:#0A5BC4}a:hover{color:#08479A}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes drop{from{opacity:0;transform:translateY(-18px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes passIn{from{opacity:0;transform:translateY(40px) rotateX(18deg)}to{opacity:1;transform:none}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.drop{animation:drop .7s .35s cubic-bezier(.2,.9,.25,1.1) both}
-.dim{animation:fade .35s ease both}
-.sheet{animation:sheet .55s cubic-bezier(.2,.85,.25,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.pass{animation:passIn .8s .15s cubic-bezier(.2,.85,.25,1) both;transform-origin:50% 0}
-.card{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
-.btn{transition:background .3s ease,color .3s ease}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+/* Airport wayfinding: signal yellow and black, a split-flap board, an arrow that always means "go on". */
+.air{position:absolute;inset:0;overflow:hidden;background:#111;color:#fff;font:400 15px/21px B612,Verdana,sans-serif;--y:#FFC400;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;font-weight:700}
+p{font-weight:400}
+.page{position:absolute;inset:0;display:flex;flex-direction:column}
+.head{padding:62px 24px 18px;display:flex;justify-content:space-between;align-items:baseline}
+.sign{background:var(--y);color:#111}
+.bar{flex:none;height:102px;padding:22px 24px 0;box-sizing:border-box;display:flex;justify-content:space-between;font:700 22px/34px B612,Verdana,sans-serif;letter-spacing:-.02em;background:var(--y);color:#111;transition:background .15s,color .15s}
+.bar.off{background:#2B2B2B;color:#A9A9A9}
+.arrow{width:38px;height:34px;fill:none;stroke:currentColor;stroke-width:5}
+.flaps{display:flex;gap:2px;letter-spacing:0}
+.flap{position:relative;width:34px;height:56px;border-radius:3px;background:linear-gradient(#303030 50%,#252525 50%);font:700 34px/56px B612,Verdana,sans-serif;text-align:center}
+.flap b{position:absolute;inset:0;display:block}
+.flap::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:#0B0B0B}
+.flap.sm{width:29px;height:48px;font-size:28px;line-height:48px}
+.new{color:var(--y);animation:flapIn .2s steps(4) both}
+.old{animation:flapOut .16s steps(3) both}
+.in{animation:flapIn .2s steps(4) both}
+.hang{animation:hang .8s cubic-bezier(.2,.9,.25,1) both;transform-origin:50% -60px}
+.opt{position:relative;flex:1;margin-bottom:4px;padding:20px 24px 0;box-sizing:border-box;background:#232323;animation:turnIn .34s steps(6) both}
+.opt.on{background:var(--y);color:#111;animation:turn .34s steps(6) both}
+.big{font:700 72px/66px B612,Verdana,sans-serif;letter-spacing:-.045em}
+.cell{display:flex;justify-content:space-between;align-items:center;height:52px;border-top:2px solid #3A3A3A;font-size:16px}
+.cell b{font-size:18px}
+.pass{animation:pass 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-sizing:border-box;border:3px solid #111;background:rgba(255,255,255,.88);pointer-events:none;transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease}
+@keyframes flapIn{from{transform:perspective(200px) rotateX(-90deg)}to{transform:none}}
+@keyframes flapOut{99%{transform:perspective(200px) rotateX(84deg);visibility:visible}100%{transform:perspective(200px) rotateX(90deg);visibility:hidden}}
+@keyframes hang{0%{transform:translateY(-110%)}60%{transform:rotate(.8deg)}80%{transform:rotate(-.4deg)}100%{transform:none}}
+@keyframes turnIn{from{transform:perspective(600px) rotateX(-90deg)}to{transform:none}}
+@keyframes turn{0%{transform:none}50%{transform:perspective(600px) rotateX(88deg)}100%{transform:none}}
+@keyframes pass{from{transform:translateY(560px)}to{transform:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="air">
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">Today · Oct 26</div>
-      <h1 style="margin: 4px 0 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Your trip</h1>
-      <div class="drop" style="margin-top: 22px; background: #FFF1E0; border-radius: 20px; padding: 16px 18px; display: flex; gap: 12px; align-items: flex-start">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A3B00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        <div style="display: flex; flex-direction: column; gap: 4px">
-          <span style="font-size: 16px; font-weight: 700; color: #8A3B00">You’ll miss your connection in Denver</span>
-          <span style="font-size: 14px; line-height: 20px; color: #6B2E00">NW 214 is delayed 3h 40m. We’re holding seats on faster options until 9:30&nbsp;AM.</span>
-        </div>
+  <sc-if value="{{s0}}">
+    <div class="page">
+      <div class="head"><h1 style="font-size: 20px; line-height: 24px; letter-spacing: -.01em">Your trip</h1><span>Today · Oct 26</span></div>
+      <div class="sign hang" style="padding: 22px 24px 24px">
+        <svg width="170" height="68" viewBox="0 0 150 60" aria-hidden="true" style="margin-left: -5px">
+          <path fill="#111" transform="translate(58 1) rotate(90) scale(2.42)" d="M12 1.4c.95 0 1.6 1 1.6 2.5v5l8.2 5.2v2.3l-8.2-2.5v4.7l2.4 1.8v1.8L12 21.1l-4 1.1v-1.8l2.4-1.8v-4.7l-8.2 2.5v-2.3l8.2-5.2v-5C10.4 2.4 11.05 1.4 12 1.4Z"></path>
+          <path fill="none" stroke="#111" stroke-width="7" d="M80 12 116 48M116 12 80 48"></path>
+        </svg>
+        <h2 style="margin-top: 14px; font-size: 41px; line-height: 44px; letter-spacing: -.04em">You’ll miss your connection in Denver</h2>
+        <p style="margin-top: 12px">NW 214 is delayed 3h 40m. We’re holding seats on faster options until 9:30&nbsp;AM.</p>
       </div>
-      <div class="rise" style="animation-delay: .1s; margin-top: 14px; background: #FFFFFF; border-radius: 22px; padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
+      <div style="flex: 1; padding: 22px 24px 0">
         <div style="display: flex; justify-content: space-between; align-items: center">
-          <div style="display: flex; flex-direction: column">
-            <span style="font-size: 34px; font-weight: 700; letter-spacing: -0.03em">BOS</span>
-            <span style="font-size: 13px; color: #6E6E73">Boston</span>
-          </div>
-          <div style="flex: 1; margin: 0 14px; display: flex; align-items: center; gap: 6px; color: #AEAEB2">
-            <div style="flex: 1; height: 0; border-top: 2px dashed #D1D1D6"></div>
-            <span style="font-size: 12px; font-weight: 600; color: #6E6E73">DEN</span>
-            <div style="flex: 1; height: 0; border-top: 2px dashed #D1D1D6"></div>
-          </div>
-          <div style="display: flex; flex-direction: column; align-items: flex-end">
-            <span style="font-size: 34px; font-weight: 700; letter-spacing: -0.03em">SFO</span>
-            <span style="font-size: 13px; color: #6E6E73">San Francisco</span>
-          </div>
-        </div>
-        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid #EDEDF0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-          <div style="display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 12px; color: #6E6E73">Departs</span>
-            <span style="font-size: 15px; color: #8E8E93; text-decoration: line-through">7:10 AM</span>
-            <span style="font-size: 17px; font-weight: 700; color: #B54700">10:50 AM</span>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 12px; color: #6E6E73">Connection</span>
-            <span style="font-size: 15px; color: #8E8E93; text-decoration: line-through">DEN 11:05 AM</span>
-            <span style="font-size: 17px; font-weight: 700; color: #B54700">Missed</span>
-          </div>
-        </div>
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #0A5BC4; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">See your options</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <h1 style="margin: 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">Your options</h1>
-      <p style="margin: 6px 0 0; font-size: 15px; line-height: 20px; color: #6E6E73">You were arriving at 1:35 PM. No change fees.</p>
-      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
-        <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
-          <div class="card rise" style="animation-delay: {{o.delay}}; height: 108px; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; border: 2px solid {{o.bd}}; box-shadow: {{o.sh}}; padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between">
-            <div style="display: flex; align-items: baseline; gap: 8px">
-              <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">{{o.arr}}</span>
-              <span style="font-size: 14px; font-weight: 600; color: #6E6E73">{{o.delta}}</span>
-              <span style="margin-left: auto; width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 2px solid {{o.rb}}; background: {{o.rf}}; display: flex; align-items: center; justify-content: center">
-                <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span class="pop" style="width: 8px; height: 8px; border-radius: 4px; background: #FFFFFF"></span></sc-if>
-              </span>
+          <sc-for list="{{stops}}" as="st">
+            <div class="flaps">
+              <sc-for list="{{st}}" as="c"><span class="flap"><b class="in" style="animation-delay: {{c.d}}">{{c.v}}</b></span></sc-for>
             </div>
-            <span style="font-size: 14px; color: #3A3A3C">{{o.route}}</span>
-            <div style="display: flex; gap: 6px">
-              <sc-for list="{{o.tags}}" as="t" hint-placeholder-count="1">
-                <span style="padding: 3px 8px; border-radius: 8px; background: {{t.bg}}; color: {{t.fg}}; font-size: 12px; font-weight: 600">{{t.l}}</span>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: {{ctaFg}}; font: 600 17px Inter, system-ui, sans-serif">{{ctaL}}</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="dim" style="position: absolute; inset: 0; background: rgba(0,0,0,0.32)"></div>
-    <div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; height: 500px; box-sizing: border-box; background: #FFFFFF; border-radius: 30px 30px 0 0; padding: 12px 24px 0">
-      <div style="width: 40px; height: 5px; border-radius: 3px; background: #D1D1D6; margin: 0 auto"></div>
-      <h2 style="margin: 20px 0 4px; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em">Confirm new flight</h2>
-      <p style="margin: 0 0 10px; font-size: 14px; color: #6E6E73">NW 1180 · Nonstop · Boston to San Francisco</p>
-      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
-        <div style="height: 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #EDEDF0; font-size: 15px">
-          <span style="color: #6E6E73">{{r.k}}</span><span style="font-weight: 600">{{r.v}}</span>
+          </sc-for>
         </div>
-      </sc-for>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #0A5BC4; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Confirm rebooking</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <div style="display: flex; align-items: center; gap: 10px">
-        <span class="pop" style="width: 28px; height: 28px; border-radius: 14px; background: #0B7A3E; display: flex; align-items: center; justify-content: center">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-        </span>
-        <span style="font-size: 15px; font-weight: 600; color: #0B6B3A">Rebooked · arrives 1h 05m later</span>
-      </div>
-      <h1 style="margin: 10px 0 0; font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: -0.025em">You’re all set</h1>
-      <div class="pass" style="margin-top: 22px; background: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 18px 40px rgba(10,91,196,0.14)">
-        <div style="background: #0A5BC4; color: #FFFFFF; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center">
-          <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.02em">Aloft</span>
-          <span style="font-size: 13px; font-weight: 600; opacity: 0.9">Boarding pass · NW 1180</span>
-        </div>
-        <div style="padding: 18px 20px 0; display: flex; justify-content: space-between; align-items: flex-end">
-          <div style="display: flex; flex-direction: column"><span style="font-size: 32px; font-weight: 700; letter-spacing: -0.03em">BOS</span><span style="font-size: 13px; color: #6E6E73">11:15 AM</span></div>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0A5BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-bottom: 10px"><path d="M2 16l20-6-20-6 4 6-4 6z"></path></svg>
-          <div style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 32px; font-weight: 700; letter-spacing: -0.03em">SFO</span><span style="font-size: 13px; color: #6E6E73">2:40 PM</span></div>
-        </div>
-        <div style="padding: 16px 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6E6E73">Gate</span><span style="font-size: 17px; font-weight: 700">B12</span></div>
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6E6E73">Seat</span><span style="font-size: 17px; font-weight: 700">14C</span></div>
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6E6E73">Group</span><span style="font-size: 17px; font-weight: 700">3</span></div>
-          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #6E6E73">Boards</span><span style="font-size: 17px; font-weight: 700">10:35</span></div>
-        </div>
-        <div style="margin: 0 20px; border-top: 2px dashed #E5E5EA"></div>
-        <div style="padding: 18px 0 20px; display: flex; justify-content: center">
-          <div role="img" aria-label="Boarding pass code" style="display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); width: 119px; height: 119px">
-            <sc-for list="{{qr}}" as="q" hint-placeholder-count="0">
-              <span style="background: {{q}}"></span>
+        <div style="display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px"><span>Boston</span><span>San Francisco</span></div>
+        <div style="display: flex; align-items: center; margin-top: 18px; height: 48px">
+          <span style="flex: 1; font-size: 15px">Departs</span>
+          <s style="margin-right: 12px">7:10 AM</s>
+          <div class="flaps">
+            <sc-for list="{{late}}" as="c">
+              <span class="flap sm"><b class="old" style="animation-delay: {{c.d0}}">{{c.o}}</b><b class="new" style="animation-delay: {{c.d1}}">{{c.v}}</b></span>
             </sc-for>
           </div>
         </div>
+        <div style="display: flex; align-items: center; margin-top: 12px; height: 38px">
+          <span style="flex: 1; font-size: 15px">Connection</span>
+          <s style="margin-right: 12px">DEN 11:05 AM</s>
+          <b class="sign" style="padding: 6px 10px; font-size: 17px">Missed</b>
+        </div>
       </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #1D1D1F; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">Save boarding pass</button>
+      <div class="bar"><span>See your options</span><svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 17h33M19 3l14 14-14 14"></path></svg></div>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <sc-if value="{{s1}}">
+    <div class="page">
+      <div class="head" style="display: block">
+        <h1 style="font-size: 31px; line-height: 36px; letter-spacing: -.03em">Your options</h1>
+        <p style="margin-top: 6px">You were arriving at 1:35 PM. No change fees.</p>
+      </div>
+      <sc-for list="{{opts}}" as="o">
+        <div class="{{o.cls}}" style="animation-delay: {{o.d}}">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span class="big">{{o.t}}<span style="font-size: 24px; letter-spacing: 0"> {{o.ap}}</span></span>
+            <b style="font-size: 18px">{{o.delta}}</b>
+          </div>
+          <p style="margin-top: 10px">{{o.route}}</p>
+          <p style="margin-top: 2px"><b style="color: {{o.rc}}">{{o.rec}}</b>{{o.held}}</p>
+        </div>
+      </sc-for>
+      <div class="{{barCls}}"><span>{{ctaL}}</span><svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 17h33M19 3l14 14-14 14"></path></svg></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s2}}">
+    <div class="page">
+      <div class="hang" style="flex: none">
+        <div style="display: flex; justify-content: space-between; padding: 0 76px"><i style="width: 10px; height: 60px; background: #4A4A4A"></i><i style="width: 10px; height: 60px; background: #4A4A4A"></i></div>
+        <div class="sign" style="margin: 0 24px; padding: 18px 20px 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 26px; line-height: 30px">Gate</b><svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 17h33M19 3l14 14-14 14"></path></svg></div>
+          <div style="margin: 4px 0 0 -8px; font: 700 170px/150px B612, Verdana, sans-serif; letter-spacing: -.075em">B12</div>
+        </div>
+      </div>
+      <div style="flex: 1; padding: 22px 24px 0">
+        <h2 style="font-size: 25px; line-height: 30px; letter-spacing: -.025em">Confirm new flight</h2>
+        <p style="margin: 6px 0 16px">NW 1180 · Nonstop<br>Boston to San Francisco</p>
+        <sc-for list="{{rows}}" as="r"><div class="cell"><span>{{r.k}}</span><b>{{r.v}}</b></div></sc-for>
+      </div>
+      <div class="bar"><span>Confirm rebooking</span><svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 17h33M19 3l14 14-14 14"></path></svg></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s3}}">
+    <div class="page">
+      <div class="head" style="display: block">
+        <h1 style="font-size: 31px; line-height: 36px; letter-spacing: -.03em">You’re all set</h1>
+        <p style="margin-top: 6px">Rebooked · arrives 1h 05m later</p>
+      </div>
+      <div style="flex: 1; padding: 4px 24px 0; overflow: hidden">
+        <div class="pass" style="background: #fff; color: #111">
+          <div class="sign" style="padding: 12px 18px; display: flex; justify-content: space-between"><b style="font-size: 18px">Aloft</b><span>Boarding pass · NW 1180</span></div>
+          <div style="padding: 22px 18px 0; display: flex; justify-content: space-between; align-items: center">
+            <div><b style="font-size: 50px; line-height: 48px; letter-spacing: -.04em">BOS</b><p style="margin-top: 6px; font-size: 17px">11:15 AM</p></div>
+            <svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 17h33M19 3l14 14-14 14"></path></svg>
+            <div style="text-align: right"><b style="font-size: 50px; line-height: 48px; letter-spacing: -.04em">SFO</b><p style="margin-top: 6px; font-size: 17px">2:40 PM</p></div>
+          </div>
+          <div style="margin: 20px 18px 0; display: grid; grid-template-columns: 1.1fr 1.1fr .8fr 1.1fr">
+            <sc-for list="{{seat}}" as="r"><div><span style="font-size: 14px">{{r.k}}</span><br><b style="font-size: 25px; line-height: 34px; letter-spacing: -.03em">{{r.v}}</b></div></sc-for>
+          </div>
+          <div style="position: relative; margin-top: 18px; border-top: 3px dashed #111"><i style="position: absolute; left: -13px; top: -15px; width: 26px; height: 26px; border-radius: 50%; background: #111"></i><i style="position: absolute; right: -13px; top: -15px; width: 26px; height: 26px; border-radius: 50%; background: #111"></i></div>
+          <div style="display: flex; justify-content: center; padding: 26px 0 28px"><svg width="204" height="204" viewBox="0 0 17 17" shape-rendering="crispEdges" role="img" aria-label="Boarding pass code"><path d="{{code}}" fill="#111"></path></svg></div>
+        </div>
+      </div>
+      <div class="bar"><span>Save boarding pass</span><svg class="arrow" viewBox="0 0 38 34" aria-hidden="true"><path d="M19 0v29M5 15l14 14 14-14"></path></svg></div>
+    </div>
+  </sc-if>
+
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-    this.qr = this.makeQr();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, sel: false, cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, sel: s.sel, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2600);
-    tap(195, 788, () => { s.scr = 1; }, 1500);
-    tap(195, 200, () => { s.sel = true; }, 1000);
-    tap(195, 788, () => { s.scr = 2; }, 2200);
-    tap(195, 788, () => { s.scr = 3; }, 500);
-    s.cx = 300; s.cy = 920; snap(3400);
-    return fr;
+    return this.timeline({ scr: 0, sel: false }, ({ s, snap, tap, leave }) => {
+      snap(3600);
+      tap(346, 780, () => { s.scr = 1; }, 1700);
+      tap(300, 262, () => { s.sel = true; }, 1100);
+      tap(346, 780, () => { s.scr = 2; }, 2700);
+      tap(346, 780, () => { s.scr = 3; }, 500);
+      leave(); snap(3800);
+    });
   }
-  makeQr() {
-    const n = 17, out = [];
-    let seed = 7;
+  /** A square code: three corner marks, the rest filled in. */
+  code() {
+    const n = 17, corners = [[0, 0], [0, n - 5], [n - 5, 0]];
+    let seed = 7, d = '';
     const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-    const finder = (r, c) => {
-      const inBox = (r0, c0) => r >= r0 && r < r0 + 5 && c >= c0 && c < c0 + 5;
-      const boxes = [[0, 0], [0, n - 5], [n - 5, 0]];
-      for (const [r0, c0] of boxes) {
-        if (inBox(r0, c0)) {
-          const rr = r - r0, cc = c - c0;
-          const edge = rr === 0 || rr === 4 || cc === 0 || cc === 4;
-          const core = rr === 2 && cc === 2;
-          return edge || core ? 1 : 0;
-        }
-      }
-      return -1;
-    };
     for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
-      const f = finder(r, c);
-      const on = f === -1 ? rnd() > 0.52 : f === 1;
-      out.push(on ? '#1D1D1F' : 'transparent');
+      const box = corners.find(([y, x]) => r >= y && r < y + 5 && c >= x && c < x + 5);
+      const y = box ? r - box[0] : 0, x = box ? c - box[1] : 0;
+      if (box ? y % 4 === 0 || x % 4 === 0 || (y === 2 && x === 2) : rnd() > 0.52) d += 'M' + c + ' ' + r + 'h1v1h-1z';
     }
-    return out;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return d;
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const blue = '#0A5BC4';
-    const tag = (l, kind) => kind === 'rec' ? { l, bg: '#E6F0FC', fg: '#08479A' } : { l, bg: '#F2F2F7', fg: '#3A3A3C' };
-    const raw = [
-      { arr: '2:40 PM', delta: '+1h 05m', route: 'Nonstop · NW 1180 · departs 11:15 AM', tags: [tag('Recommended', 'rec'), tag('Aisle 14C held')] },
-      { arr: '4:55 PM', delta: '+3h 20m', route: '1 stop ORD · departs 12:05 PM', tags: [tag('Window 22A held')] },
-      { arr: '10:20 AM', delta: 'tomorrow', route: 'Nonstop · departs 7:00 AM', tags: [tag('Hotel and meals covered')] }
-    ];
-    const opts = raw.map((o, idx) => {
-      const on = idx === 0 && f.sel;
-      return Object.assign({}, o, {
-        on, delay: (idx * 0.07) + 's',
-        bd: on ? blue : 'transparent',
-        sh: on ? '0 10px 28px rgba(10,91,196,0.18)' : '0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)',
-        rb: on ? blue : '#C7C7CC', rf: on ? blue : '#FFFFFF'
-      });
-    });
+    const f = this.frame;
+    const flaps = (w, from) => w.split('').map((v, i) => ({ v, d: (from + i * 0.05).toFixed(2) + 's' }));
+    const was = ' 7:10';
     return {
-      s0: f.scr === 0, s1: f.scr === 1 || f.scr === 2, s2: f.scr === 2, s3: f.scr === 3,
-      opts,
-      ctaBg: f.sel ? blue : '#E8E8ED', ctaFg: f.sel ? '#FFFFFF' : '#6E6E73',
-      ctaL: f.sel ? 'Rebook to NW 1180' : 'Choose a flight',
-      rows: [
-        { k: 'Departs', v: '11:15 AM · Gate B12' },
-        { k: 'Arrives', v: '2:40 PM' },
-        { k: 'Seat', v: '14C · Aisle' },
-        { k: 'Checked bag', v: 'Moves with you' },
-        { k: 'Change fee', v: '$0' }
-      ],
-      qr: this.qr,
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2, s3: f.scr === 3,
+      stops: [flaps('BOS', 0.5), flaps('DEN', 0.65), flaps('SFO', 0.8)],
+      late: '10:50'.split('').map((v, i) => ({ v, o: was[i], d0: (1.5 + i * 0.08).toFixed(2) + 's', d1: (1.66 + i * 0.08).toFixed(2) + 's' })),
+      opts: [
+        { t: '2:40', ap: 'PM', delta: '+1h 05m', route: 'Nonstop · NW 1180 · departs 11:15 AM', rec: 'Recommended', held: ' · Aisle 14C held' },
+        { t: '4:55', ap: 'PM', delta: '+3h 20m', route: '1 stop ORD · departs 12:05 PM', rec: '', held: 'Window 22A held' },
+        { t: '10:20', ap: 'AM', delta: 'tomorrow', route: 'Nonstop · departs 7:00 AM', rec: '', held: 'Hotel and meals covered' }
+      ].map((o, i) => {
+        const on = i === 0 && f.sel;
+        return { ...o, cls: on ? 'opt on' : 'opt', d: on ? '0s' : (i * 0.12) + 's', rc: on ? '#111' : '#FFC400' };
+      }),
+      barCls: f.sel ? 'bar' : 'bar off', ctaL: f.sel ? 'Rebook to NW 1180' : 'Choose a flight',
+      rows: [['Departs', '11:15 AM'], ['Arrives', '2:40 PM'], ['Seat', '14C · Aisle'], ['Checked bag', 'Moves with you'], ['Change fee', '$0']].map(([k, v]) => ({ k, v })),
+      seat: [['Gate', 'B12'], ['Seat', '14C'], ['Group', '3'], ['Boards', '10:35']].map(([k, v]) => ({ k, v })),
+      code: this.code(),
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.78 : 1
     };
   }
 }

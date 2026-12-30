@@ -1,201 +1,185 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Thread fit check prototype</title>
-<script src="./support.js"></script>
+<title>Thread: finding a jacket size</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='500 16px Jost'>
 <style>
-body{margin:0}
-a{color:#7A2E5C}a:hover{color:#5E2347}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes qIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ring{from{stroke-dashoffset:415}to{stroke-dashoffset:50}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes letter{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.q{animation:qIn .5s cubic-bezier(.2,.8,.2,1) both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.ring{stroke-dasharray:415;animation:ring 1.2s .3s cubic-bezier(.3,0,.2,1) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.spin{animation:spin .8s linear infinite}
-.letter{animation:letter .6s .5s cubic-bezier(.2,.9,.25,1.2) both}
-.opt{transition:background .2s ease,border-color .2s ease,color .2s ease}
-.seg{transition:background .35s ease}
-.btn{transition:background .3s ease}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+/* A sewing pattern: spot-and-cross paper, navy drafting lines, nested size outlines, and one red thread that does all the marking. */
+.sew{position:absolute;inset:0;overflow:hidden;color:#17305E;font:500 18px/25px Jost,Futura,sans-serif;-webkit-font-smoothing:antialiased;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' stroke='%23CFDCF2' stroke-width='1.500'%3E%3Cpath d='M15 11v8M11 15h8M45 41v8M41 45h8'/%3E%3Ccircle cx='45' cy='15' r='1.700' fill='%23CFDCF2' stroke='none'/%3E%3Ccircle cx='15' cy='45' r='1.700' fill='%23CFDCF2' stroke='none'/%3E%3C/svg%3E") 0 0 #FCFDFF}
+h1,h2,p{margin:0;font-weight:500}
+b{font-weight:700}
+.at{position:absolute;overflow:visible}
+.go,.snip{position:absolute;left:24px;right:24px;height:68px;box-sizing:border-box;font:600 21px/68px Jost,Futura,sans-serif;text-align:center}
+.go{background:#17305E;color:#fff}
+.go svg,.snip svg{position:absolute;left:0;top:0;overflow:visible}
+.snip{color:#4A5F88}
+.red{fill:none;stroke:#D41F2B;stroke-width:3.500;stroke-linecap:round;stroke-dasharray:11 8}
+.sewn{fill:none;stroke:#fff;stroke-dasharray:1;animation:sewn 1.1s linear both}
+.seam{position:absolute;left:0;top:-14px;height:28px;overflow:hidden;transition:width .8s linear}
+.needle{position:absolute;top:-14px;transition:left .8s linear}
+.q{animation:q .45s ease both}
+.opt{position:relative;display:flex;align-items:center;gap:16px;height:62px;font-size:23px}
+.x{stroke-dasharray:12;animation:x .22s ease both}
+.coat{position:absolute;left:0;top:0;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.lay{animation:lay .6s cubic-bezier(.2,.8,.2,1) both}
+.touch{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-sizing:border-box;border:2.5px solid #17305E;background:rgba(255,255,255,.72);pointer-events:none;transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s}
+@keyframes sewn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes x{from{stroke-dashoffset:12}to{stroke-dashoffset:0}}
+@keyframes q{from{opacity:0}to{opacity:1}}
+@keyframes lay{from{opacity:0;transform:translateY(-22px) rotate(-5deg)}to{opacity:1;transform:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F5F5F7; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="sew">
+  <svg width="0" height="0" class="at" aria-hidden="true">
+    <defs>
+      <symbol id="th-out" viewBox="0 0 300 300" overflow="visible"><path d="M118 40 62 62C44 78 36 110 30 146L12 234l36 12 26-116-4 152c50 9 110 9 160 0l-4-152 26 116 36-12-18-88c-6-36-14-68-32-84l-56-22" fill="none" stroke="#8FAADB" stroke-width="1.600"></path></symbol>
+      <symbol id="th-coat" viewBox="0 0 300 300" overflow="visible">
+        <g fill="#fff" stroke="#17305E" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M62 62C44 78 36 110 30 146L12 234l36 12 26-116C74 108 70 84 62 62zM238 62c18 16 26 48 32 84l18 88-36 12-26-116c0-22 4-46 12-68z"></path>
+          <path d="M118 40 62 62c8 22 12 46 12 68l-4 152c50 9 110 9 160 0l-4-152c0-22 4-46 12-68l-56-22c-16 10-48 10-64 0z"></path>
+          <path d="M118 40c-2-10 0-20 6-28 16 6 36 6 52 0 6 8 8 18 6 28-16 10-48 10-64 0z"></path>
+          <path d="M138 47v241M162 47v241" stroke-width="2"></path>
+          <path d="M112 43 71 59l5 10 39-14zM188 43l41 16-5 10-39-14z" stroke-width="2"></path>
+          <path d="M84 104h46v13l-23 7-23-7zM170 104h46v13l-23 7-23-7zM86 119v28h42v-28M172 119v28h42v-28M78 206h54v15l-27 8-27-8zM168 206h54v15l-27 8-27-8zM80 223v44h50v-44M170 223v44h50v-44" stroke-width="2"></path>
+          <path d="M17 210l36 12M283 210l-36 12" stroke-width="2"></path>
+        </g>
+        <g fill="none" stroke="#5C78AC" stroke-width="1.600" stroke-dasharray="5 4"><path d="M73 178c22 5 44 7 65 7M162 185c21 0 43-2 65-7M71 273c22 4 44 5 67 6M162 279c23-1 45-2 67-6M68 82c24 4 46 6 70 7M162 89c24-1 46-3 70-7"></path></g>
+        <g fill="#17305E"><circle cx="150" cy="68" r="3.500"></circle><circle cx="150" cy="104" r="3.500"></circle><circle cx="150" cy="140" r="3.500"></circle><circle cx="150" cy="176" r="3.500"></circle><circle cx="150" cy="212" r="3.500"></circle><circle cx="150" cy="248" r="3.500"></circle><circle cx="107" cy="116" r="2.500"></circle><circle cx="193" cy="116" r="2.500"></circle><circle cx="105" cy="220" r="2.500"></circle><circle cx="195" cy="220" r="2.500"></circle></g>
+      </symbol>
+    </defs>
+  </svg>
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="scr">
-      <div style="height: 380px; background: #E9E4DA; display: flex; align-items: center; justify-content: center">
-        <svg width="230" height="230" viewBox="0 0 120 120" fill="none" stroke="#4F5A3A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Olive field jacket">
-          <path d="M44 14l-18 8-12 40 10 4 8-24v60h56V42l8 24 10-4-12-40-18-8" fill="#7C8659" fill-opacity="0.35"></path>
-          <path d="M44 14c3 6 9 9 16 9s13-3 16-9"></path>
-          <path d="M60 23v79"></path>
-          <path d="M40 62h12v12H40zM68 62h12v12H68z"></path>
-          <path d="M56 34h0M56 48h0M56 62h0M56 76h0M56 90h0" stroke-width="3.5"></path>
-        </svg>
-      </div>
-      <div style="padding: 20px 24px 0">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start">
-          <div style="display: flex; flex-direction: column; gap: 4px">
-            <span style="font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em">Field Jacket</span>
-            <span style="font-size: 14px; color: #6E6E73">Olive · Waxed cotton</span>
-          </div>
-          <span style="font-size: 20px; font-weight: 700">$148</span>
-        </div>
-        <div style="margin-top: 20px; display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Size</span><span style="color: #6E6E73">Runs slim in shoulders</span></div>
-        <div style="margin-top: 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
-          <button style="height: 48px; border-radius: 14px; border: 1.5px solid #D1D1D6; background: #FFFFFF; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">XS</button>
-          <button style="height: 48px; border-radius: 14px; border: 1.5px solid #D1D1D6; background: #FFFFFF; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">S</button>
-          <button style="height: 48px; border-radius: 14px; border: 1.5px solid #D1D1D6; background: #FFFFFF; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">M</button>
-          <button style="height: 48px; border-radius: 14px; border: 1.5px solid #D1D1D6; background: #FFFFFF; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">L</button>
-          <button style="height: 48px; border-radius: 14px; border: 1.5px solid #D1D1D6; background: #FFFFFF; font: 600 15px Inter, system-ui, sans-serif; color: #1D1D1F">XL</button>
-        </div>
-        <button style="margin-top: 16px; width: 100%; height: 52px; border-radius: 16px; border: 1.5px solid #7A2E5C; background: #F7EEF3; color: #6A2850; font: 600 15px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path></svg>
-          Not sure? Find your size in 30 sec
-        </button>
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: #E8E8ED; color: #6E6E73; font: 600 17px Inter, system-ui, sans-serif">Select a size</button>
+  <sc-if value="{{s0}}">
+    <div class="at" style="inset: 0">
+      <svg class="at" width="330" height="330" viewBox="0 0 300 300" style="left: 30px; top: 60px" role="img" aria-label="Field Jacket, drawn as a sewing pattern">
+        <g transform="translate(-10.500 -9) scale(1.07)"><use href="#th-out" width="300" height="300"></use></g>
+        <g transform="translate(-5.300 -4.500) scale(1.035)"><use href="#th-out" width="300" height="300"></use></g>
+        <use href="#th-coat" width="300" height="300"></use>
+      </svg>
+      <svg class="at lay" width="104" height="104" viewBox="0 0 104 104" style="left: 20px; top: 318px; animation-delay: .3s" aria-hidden="true">
+        <path d="M8 14l6 5 6-6 6 5 6-6 6 6 6-6 6 5 6-6 6 6 6-6 6 6 6-6 5 6-1 7 6 6-5 6 6 6-5 6 6 6-6 6 6 6-6 6 6 6-6 6 1 7-6 4-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-5-5 1-7-6-6 5-6-6-6 6-6-6-6 5-6-6-6 6-6-6-6 5-6z" fill="#5F6539"></path>
+        <path d="M16 84 78 20M30 88 88 30M12 66 56 20" stroke="#7D8350" stroke-width="1.500"></path>
+        <path d="M34 30l34 14" stroke="#C9D3E6" stroke-width="3" stroke-linecap="round"></path><circle cx="33" cy="29" r="7" fill="#D41F2B"></circle>
+      </svg>
+      <div class="at" style="left: 23px; right: 24px; top: 430px; display: flex; justify-content: space-between; font-size: 45px; line-height: 50px; letter-spacing: -.025em"><h1 style="font-size: 45px">Field Jacket</h1><span>$148</span></div>
+      <p class="at" style="left: 24px; top: 481px">Olive · Waxed cotton</p>
+      <div class="at" style="left: 24px; right: 24px; top: 528px; display: flex; justify-content: space-between"><b>Size</b><span>Runs slim in shoulders</span></div>
+      <svg class="at" viewBox="0 0 342 58" width="342" height="58" style="left: 24px; top: 556px" aria-hidden="true">
+        <path d="M0 50h342" stroke="#17305E" stroke-width="2.600"></path><path d="M12 50l7-9 7 9zM89 50l7-9 7 9zM164 50l7-9 7 9zM239 50l7-9 7 9zM316 50l7-9 7 9z" fill="#17305E"></path>
+        <g fill="#17305E" text-anchor="middle" style="font: 500 25px Jost, Futura, sans-serif"><text x="19" y="32">XS</text><text x="96" y="32">S</text><text x="171" y="32">M</text><text x="246" y="32">L</text><text x="323" y="32">XL</text></g>
+      </svg>
+      <div class="go" style="top: 642px; font-size: 20px"><svg viewBox="0 0 342 68" width="342" height="68" aria-hidden="true"><path d="M7 7h328v54H7z" fill="none" stroke="#9DB4DE" stroke-width="2" stroke-dasharray="8 6"></path></svg>Not sure? Find your size in 30 sec</div>
+      <div class="snip" style="top: 728px"><svg viewBox="0 0 342 68" width="342" height="68" aria-hidden="true"><path d="M1 1h340v66H1z" fill="none" stroke="#4A5F88" stroke-width="2.500" stroke-dasharray="13 8"></path><g transform="translate(16 1)" fill="#FCFDFF" stroke="#17305E" stroke-width="2.200" stroke-linecap="round"><circle cx="0" cy="-7" r="4.500"></circle><circle cx="0" cy="7" r="4.500"></circle><path d="M4-5 24 6M4 5 24-6"></path></g></svg>Select a size</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0">
-      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-        <sc-for list="{{segs}}" as="g" hint-placeholder-count="3">
-          <div class="seg" style="height: 4px; border-radius: 2px; background: {{g}}"></div>
-        </sc-for>
+  <sc-if value="{{s1}}">
+    <div class="at" style="inset: 0">
+      <div class="at" style="left: 24px; top: 82px; width: 342px">
+        <svg class="at" viewBox="0 0 342 4" width="342" height="4" style="left: 0; top: -2px" aria-hidden="true"><path d="M0 2h342" stroke="#8FAADB" stroke-width="2"></path></svg>
+        <div class="seam" style="width: {{sewn}}px"><svg viewBox="0 0 342 28" width="342" height="28" style="display: block" aria-hidden="true"><path class="red" d="M3 14h336"></path></svg></div>
+        <svg class="needle" viewBox="0 0 58 28" width="58" height="28" style="left: {{needle}}px" aria-hidden="true"><path d="M2 14C8 10 34 9 56 14 34 19 8 18 2 14z" fill="#17305E"></path><path d="M7 14h9" stroke="#FCFDFF" stroke-width="2" stroke-linecap="round"></path></svg>
       </div>
-      <sc-for list="{{quiz}}" as="q" hint-placeholder-count="0">
-        <sc-if value="{{q.show}}" hint-placeholder-val="{{ false }}">
-          <div class="q">
-            <div style="margin-top: 16px; height: 20px; font-size: 13px; font-weight: 600; color: #7A2E5C">Question {{q.n}} of 3</div>
-            <h2 style="margin: 8px 0 0; height: 68px; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">{{q.t}}</h2>
-            <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
-              <sc-for list="{{q.opts}}" as="o" hint-placeholder-count="3">
-                <button class="opt" style="height: 64px; border-radius: 18px; border: 2px solid {{o.bd}}; background: {{o.bg}}; color: {{o.fg}}; font: 600 16px Inter, system-ui, sans-serif; text-align: left; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
-                  <span>{{o.l}}</span>
-                  <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}">
-                    <svg class="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-                  </sc-if>
-                </button>
-              </sc-for>
-            </div>
+      <sc-for list="{{quiz}}" as="q">
+        <sc-if value="{{q.show}}">
+          <div class="at q" style="left: 24px; right: 20px; top: 112px">
+            <p>Question {{q.n}} of 3</p>
+            <h2 style="margin: 4px 0 18px; height: 80px; font-size: 35px; line-height: 40px; letter-spacing: -.025em">{{q.t}}</h2>
+            <sc-for list="{{q.opts}}" as="o">
+              <div class="opt" style="font-weight: {{o.w}}">
+                <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#17305E" stroke-width="2.600"></circle><circle cx="20" cy="20" r="13.500" fill="none" stroke="#8FAADB" stroke-width="1.600"></circle><g fill="#17305E"><circle cx="16" cy="16" r="2.200"></circle><circle cx="24" cy="16" r="2.200"></circle><circle cx="16" cy="24" r="2.200"></circle><circle cx="24" cy="24" r="2.200"></circle></g><sc-if value="{{o.on}}"><g stroke="#D41F2B" stroke-width="4" stroke-linecap="round"><path class="x" d="M16 16l8 8"></path><path class="x" d="M24 16l-8 8" style="animation-delay: .2s"></path></g></sc-if></svg>
+                <span>{{o.l}}</span>
+              </div>
+            </sc-for>
           </div>
         </sc-if>
       </sc-for>
-      <sc-if value="{{thinking}}" hint-placeholder-val="{{ false }}">
-        <div class="q" style="margin-top: 220px; display: flex; flex-direction: column; align-items: center; gap: 16px">
-          <svg class="spin" width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#E5D3DE" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="#7A2E5C" stroke-width="3" stroke-linecap="round"></path></svg>
-          <span style="font-size: 16px; font-weight: 600; color: #6E6E73">Matching you to the right size…</span>
-        </div>
-      </sc-if>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="padding: 56px 24px 0; display: flex; flex-direction: column; align-items: center">
-      <div style="height: 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6E6E73">Your size · Field Jacket</div>
-      <div style="position: relative; margin-top: 16px; width: 150px; height: 150px">
-        <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true" style="transform: rotate(-90deg)">
-          <circle cx="75" cy="75" r="66" fill="none" stroke="#EFE4EA" stroke-width="10"></circle>
-          <circle class="ring" cx="75" cy="75" r="66" fill="none" stroke="#7A2E5C" stroke-width="10" stroke-linecap="round"></circle>
+      <sc-if value="{{thinking}}"><h2 class="at q" style="left: 24px; right: 40px; top: 118px; font-size: 38px; line-height: 42px; letter-spacing: -.025em">Matching you to the right size…</h2></sc-if>
+      <div class="coat" style="transform: translateY({{jy}}px)">
+        <svg class="at" viewBox="0 0 300 300" width="390" height="390" role="img" aria-label="Jacket pattern with the part each question is about sewn in red">
+          <defs>
+            <mask id="th-m1" maskUnits="userSpaceOnUse" x="-40" y="-20" width="380" height="340"><path class="sewn" pathLength="1" d="M118 40 62 62c8 22 12 46 12 68" stroke-width="20"></path><path class="sewn" pathLength="1" d="M182 40l56 22c-8 22-12 46-12 68" stroke-width="20"></path></mask>
+            <mask id="th-m2" maskUnits="userSpaceOnUse" x="-40" y="-20" width="380" height="340"><path class="sewn" pathLength="1" d="M80 96c48 10 92 10 140 0v84c-48 10-92 10-140 0z" stroke-width="20"></path></mask>
+            <mask id="th-m3" maskUnits="userSpaceOnUse" x="-40" y="-20" width="380" height="340"><path class="sewn" pathLength="1" d="M62 62C44 78 36 110 30 146L12 234l36 12" stroke-width="20"></path><path class="sewn" pathLength="1" d="M238 62c18 16 26 48 32 84l18 88-36 12" stroke-width="20"></path></mask>
+            <mask id="th-m4" maskUnits="userSpaceOnUse" x="-40" y="-20" width="380" height="340"><path class="sewn" pathLength="1" d="M118 40 62 62C44 78 36 110 30 146L12 234l36 12 26-116-4 152c50 9 110 9 160 0l-4-152 26 116 36-12-18-88c-6-36-14-68-32-84l-56-22" stroke-width="22"></path></mask>
+          </defs>
+          <g transform="translate(-10.500 -9) scale(1.07)"><use href="#th-out" width="300" height="300"></use></g><g transform="translate(-5.300 -4.500) scale(1.035)"><use href="#th-out" width="300" height="300"></use></g>
+          <use href="#th-coat" width="300" height="300"></use>
+          <sc-if value="{{z1}}"><path class="red" mask="url(#th-m1)" d="M118 40 62 62c8 22 12 46 12 68M182 40l56 22c-8 22-12 46-12 68"></path></sc-if>
+          <sc-if value="{{z2}}"><path class="red" mask="url(#th-m2)" d="M80 96c48 10 92 10 140 0v84c-48 10-92 10-140 0z"></path></sc-if>
+          <sc-if value="{{z3}}"><path class="red" mask="url(#th-m3)" d="M62 62C44 78 36 110 30 146L12 234l36 12M238 62c18 16 26 48 32 84l18 88-36 12"></path></sc-if>
+          <sc-if value="{{thinking}}"><path class="red" mask="url(#th-m4)" d="M118 40 62 62C44 78 36 110 30 146L12 234l36 12 26-116-4 152c50 9 110 9 160 0l-4-152 26 116 36-12-18-88c-6-36-14-68-32-84l-56-22"></path></sc-if>
         </svg>
-        <span class="letter" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 700; letter-spacing: -0.03em">L</span>
       </div>
-      <div style="margin-top: 14px; font-size: 20px; font-weight: 700">High confidence</div>
-      <div style="margin-top: 2px; font-size: 14px; color: #6E6E73">Based on your fit, layering and height</div>
-      <div class="rise" style="animation-delay: .5s; margin-top: 20px; width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 22px; padding: 8px 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px rgba(0,0,0,0.05)">
-        <sc-for list="{{why}}" as="w" hint-placeholder-count="3">
-          <div style="height: 44px; display: flex; align-items: center; gap: 10px; font-size: 15px">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B6B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
-            <span>{{w}}</span>
-          </div>
-        </sc-for>
-      </div>
-      <div class="rise" style="animation-delay: .65s; margin-top: 12px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
-        <div style="height: 76px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 18px; font-weight: 700; color: #6E6E73">M</span><span style="font-size: 12px; color: #6E6E73">Snug shoulders</span></div>
-        <div style="height: 76px; box-sizing: border-box; background: #F7EEF3; border-radius: 18px; border: 2px solid #7A2E5C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 18px; font-weight: 700; color: #7A2E5C">L</span><span style="font-size: 12px; font-weight: 600; color: #6A2850">Your fit</span></div>
-        <div style="height: 76px; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><span style="font-size: 18px; font-weight: 700; color: #6E6E73">XL</span><span style="font-size: 12px; color: #6E6E73">Sleeves run long</span></div>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 28px; background: {{ctaBg}}; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">{{ctaL}}</button>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <sc-if value="{{s2}}">
+    <div class="at" style="inset: 0">
+      <p class="at" style="left: 24px; top: 60px">Your size · Field Jacket</p>
+      <svg class="at lay" viewBox="0 0 176 252" width="176" height="252" style="left: 20px; top: 98px" role="img" aria-label="L">
+        <defs><mask id="th-m5" maskUnits="userSpaceOnUse" x="-10" y="-10" width="200" height="280"><path class="sewn" pathLength="1" d="M14 14h50v174h98v50H14z" stroke-width="18" style="animation-delay: .5s; animation-duration: 1.6s"></path></mask></defs>
+        <path d="M4 4h70v174h98v70H4z" fill="#5F6539"></path><path d="M4 60 60 4M4 96l70-70M4 132l70-70M4 168l70-70M4 204l70-70M4 240l66-62M32 248l70-70M68 248l70-70M104 248l68-68M140 248l32-32" stroke="#737A48" stroke-width="1.600"></path>
+        <path class="red" mask="url(#th-m5)" d="M14 14h50v174h98v50H14z" style="stroke-width: 4.500; stroke: #F0444E"></path>
+      </svg>
+      <div class="at" style="left: 122px; right: 20px; top: 104px"><b style="font-size: 27px; line-height: 32px; letter-spacing: -.015em">High confidence</b><p style="margin-top: 6px; text-wrap: balance">Based on your fit, layering and height</p></div>
+      <div class="at" style="left: 24px; top: 372px">
+        <sc-for list="{{why}}" as="w"><div style="display: flex; align-items: center; gap: 13px; height: 31px; font-size: 19px"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 8.500l4 4.500M8.500 11 15 2" fill="none" stroke="#D41F2B" stroke-width="3.500" stroke-linecap="round"></path></svg>{{w.t}}</div></sc-for>
+      </div>
+      <svg class="at" viewBox="0 0 390 260" width="390" height="260" style="left: 0; top: 484px" aria-hidden="true">
+        <defs><mask id="th-m6" maskUnits="userSpaceOnUse" x="0" y="0" width="390" height="270"><path class="sewn" pathLength="1" d="M24 120H214c44 0 64 30 74 66l16 74" stroke-width="18" style="animation-delay: 1.4s; animation-duration: 1.4s"></path></mask></defs>
+        <g fill="none" stroke="#17305E" stroke-width="2.200"><path d="M24 54H232c60 0 84 40 96 92l26 114M24 186H190c30 0 46 22 52 46l5 28"></path></g>
+        <path class="red" mask="url(#th-m6)" d="M24 120H214c44 0 64 30 74 66l16 74" style="stroke-width: 4.500"></path>
+        <g fill="#17305E" style="font: 500 19px Jost, Futura, sans-serif"><text x="24" y="42" style="font-weight: 700; font-size: 25px">XL</text><text x="70" y="42">Sleeves run long</text><text x="24" y="108" style="font-weight: 700; font-size: 25px">L</text><text x="70" y="108" style="font-weight: 700">Your fit</text><text x="24" y="174" style="font-weight: 700; font-size: 25px">M</text><text x="70" y="174">Snug shoulders</text></g>
+      </svg>
+      <div class="go" style="top: 742px"><svg viewBox="0 0 342 68" width="342" height="68" aria-hidden="true"><defs><mask id="th-m7" maskUnits="userSpaceOnUse" x="-10" y="-10" width="362" height="88"><path class="sewn" pathLength="1" d="M7 7h328v54H7z" stroke-width="12"></path></mask></defs><path d="M7 7h328v54H7z" fill="none" stroke="#9DB4DE" stroke-width="2" stroke-dasharray="8 6"></path><sc-if value="{{added}}"><path class="red" mask="url(#th-m7)" d="M7 7h328v54H7z" style="stroke: #FF6F78"></path></sc-if></svg>{{ctaL}}</div>
+    </div>
+  </sc-if>
+
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, q: 1, a: [-1, -1, -1], thinking: false, added: false, cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push({ scr: s.scr, q: s.q, a: s.a.slice(), thinking: s.thinking, added: s.added, cx: s.cx, cy: s.cy, down: s.down, dur: d });
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2400);
-    tap(195, 588, () => { s.scr = 1; s.q = 1; }, 1000);
-    tap(195, 232, () => { s.a[0] = 0; }, 650);
-    s.q = 2; snap(1000);
-    tap(195, 308, () => { s.a[1] = 1; }, 650);
-    s.q = 3; snap(1000);
-    tap(195, 308, () => { s.a[2] = 1; }, 650);
-    s.q = 0; s.thinking = true; s.cx = 300; s.cy = 920; snap(1300);
-    s.thinking = false; s.scr = 2; snap(2600);
-    tap(195, 788, () => { s.added = true; }, 600);
-    s.cx = 300; s.cy = 920; snap(2400);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, q: 1, a: [-1, -1, -1], thinking: false, added: false }, ({ s, snap, tap, leave }) => {
+      snap(2800);
+      tap(344, 676, () => { s.scr = 1; s.q = 1; }, 1300);
+      tap(336, 270, () => { s.a[0] = 0; }, 1300);
+      s.q = 2; snap(1100);
+      tap(336, 332, () => { s.a[1] = 1; }, 1300);
+      s.q = 3; snap(1100);
+      tap(336, 332, () => { s.a[2] = 1; }, 1300);
+      s.q = 0; s.thinking = true; leave(); snap(1700);
+      s.thinking = false; s.scr = 2; snap(3400);
+      tap(340, 776, () => { s.added = true; }, 600);
+      leave(); snap(2800);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const plum = '#7A2E5C';
+    const f = this.frame;
     const Q = [
       { t: 'How do size M jackets usually fit you?', opts: ['Tight in the shoulders', 'Just right', 'A bit loose'] },
       { t: 'How do you like to wear a jacket?', opts: ['Over a T-shirt', 'Over a sweater', 'Either way'] },
       { t: 'How tall are you?', opts: ['Under 5′7″', '5′7″ to 6′0″', 'Over 6′0″'] }
     ];
-    const quiz = Q.map((q, qi) => ({
-      n: qi + 1, t: q.t, show: f.q === qi + 1,
-      opts: q.opts.map((l, oi) => {
-        const on = f.a[qi] === oi;
-        return { l, on, bd: on ? plum : '#E5E5EA', bg: on ? plum : '#FFFFFF', fg: on ? '#FFFFFF' : '#1D1D1F' };
-      })
-    }));
     const done = f.a.filter((x) => x >= 0).length;
     return {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2,
-      segs: [0, 1, 2].map((k) => (k < done ? plum : (k === done && !f.thinking ? '#D9BFCD' : '#E5E5EA'))),
-      quiz, thinking: f.thinking,
-      why: ['Room in the shoulders', 'Fits over a sweater', 'Sleeves end at the wrist'],
-      ctaBg: f.added ? '#0B7A3E' : '#1D1D1F',
-      ctaL: f.added ? 'Added to bag ✓' : 'Add size L · $148',
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      sewn: done * 114, needle: Math.min(done * 114, 300) - 6,
+      quiz: Q.map((q, qi) => ({ n: qi + 1, t: q.t, show: f.q === qi + 1, opts: q.opts.map((l, oi) => ({ l, on: f.a[qi] === oi, w: f.a[qi] === oi ? 700 : 500 })) })),
+      thinking: f.thinking, added: f.added,
+      z1: f.q === 1 && f.a[0] >= 0, z2: f.q === 2 && f.a[1] >= 0, z3: f.q === 3 && f.a[2] >= 0,
+      jy: f.thinking ? 280 : 466,
+      why: ['Room in the shoulders', 'Fits over a sweater', 'Sleeves end at the wrist'].map((t) => ({ t })),
+      ctaL: f.added ? 'Added to bag' : 'Add size L · $148',
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.78 : 1
     };
   }
 }
