@@ -33,7 +33,7 @@ const PROBLEM: Figure[] = [
 ];
 
 const RESULTS: Figure[] = [
-  { value: 75, suffix: "%", label: "fewer incomplete submissions" },
+  { value: 65, suffix: "%", label: "fewer incomplete submissions" },
   { text: "35–45%", label: "less document review time" },
   { text: "25–30%", label: "shorter handling time for medical leave cases" },
   { value: 40, prefix: "~", suffix: "%", label: "less switching between tools" },
