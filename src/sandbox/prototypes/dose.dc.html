@@ -139,6 +139,7 @@ class Component extends DCLogic {
       leave(); snap(3600);
     });
   }
+  stepOf(f) { return f.stage === 4 ? 3 : f.scr; }
   renderVals() {
     const f = this.frame;
     const list = [['Request sent', '9:41 AM'], ['Pharmacist reviewing', '9:52 AM'], ['Filling your prescription', '1:15 PM'], ['Ready for pickup', 'Today by 4:00 PM']];

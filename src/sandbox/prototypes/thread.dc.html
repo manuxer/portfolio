@@ -162,6 +162,7 @@ class Component extends DCLogic {
       leave(); snap(2800);
     });
   }
+  stepOf(f) { return f.added ? 3 : f.scr; }
   renderVals() {
     const f = this.frame;
     const Q = [

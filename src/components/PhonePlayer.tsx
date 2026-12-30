@@ -41,14 +41,19 @@ interface PhonePlayerProps {
   label: string;
   /** The prototype's own ground, shown until it has loaded. */
   screen: string;
+  /** The flow it plays, in order. The step on screen is marked, and choosing one jumps to it. */
+  steps: string[];
+  /** The study is about to scroll into view, so its typefaces are worth fetching. */
+  near: boolean;
 }
 
 /**
- * A phone that plays one Sandbox prototype on a loop. It only runs while on
- * screen (and starts from the beginning each time it comes into view), and it
- * can be paused or replayed. With reduced motion requested it starts paused.
+ * A phone that plays one Sandbox prototype on a loop, and the controls for it.
+ * It only runs while on screen (and starts from the beginning each time it comes
+ * into view). With reduced motion requested it starts paused. The two parts are
+ * laid out by the poster they sit in (see sandbox/posters.css).
  */
-export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
+export function PhonePlayer({ file, label, screen, steps, near }: PhonePlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
@@ -57,7 +62,7 @@ export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
   const [inView, setInView] = useState(false);
   const [paused, setPausedState] = useState(prefersReducedMotion);
   const [run, setRun] = useState(0);
-  const [near, setNear] = useState(false);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -79,12 +84,9 @@ export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
     resize.observe(frame);
     const visible = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.2 });
     visible.observe(frame);
-    const approaching = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "900px" });
-    approaching.observe(frame);
     return () => {
       resize.disconnect();
       visible.disconnect();
-      approaching.disconnect();
     };
   }, []);
 
@@ -96,7 +98,7 @@ export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
   // A fresh control and component per run, so Replay (and scrolling back into view) starts over.
   const { control, Prototype } = useMemo(() => {
     if (!proto) return { control: null, Prototype: null as ComponentType | null };
-    const ctl = createControl(paused);
+    const ctl = createControl(paused, setStep);
     return { control: ctl, Prototype: buildPrototype(proto, ctl) };
     // `paused` only seeds a new run; toggling it is handled below without rebuilding.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,11 +109,11 @@ export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
   }, [control, paused]);
 
   return (
-    <figure className="mx-auto w-full max-w-[320px]">
-      <div className="rounded-[56px] bg-[#0c0c0d] p-[10px] shadow-[0_2px_4px_rgb(0_0_0/0.08),0_40px_80px_-30px_rgb(0_0_0/0.45)] ring-1 ring-black/10 dark:ring-white/15">
+    <figure className="contents">
+      <div className="phone rounded-[52px] bg-[#0c0c0d] p-2">
         <div
           ref={frameRef}
-          className="relative overflow-hidden rounded-[46px]"
+          className="relative overflow-hidden rounded-[44px]"
           style={{ aspectRatio: `${SCREEN_W} / ${SCREEN_H}`, background: screen }}
           role="img"
           aria-label={`Animated prototype: ${label}`}
@@ -134,28 +136,37 @@ export function PhonePlayer({ file, label, screen }: PhonePlayerProps) {
             )}
         </div>
       </div>
-      <figcaption className="mt-5 flex items-center justify-center gap-2">
-        <button
-          type="button"
-          className="btn btn-glass glass glass-soft btn-sm"
-          onClick={() => setPausedState((p) => !p)}
-          aria-label={paused ? `Play the ${label} prototype` : `Pause the ${label} prototype`}
-        >
-          {paused ? <Play size={15} strokeWidth={2.2} /> : <Pause size={15} strokeWidth={2.2} />}
-          {paused ? "Play" : "Pause"}
-        </button>
-        <button
-          type="button"
-          className="btn btn-glass glass glass-soft btn-sm"
-          onClick={() => {
-            setRun((r) => r + 1);
-            setPausedState(false);
-          }}
-          aria-label={`Replay the ${label} prototype from the start`}
-        >
-          <RotateCcw size={15} strokeWidth={2.2} />
-          Replay
-        </button>
+      <figcaption className="player">
+        <ol className="steps" aria-label={`Steps of the ${label} prototype`}>
+          {steps.map((name, i) => (
+            <li key={name}>
+              <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => control?.goTo?.(i)}>
+                {name}
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="player-buttons">
+          <button
+            type="button"
+            onClick={() => setPausedState((p) => !p)}
+            aria-label={paused ? `Play the ${label} prototype` : `Pause the ${label} prototype`}
+            title={paused ? "Play" : "Pause"}
+          >
+            {paused ? <Play size={20} strokeWidth={2.2} /> : <Pause size={20} strokeWidth={2.2} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setRun((r) => r + 1);
+              setPausedState(false);
+            }}
+            aria-label={`Replay the ${label} prototype from the start`}
+            title="Replay"
+          >
+            <RotateCcw size={20} strokeWidth={2.2} />
+          </button>
+        </div>
       </figcaption>
     </figure>
   );

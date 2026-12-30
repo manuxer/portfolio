@@ -171,14 +171,18 @@ function renderNode(node: TNode, scope: Scope): ReactNode {
   }
 }
 
-/** Shared play/pause switch for one player instance. */
+/** What a player and the prototype running in it share. */
 export interface PlaybackControl {
   paused: boolean;
   resumers: Set<() => void>;
+  /** Told which step of the flow is on screen. */
+  onStep: (step: number) => void;
+  /** Moves the prototype to the first moment of a step. Set while one is running. */
+  goTo?: (step: number) => void;
 }
 
-export function createControl(paused: boolean): PlaybackControl {
-  return { paused, resumers: new Set() };
+export function createControl(paused: boolean, onStep: (step: number) => void): PlaybackControl {
+  return { paused, resumers: new Set(), onStep };
 }
 
 export function setPaused(control: PlaybackControl, paused: boolean) {
@@ -255,11 +259,29 @@ export function buildPrototype(proto: ParsedPrototype, control: PlaybackControl)
       return this.frames[this.state.i] ?? this.frames[0];
     }
 
+    /** Which step of the flow a frame belongs to: its screen, unless the prototype says otherwise. */
+    stepOf(frame: Frame): number {
+      return Number(frame.scr);
+    }
+
     componentDidMount() {
+      control.onStep(this.stepOf(this.frame));
+      control.goTo = (step) => {
+        const i = this.frames.findIndex((frame) => this.stepOf(frame) === step);
+        if (i < 0) return;
+        window.clearTimeout(this.timer);
+        this.pending = null;
+        Component.prototype.setState.call(this, { i }, () => this.run());
+      };
       this.run();
     }
 
+    componentDidUpdate() {
+      control.onStep(this.stepOf(this.frame));
+    }
+
     componentWillUnmount() {
+      control.goTo = undefined;
       window.clearTimeout(this.timer);
     }
 

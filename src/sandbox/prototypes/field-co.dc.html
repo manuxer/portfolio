@@ -157,6 +157,7 @@ class Component extends DCLogic {
       s.scr = 2; leave(); snap(3900);
     });
   }
+  stepOf(f) { return f.scr === 2 ? 3 : f.scr + (f.pay ? 1 : 0); }
   renderVals() {
     const f = this.frame;
     const fast = f.del === 1;
