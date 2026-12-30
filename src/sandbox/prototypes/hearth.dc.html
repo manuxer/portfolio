@@ -11,7 +11,7 @@
 <meta name="font" content='500 16px Onest'>
 <style>
 /* A thermostat for the whole evening: one 24-hour dial, a ground that runs hot at peak rates and cools down after nine. */
-.home{position:absolute;inset:0;overflow:hidden;color:#FFF0DE;font:500 17px/23px Onest,Verdana,sans-serif;transition:background 1.6s .35s ease;-webkit-font-smoothing:antialiased}
+.home{position:absolute;inset:0;overflow:hidden;color:#FFF0DE;font:500 17px/23px Onest,system-ui,sans-serif;transition:background 1.6s .35s ease;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0;font-weight:500}
 b{font-weight:700}
 .n{font-family:Unbounded,Verdana,sans-serif;font-weight:300;letter-spacing:-.06em}
@@ -22,7 +22,7 @@ b{font-weight:700}
 .use{position:relative;height:36px;display:flex;justify-content:space-between;align-items:center;padding:0 2px 0 12px}
 .use i{position:absolute;left:0;top:2px;bottom:2px;background:#FF9A57;border-radius:4px;transform-origin:0 50%;animation:wide .9s .3s cubic-bezier(.2,.8,.2,1) both}
 .use span,.use b{position:relative}
-.sw{position:absolute;left:24px;right:24px;top:738px;height:68px;border-radius:34px;background:#1C0D04;color:#FFF0DE;font:700 19px/68px Onest,Verdana,sans-serif;text-align:center;padding-left:44px;box-sizing:border-box}
+.sw{position:absolute;left:24px;right:24px;top:738px;height:68px;border-radius:34px;background:#1C0D04;color:#FFF0DE;font:700 19px/68px Onest,system-ui,sans-serif;text-align:center;padding-left:44px;box-sizing:border-box}
 .sw i{position:absolute;left:8px;top:8px;width:52px;height:52px;border-radius:50%;background:#FF6B1A;transition:left .4s cubic-bezier(.5,0,.2,1),background .4s}
 .sw.on{padding:0 44px 0 0}
 .sw.on i{left:calc(100% - 60px)}
@@ -57,7 +57,7 @@ b{font-weight:700}
         <path d="{{peak}}" fill="none" stroke="#1C0D04" stroke-width="5"></path>
         <sc-for list="{{hours}}" as="h"><g transform="rotate({{h.a}})"><rect class="bar" x="-6.500" y="{{h.y}}" width="13" height="{{h.h}}" fill="{{h.c}}" style="animation-delay: {{h.d}}"></rect></g></sc-for>
         <path d="M84 -7 97 0 84 7z" fill="#FF6B1A" transform="rotate(3)"></path>
-        <g fill="#FFF0DE" text-anchor="middle" style="font: 500 15px Onest, Verdana, sans-serif"><text y="-74">12 PM</text><text y="86">12 AM</text><text y="46" style="font-size: 17px">kW now</text></g>
+        <g fill="#FFF0DE" text-anchor="middle" style="font: 500 15px Onest, system-ui, sans-serif"><text y="-74">12 PM</text><text y="86">12 AM</text><text y="46" style="font-size: 17px">kW now</text></g>
         <text y="21" text-anchor="middle" fill="#FFF0DE" style="font: 300 74px Unbounded, Verdana, sans-serif; letter-spacing: -.07em">4.8</text>
       </svg>
       <div class="at" style="left: 24px; right: 20px; top: 492px">
@@ -82,8 +82,8 @@ b{font-weight:700}
         <path d="{{was}}" fill="#FF9A57" stroke="#1C0D04" stroke-width="2.500" stroke-dasharray="7 5"></path>
         <g class="slide"><path d="{{block}}" fill="none" stroke="#FFF0DE" stroke-width="48"></path></g>
         <sc-if value="{{both}}"><path class="hold" d="{{hold}}" fill="none" stroke="#8FC3FF" stroke-width="7"></path></sc-if>
-        <g fill="#FFF0DE" text-anchor="middle" style="font: 500 15px Onest, Verdana, sans-serif"><text y="-62">Now · peak rate</text><text y="62">After 9 PM · off-peak</text></g>
-        <text class="drop" x="124" y="148" fill="#FFF0DE" style="font: 700 17px Onest, Verdana, sans-serif">Dryer</text>
+        <g fill="#FFF0DE" text-anchor="middle" style="font: 500 15px Onest, system-ui, sans-serif"><text y="-62">Now · peak rate</text><text y="62">After 9 PM · off-peak</text></g>
+        <text class="drop" x="124" y="148" fill="#FFF0DE" style="font: 700 17px Onest, system-ui, sans-serif">Dryer</text>
         <text y="-34" text-anchor="middle" fill="#FF9A57" style="font: 300 25px Unbounded, Verdana, sans-serif; letter-spacing: -.05em; text-decoration: line-through">$1.84</text>
         <g class="drop"><text y="33" text-anchor="middle" fill="#FFF0DE" style="font: 300 56px Unbounded, Verdana, sans-serif; letter-spacing: -.07em">$0.62</text></g>
       </svg>
@@ -104,12 +104,12 @@ b{font-weight:700}
       <p class="at" style="left: 24px; top: 222px">That’s 3 evenings in a row off peak.</p>
       <svg class="at" viewBox="0 0 390 312" width="390" height="312" style="left: 0; top: 268px" role="img" aria-label="Evening energy cost by day, this week lower than last week">
         <path d="M0 98 46 72V20h40v30L195 -8 390 98v214H0z" fill="#060D1F"></path>
-        <g fill="#FFF0DE" style="font: 700 17px Onest, Verdana, sans-serif"><text x="195" y="60" text-anchor="middle">Evening cost</text></g>
-        <g fill="#FFF0DE" style="font: 500 16px Onest, Verdana, sans-serif"><path d="M95 78h14v14H95z" fill="#FFD98F"></path><text x="116" y="91">This week</text><path d="M210 85h18" stroke="#FFF0DE" stroke-width="3"></path><text x="235" y="91">Last week</text></g>
+        <g fill="#FFF0DE" style="font: 700 17px Onest, system-ui, sans-serif"><text x="195" y="60" text-anchor="middle">Evening cost</text></g>
+        <g fill="#FFF0DE" style="font: 500 16px Onest, system-ui, sans-serif"><path d="M95 78h14v14H95z" fill="#FFD98F"></path><text x="116" y="91">This week</text><path d="M210 85h18" stroke="#FFF0DE" stroke-width="3"></path><text x="235" y="91">Last week</text></g>
         <sc-for list="{{week}}" as="w"><g transform="translate({{w.x}} 116)">
           <path d="M0 0h38v132H0z" fill="#1B2D55"></path><rect class="lit" y="{{w.y}}" width="38" height="{{w.h}}" fill="{{w.c}}" style="animation-delay: {{w.d}}"></rect>
           <path d="M19 0v132M0 44h38M0 88h38" stroke="#060D1F" stroke-width="3"></path><path d="M-4 {{w.l}}h46" stroke="#FFF0DE" stroke-width="3"></path>
-          <text x="19" y="158" text-anchor="middle" fill="#FFF0DE" style="font: {{w.f}} 15px Onest, Verdana, sans-serif">{{w.n}}</text>
+          <text x="19" y="158" text-anchor="middle" fill="#FFF0DE" style="font: {{w.f}} 15px Onest, system-ui, sans-serif">{{w.n}}</text>
         </g></sc-for>
       </svg>
       <div class="at" style="left: 24px; right: 24px; top: 606px; display: flex; justify-content: space-between">

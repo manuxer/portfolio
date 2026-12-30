@@ -11,12 +11,12 @@
 <meta name="font" content='500 16px Rubik'>
 <style>
 /* A 1970s burger bar: fat parallel stripes that turn into the wall, the rays, the delivery lanes, the card and the flight path. */
-.bar{position:absolute;inset:0;overflow:hidden;--cocoa:#3B1708;--tomato:#D8421C;--orange:#EE6C2E;--mustard:#F5B335;--cream:#FFEBC6;color:#3B1708;font:500 17px/23px Rubik,Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:absolute;inset:0;overflow:hidden;--cocoa:#3B1708;--tomato:#D8421C;--orange:#EE6C2E;--mustard:#F5B335;--cream:#FFEBC6;color:#3B1708;font:500 17px/23px Rubik,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0;font-weight:500}
 b{font-weight:700}
 .at{position:absolute;overflow:visible}
 .g{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:-.01em}
-.push{position:absolute;box-sizing:border-box;height:66px;border:4px solid #3B1708;border-radius:33px;background:#D8421C;color:#fff;font:700 21px/56px Rubik,Verdana,sans-serif;text-align:center;box-shadow:0 7px 0 #3B1708;transition:transform .1s,box-shadow .1s,background .2s}
+.push{position:absolute;box-sizing:border-box;height:66px;border:4px solid #3B1708;border-radius:33px;background:#D8421C;color:#fff;font:700 21px/56px Rubik,system-ui,sans-serif;text-align:center;box-shadow:0 7px 0 #3B1708;transition:transform .1s,box-shadow .1s,background .2s}
 .push.down{transform:translateY(7px);box-shadow:0 0 0 #3B1708}
 .push.off{background:#EBCB94;color:#6B4327;border-color:#6B4327;box-shadow:0 7px 0 #6B4327}
 .lay{animation:lay .62s cubic-bezier(.35,1.45,.55,1) both}
@@ -81,7 +81,7 @@ b{font-weight:700}
         <path class="lay" style="animation-delay: .5s" d="M22 160q12-20 34-12 18-16 38-2 20-14 40 0 20-14 42 0 20-14 40 0 18-12 36 2 24-8 46 12-6 20-26 14-16 14-34 2-18 12-38 2-20 12-42 0-20 12-42 0-18 10-36-2-18 12-36 0-16 4-22-16z" fill="#8C9A2C"></path>
         <g class="lay" style="animation-delay: .62s"><path d="M28 146C28 70 88 34 160 34s132 36 132 112q0 10-12 10H40q-12 0-12-10z" fill="#EDA03A"></path><path d="M56 112c10-30 34-48 62-54" fill="none" stroke="#FBC76B" stroke-width="10" stroke-linecap="round"></path><g fill="#FFEBC6"><ellipse cx="150" cy="60" rx="10" ry="6"></ellipse><ellipse cx="198" cy="68" rx="10" ry="6" transform="rotate(20 198 68)"></ellipse><ellipse cx="176" cy="94" rx="10" ry="6" transform="rotate(-14 176 94)"></ellipse><ellipse cx="236" cy="96" rx="10" ry="6" transform="rotate(28 236 96)"></ellipse><ellipse cx="122" cy="94" rx="10" ry="6" transform="rotate(10 122 94)"></ellipse><ellipse cx="212" cy="122" rx="10" ry="6"></ellipse></g></g>
       </svg>
-      <svg class="at pop" viewBox="0 0 110 110" width="110" height="110" style="left: 268px; top: 64px; animation-delay: 1.2s" aria-hidden="true"><path d="M55 3l11 9 13-6 7 13 15 1-1 15 11 9-8 12 5 14-14 5-3 14-15-1-9 12-12-8-12 8-9-12-15 1-3-14-14-5 5-14-8-12 11-9-1-15 15-1 7-13 13 6z" fill="#FFEBC6"></path><g fill="#3B1708" text-anchor="middle" style="font: 700 17px Rubik, Verdana, sans-serif"><text x="54" y="50">House</text><text x="54" y="70">favorite</text></g></svg>
+      <svg class="at pop" viewBox="0 0 110 110" width="110" height="110" style="left: 268px; top: 64px; animation-delay: 1.2s" aria-hidden="true"><path d="M55 3l11 9 13-6 7 13 15 1-1 15 11 9-8 12 5 14-14 5-3 14-15-1-9 12-12-8-12 8-9-12-15 1-3-14-14-5 5-14-8-12 11-9-1-15 15-1 7-13 13 6z" fill="#FFEBC6"></path><g fill="#3B1708" text-anchor="middle" style="font: 700 17px Rubik, system-ui, sans-serif"><text x="54" y="50">House</text><text x="54" y="70">favorite</text></g></svg>
       <div class="at" style="left: 22px; right: 24px; top: 440px; display: flex; justify-content: space-between; align-items: flex-end"><h1 class="g" style="font-size: 47px; line-height: 45px">Smokehouse<br>Stack</h1><span class="g" style="font-size: 38px; line-height: 44px; margin-left: -110px">$10.99</span></div>
       <p class="at" style="left: 24px; right: 22px; top: 544px">Smashed beef, aged cheddar, charred tomato, crisp greens and smoky sauce on a toasted brioche bun.</p>
       <p class="at" style="left: 24px; right: 22px; top: 630px"><b>780 cal · Ready in 15 min</b><br>Contains dairy, gluten</p>
@@ -146,7 +146,7 @@ b{font-weight:700}
         <g class="fly"><path d="M-46-16h40M6-16h40" stroke="#FFEBC6" stroke-width="7" stroke-linecap="round" class="rotor"></path><path d="M-26-14v12h52v-12" fill="none" stroke="#3B1708" stroke-width="5"></path><rect x="-22" y="-8" width="44" height="18" rx="9" fill="#3B1708"></rect><path d="M-12 10v8M12 10v8" stroke="#3B1708" stroke-width="3.500"></path><path d="M-16 18h32l3 30h-38z" fill="#FFEBC6"></path><path d="M0 24c5 4 8 8 8 12a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 1-5 2-8z" fill="#D8421C"></path></g>
       </svg>
       <svg class="at" viewBox="0 0 390 30" width="390" height="30" style="left: 0; top: 562px" aria-hidden="true"><path d="M37 15h314" stroke="#3B1708" stroke-width="5"></path><path d="M37 15h193" stroke="#D8421C" stroke-width="13"></path><circle cx="37" cy="15" r="13" fill="#D8421C"></circle><circle cx="133" cy="15" r="13" fill="#D8421C"></circle><circle cx="230" cy="15" r="11" fill="#F5B335" stroke="#D8421C" stroke-width="6"></circle><circle cx="351" cy="15" r="10" fill="#FFEBC6" stroke="#3B1708" stroke-width="5"></circle></svg>
-      <svg class="at" viewBox="0 0 390 24" width="390" height="24" style="left: 0; top: 598px" role="img" aria-label="Preparing and packed are done. The order is in the air, then at your door."><g fill="#3B1708" style="font: 500 16px Rubik, Verdana, sans-serif"><text x="24" y="17">Preparing</text><text x="136" y="17" text-anchor="middle">Packed</text><text x="230" y="17" text-anchor="middle" style="font-weight: 700">In the air</text><text x="374" y="17" text-anchor="end">At your door</text></g></svg>
+      <svg class="at" viewBox="0 0 390 24" width="390" height="24" style="left: 0; top: 598px" role="img" aria-label="Preparing and packed are done. The order is in the air, then at your door."><g fill="#3B1708" style="font: 500 16px Rubik, system-ui, sans-serif"><text x="24" y="17">Preparing</text><text x="136" y="17" text-anchor="middle">Packed</text><text x="230" y="17" text-anchor="middle" style="font-weight: 700">In the air</text><text x="374" y="17" text-anchor="end">At your door</text></g></svg>
       <p class="at" style="left: 24px; right: 22px; top: 652px">We’ll leave it at your door and send a photo the moment it lands.</p>
       <div class="push" style="left: 24px; right: 24px; top: 734px">Done</div>
     </div>

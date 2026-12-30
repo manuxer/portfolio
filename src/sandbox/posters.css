@@ -30,6 +30,13 @@
   color: var(--ink);
   font-family: var(--text);
 }
+/* While its typefaces are on their way (see hooks/useStagedStudies.ts), a study is skipped as long as it is off screen.
+   On screen, it is set in the site's own type until then. The heights are those of the tallest study. */
+.study[data-waiting] { content-visibility: auto; contain-intrinsic-block-size: auto 2200px; }
+@media (min-width: 640px) { .study[data-waiting] { contain-intrinsic-block-size: auto 1760px; } }
+@media (min-width: 938px) { .study[data-waiting] { contain-intrinsic-block-size: auto 1240px; } }
+.study[data-waiting] .poster { --face: var(--font-display); --text: inherit; }
+.study[data-waiting] .poster h2 { font-size: clamp(2.1rem, 4.6cqi, 3.6rem); line-height: 1.05; letter-spacing: -0.03em; word-spacing: 0; }
 [data-theme="dark"] .poster { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.13); }
 
 .poster .art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -271,7 +278,7 @@
 [data-study="cinepass"] .light { inset: 0; background: radial-gradient(ellipse 60% 34% at 50% 52%, rgb(246 231 200 / 0.3), transparent); }
 [data-study="cinepass"] .player { padding-inline: 24px; }
 [data-study="cinepass"] .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); width: 100%; gap: 6px; }
-[data-study="cinepass"] .steps button { width: 100%; min-height: 54px; padding: 5px 16px 0; font: 400 2.05rem/1.2 "League Gothic", sans-serif; letter-spacing: 0.012em; color: #cbb99e; background: #211719; }
+[data-study="cinepass"] .steps button { width: 100%; min-height: 54px; padding: 5px 16px 0; font: 400 2.05rem/1.2 var(--face), sans-serif; letter-spacing: 0.012em; color: #cbb99e; background: #211719; }
 [data-study="cinepass"] .steps button:hover { background: #38211f; color: #f6e7c8; }
 [data-study="cinepass"] .steps [aria-current],
 [data-study="cinepass"] .steps [aria-current]:hover { color: #0c0a0b; background: repeating-linear-gradient(#f6e7c8 0 24px, #d9c7a2 24px 26px); }

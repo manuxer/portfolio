@@ -11,13 +11,13 @@
 <meta name="font" content='500 16px Archivo'>
 <style>
 /* A dark house: black, velvet red, and the cream light of a screen. Whatever you choose is what gets lit. */
-.house{position:absolute;inset:0;overflow:hidden;background:#0C0A0B;color:#F6E7C8;font:500 17px/23px Archivo,Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+.house{position:absolute;inset:0;overflow:hidden;background:#0C0A0B;color:#F6E7C8;font:500 17px/23px Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0;font-weight:500}
 b{font-weight:700}
 .at{position:absolute;overflow:visible}
-.t{font-family:"League Gothic",Impact,sans-serif;font-weight:400;letter-spacing:-.005em}
+.t{font-family:"League Gothic","DIN Condensed",Impact,sans-serif-condensed,sans-serif;font-weight:400;letter-spacing:-.005em}
 .on{animation:lamp .55s steps(5) both}
-.tix{position:absolute;left:24px;right:24px;top:742px;height:66px;background:#C4162A;color:#fff;font:700 21px/66px Archivo,Verdana,sans-serif;text-align:center;transition:background .25s,color .25s}
+.tix{position:absolute;left:24px;right:24px;top:742px;height:66px;background:#C4162A;color:#fff;font:700 21px/66px Archivo,system-ui,sans-serif;text-align:center;transition:background .25s,color .25s}
 .tix::before,.tix::after{content:"";position:absolute;top:20px;width:26px;height:26px;border-radius:50%;background:#0C0A0B}
 .tix::before{left:-13px}.tix::after{right:-13px}
 .tix.off{background:#33181C;color:#B79F8F}
@@ -68,7 +68,7 @@ b{font-weight:700}
         <g fill="none" stroke="#3E3230"><path d="M-10 40 400 92M-10 112 400 34M60-10 96 236M190-10 172 236M300-10 326 236" stroke-width="7"></path><path d="M-10 76h140M20-10 34 236M130-10l12 246M240-10l10 246M360-10l-8 246M190 130l210 16M96 140l90 6" stroke-width="3"></path></g>
         <circle class="here" cx="184" cy="66" r="15" fill="none" stroke="#F6E7C8" stroke-width="3"></circle><circle cx="184" cy="66" r="7" fill="#F6E7C8"></circle>
         <sc-for list="{{pins}}" as="p"><g transform="translate({{p.x}} {{p.y}})"><path d="M-20-32h40v23H4L0 0l-4-9h-16z" fill="{{p.bg}}" stroke="{{p.bd}}" stroke-width="3"></path><path d="M-12-24h24M-12-17h16" stroke="{{p.fg}}" stroke-width="3.500"></path></g></sc-for>
-        <sc-if value="{{far}}"><g class="on"><path d="M206 176h172v34H206z" fill="#0C0A0B"></path><text x="292" y="199" text-anchor="middle" fill="#F6E7C8" style="font: 700 16px Archivo, Verdana, sans-serif">Starlight IMAX · 1.2 mi</text></g></sc-if>
+        <sc-if value="{{far}}"><g class="on"><path d="M206 176h172v34H206z" fill="#0C0A0B"></path><text x="292" y="199" text-anchor="middle" fill="#F6E7C8" style="font: 700 16px Archivo, system-ui, sans-serif">Starlight IMAX · 1.2 mi</text></g></sc-if>
       </svg>
       <div class="at" style="left: 24px; right: 24px; top: 552px">
         <sc-for list="{{cinemas}}" as="c"><div class="{{c.cls}}"><sc-if value="{{c.on}}"><i class="bulbs" style="top: -2px"></i></sc-if><sc-if value="{{c.on}}"><i class="bulbs" style="bottom: -2px"></i></sc-if><span class="t">{{c.n}}</span><b>{{c.d}}</b></div></sc-for>

@@ -1,25 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { createPortal } from "react-dom";
 import { Pause, Play, RotateCcw } from "lucide-react";
-import { buildPrototype, createControl, parsePrototype, setPaused, type ParsedPrototype } from "@/sandbox/runtime";
-import "@/sandbox/fonts.css";
+import { loadPrototype, loadTypefaces } from "@/sandbox/load";
+import { buildPrototype, createControl, setPaused, type ParsedPrototype } from "@/sandbox/runtime";
 
 const SCREEN_W = 390;
 const SCREEN_H = 844;
-
-const loaders = import.meta.glob<string>("../sandbox/prototypes/*.dc.html", { query: "?raw", import: "default" });
-
-const cache = new Map<string, Promise<ParsedPrototype>>();
-function loadPrototype(file: string) {
-  let pending = cache.get(file);
-  if (!pending) {
-    const load = loaders[`../sandbox/prototypes/${file}`];
-    if (!load) throw new Error(`Unknown prototype: ${file}`);
-    pending = load().then(parsePrototype);
-    cache.set(file, pending);
-  }
-  return pending;
-}
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,6 +29,8 @@ interface PhonePlayerProps {
   screen: string;
   /** The flow it plays, in order. The step on screen is marked, and choosing one jumps to it. */
   steps: string[];
+  /** Leave the prototype's file for later, unless the phone is on screen. */
+  hold: boolean;
 }
 
 /**
@@ -51,7 +39,7 @@ interface PhonePlayerProps {
  * into view). With reduced motion requested it starts paused. The two parts are
  * laid out by the poster they sit in (see sandbox/posters.css).
  */
-export function PhonePlayer({ file, label, screen, steps }: PhonePlayerProps) {
+export function PhonePlayer({ file, label, screen, steps, hold }: PhonePlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
@@ -62,13 +50,16 @@ export function PhonePlayer({ file, label, screen, steps }: PhonePlayerProps) {
   const [run, setRun] = useState(0);
   const [step, setStep] = useState(0);
 
+  const wanted = inView || !hold;
   useEffect(() => {
+    if (!wanted) return;
     let alive = true;
-    loadPrototype(file).then((p) => alive && setProto(p));
+    // The screen stays plain until the typefaces are in, so it never shows a layout set in a stand-in.
+    void Promise.all([loadPrototype(file), loadTypefaces([file])]).then(([p]) => alive && setProto(p));
     return () => {
       alive = false;
     };
-  }, [file]);
+  }, [file, wanted]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -87,11 +78,6 @@ export function PhonePlayer({ file, label, screen, steps }: PhonePlayerProps) {
       visible.disconnect();
     };
   }, []);
-
-  // Fetch the prototype's typefaces ahead, so its first frame is already set in them.
-  useEffect(() => {
-    proto?.fonts.forEach(({ face, text }) => void document.fonts.load(face, text));
-  }, [proto]);
 
   // A fresh control and component per run, so Replay (and scrolling back into view) starts over.
   const { control, Prototype } = useMemo(() => {

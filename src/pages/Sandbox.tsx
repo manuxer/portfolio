@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Aurora } from "@/components/Aurora";
 import { ContactCTA } from "@/components/ContactCTA";
 import { PhonePlayer } from "@/components/PhonePlayer";
@@ -7,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { WordsReveal } from "@/components/WordsReveal";
 import { pages } from "@/data/pages";
 import { sandbox, type SandboxStudy } from "@/data/sandbox";
+import { useStagedStudies } from "@/hooks/useStagedStudies";
 import { useTitle } from "@/hooks/useTitle";
 import { cn } from "@/lib/cn";
 import "@/sandbox/posters.css";
@@ -53,11 +53,12 @@ function Brief({ study }: { study: SandboxStudy }) {
   );
 }
 
-function Study({ study, flip }: { study: SandboxStudy; flip: boolean }) {
+function Study({ study, flip, waiting }: { study: SandboxStudy; flip: boolean; waiting: boolean }) {
   return (
     <section
       id={study.slug}
       data-study={study.slug}
+      data-waiting={waiting || undefined}
       aria-label={`${study.name}, ${study.domain}`}
       className={cn("study", flip && "flip")}
     >
@@ -71,7 +72,7 @@ function Study({ study, flip }: { study: SandboxStudy; flip: boolean }) {
             </p>
             <h2>{study.headline}</h2>
           </div>
-          <PhonePlayer file={study.file} label={study.name} screen={study.screen} steps={study.flow} />
+          <PhonePlayer file={study.file} label={study.name} screen={study.screen} steps={study.flow} hold={waiting} />
         </div>
       </Reveal>
       <Reveal>
@@ -81,27 +82,9 @@ function Study({ study, flip }: { study: SandboxStudy; flip: boolean }) {
   );
 }
 
-/**
- * For a direct link to one study. The posters above it change height a little as their typefaces arrive,
- * so once those are in, line the study up again, unless the visitor has already moved on.
- */
-function useSettleOnLinkedStudy() {
-  useEffect(() => {
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (!target) return;
-    const moved = new AbortController();
-    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
-      window.addEventListener(type, () => moved.abort(), { signal: moved.signal, passive: true });
-    void document.fonts.ready.then(() => {
-      if (!moved.signal.aborted) target.scrollIntoView({ behavior: "instant" });
-    });
-    return () => moved.abort();
-  }, []);
-}
-
 export function Component() {
   useTitle(pages["/sandbox"].title);
-  useSettleOnLinkedStudy();
+  const isWaiting = useStagedStudies();
 
   return (
     <>
@@ -131,7 +114,7 @@ export function Component() {
 
       <div className="space-y-24 pb-10 md:space-y-36">
         {sandbox.map((study, i) => (
-          <Study key={study.slug} study={study} flip={i % 2 === 1} />
+          <Study key={study.slug} study={study} flip={i % 2 === 1} waiting={isWaiting(i)} />
         ))}
       </div>
 

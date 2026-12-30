@@ -3,9 +3,10 @@
  * They are declared on the page because @font-face has no effect inside a shadow root.
  * The files are reduced to the characters and weights the Sandbox uses (basic Latin and a few signs), so new
  * copy with other characters needs a new file. Licenses and original names: fonts/LICENSES.md.
+ * The first study's typeface is part of the stylesheet (?inline), so it is there as soon as the page is.
  */
-@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
-@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-400.woff2?inline") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "DM Mono"; src: url("./fonts/dm-mono-500.woff2?inline") format("woff2"); font-weight: 500; font-display: block; }
 @font-face { font-family: "B612"; src: url("./fonts/b612-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "B612"; src: url("./fonts/b612-700.woff2") format("woff2"); font-weight: 700; font-display: block; }
 @font-face { font-family: "Atkinson Next"; src: url("./fonts/atkinson-next.woff2") format("woff2"); font-weight: 500 800; font-display: block; }
