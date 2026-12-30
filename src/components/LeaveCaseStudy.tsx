@@ -82,7 +82,7 @@ const SUMMARY: Labelled[] = [
   },
   {
     label: "The result",
-    text: "35–45% less document review time, 25–30% faster case handling and 75% fewer incomplete submissions.",
+    text: "35–45% less document review time, 25–30% faster case handling and 65% fewer incomplete submissions.",
   },
 ];
 
@@ -349,7 +349,7 @@ const RESULTS: Array<{ group: string; items: Result[] }> = [
   {
     group: "Employees",
     items: [
-      { figure: { value: 75, suffix: "%" }, text: "fewer incomplete submissions" },
+      { figure: { value: 65, suffix: "%" }, text: "fewer incomplete submissions" },
       { title: "Fewer status-check inquiries", text: "Updates now reach people first" },
       { title: "More trust in AI-assisted steps", text: "With a path to a person" },
     ],
