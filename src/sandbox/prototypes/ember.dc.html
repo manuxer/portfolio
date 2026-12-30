@@ -1,414 +1,217 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<title>Ember contactless checkout prototype</title>
-<script src="./support.js"></script>
+<title>Ember: ordering and choosing how it arrives</title>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="font" content='400 16px Shrikhand'>
+<meta name="font" content='500 16px Rubik'>
 <style>
-body{margin:0}
-a{color:#C2410C}a:hover{color:#9A3412}
-@keyframes scrIn{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
-@keyframes layer{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
-@keyframes heart{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes fly{0%{offset-distance:0%}100%{offset-distance:62%}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
-.scr{position:absolute;inset:0;box-sizing:border-box;animation:scrIn .6s cubic-bezier(.2,.8,.2,1) both}
-.fade{animation:fadeIn .5s ease both}
-.rise{animation:rise .65s cubic-bezier(.2,.8,.2,1) both}
-.sheet{animation:sheetUp .7s .3s cubic-bezier(.2,.85,.25,1) both}
-.layer{animation:layer .5s cubic-bezier(.2,.9,.25,1.15) both}
-.pop{animation:pop .4s cubic-bezier(.2,.8,.2,1) both}
-.heart{animation:heart .45s cubic-bezier(.2,.8,.2,1)}
-.caret{animation:blink 1s step-end infinite}
-.drone{offset-path:path('M48 196 C130 196 150 92 292 58');offset-rotate:0deg;animation:fly 5s .4s cubic-bezier(.4,0,.3,1) both}
-.bob{animation:bob 1.2s ease-in-out infinite}
-.ping{animation:ping 1.6s ease-out infinite}
-.opt{transition:background .25s ease,border-color .25s ease}
-.knob{transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.trk{transition:background .3s ease}
-.btn{transition:background .3s ease,color .3s ease}
-.fld{transition:border-color .2s ease,box-shadow .2s ease}
-.flip{transition:transform .7s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;overflow:hidden}
-.cursor{transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s ease,background .14s ease}
+/* A 1970s burger bar: fat parallel stripes that turn into the wall, the rays, the delivery lanes, the card and the flight path. */
+.bar{position:absolute;inset:0;overflow:hidden;--cocoa:#3B1708;--tomato:#D8421C;--orange:#EE6C2E;--mustard:#F5B335;--cream:#FFEBC6;color:#3B1708;font:500 17px/23px Rubik,Verdana,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;font-weight:500}
+b{font-weight:700}
+.at{position:absolute;overflow:visible}
+.g{font-family:Shrikhand,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.push{position:absolute;box-sizing:border-box;height:66px;border:4px solid #3B1708;border-radius:33px;background:#D8421C;color:#fff;font:700 21px/56px Rubik,Verdana,sans-serif;text-align:center;box-shadow:0 7px 0 #3B1708;transition:transform .1s,box-shadow .1s,background .2s}
+.push.down{transform:translateY(7px);box-shadow:0 0 0 #3B1708}
+.push.off{background:#EBCB94;color:#6B4327;border-color:#6B4327;box-shadow:0 7px 0 #6B4327}
+.lay{animation:lay .62s cubic-bezier(.35,1.45,.55,1) both}
+.in{animation:in .5s ease both}
+.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+.lane{position:relative;height:70px;margin-bottom:7px;display:flex;align-items:center;box-sizing:border-box;padding:0 26px 0 24px;border-radius:0 35px 35px 0;transition:width .5s cubic-bezier(.3,1.3,.5,1),background .2s,color .2s}
+.lane svg{flex:none;width:44px;height:44px;margin-right:14px;fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}
+.lane b{font-size:19px;line-height:23px;display:block}
+.tog{position:relative;flex:none;width:68px;height:40px;box-sizing:border-box;border:4px solid #3B1708;border-radius:20px;background:#FFEBC6;transition:background .2s}
+.tog i{position:absolute;left:2px;top:2px;width:28px;height:28px;border-radius:50%;background:#3B1708;transition:left .3s cubic-bezier(.3,1.5,.5,1)}
+.tog.on{background:#F5B335}
+.tog.on i{left:30px}
+.turn{position:absolute;left:24px;top:116px;width:342px;height:208px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.5,1)}
+.face{position:absolute;inset:0;overflow:hidden;border-radius:20px;background:#3B1708;color:#FFEBC6;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fld{position:absolute;height:66px;box-sizing:border-box;border-bottom:4px solid #3B1708;transition:border-color .15s}
+.fld.on{border-color:#D8421C}
+.fld span{display:block;font-size:16px;line-height:20px}
+.fld b{display:block;font-weight:500;font-size:25px;line-height:36px;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:26px;margin:0 0 -4px 2px;background:#D8421C;animation:blink .8s steps(2) infinite}
+.fly{offset-path:path("M24 172H78C150 172 118 58 200 58H312");offset-rotate:0deg;animation:fly 5s cubic-bezier(.45,.1,.35,1) both}
+.rotor{transform-box:fill-box;transform-origin:50% 50%;animation:rotor .16s linear infinite alternate}
+.touch{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;box-sizing:border-box;border:4px solid #3B1708;background:rgba(255,235,198,.8);pointer-events:none;transition:left .6s cubic-bezier(.45,0,.2,1),top .6s cubic-bezier(.45,0,.2,1),transform .14s}
+@keyframes lay{from{transform:translateY(-430px)}to{transform:none}}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes rotor{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F7F5F2; font-family: Inter, -apple-system, system-ui, sans-serif; color: #1D1D1F">
+<div class="bar">
 
-  <sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
-    <div class="fade" style="position: absolute; inset: 0; background: #F76707; overflow: hidden">
-      <svg width="390" height="360" viewBox="0 0 390 360" fill="none" aria-hidden="true" style="position: absolute; left: 0; top: 0">
-        <path d="M120 0 C150 90 90 160 160 230 C220 290 330 250 390 300 V0 Z" fill="#FD7E14"></path>
-        <path d="M250 0 C260 70 230 120 290 170 C330 205 370 190 390 210 V0 Z" fill="#E8590C"></path>
-        <path d="M300 0 C310 50 300 90 340 120 C360 135 380 132 390 140" stroke="#FFA94D" stroke-width="1.5"></path>
+  <sc-if value="{{s0}}">
+    <div class="at" style="inset: 0; background: #F5B335">
+      <svg class="at" viewBox="0 0 390 560" width="390" height="560" style="left: 0; top: 0" aria-hidden="true">
+        <g fill="none" stroke-width="30"><path d="M405 180H214A114 114 0 0 0 100 294V560" stroke="#FFEBC6"></path><path d="M405 210H214A84 84 0 0 0 130 294V560" stroke="#3B1708"></path><path d="M405 240H214A54 54 0 0 0 160 294V560" stroke="#D8421C"></path><path d="M405 270H214A24 24 0 0 0 190 294V560" stroke="#EE6C2E"></path></g>
+        <path d="M0 500h390v60H0z" fill="#3B1708"></path>
+        <path d="M212 500V363a71 71 0 0 1 142 0v137z" fill="#FFEBC6"></path><path d="M225 500V363a58 58 0 0 1 116 0v137z" fill="#D8421C"></path>
+        <circle cx="283" cy="363" r="30" fill="#F5B335"></circle><path d="M283 333v60M253 363h60" stroke="#D8421C" stroke-width="8"></path><circle cx="325" cy="446" r="7" fill="#FFEBC6"></circle><path d="M260 424h46" stroke="#FFEBC6" stroke-width="7" stroke-linecap="round"></path>
+        <path d="M196 500h174v14H196z" fill="#EE6C2E"></path>
+        <g class="lay" style="animation-delay: .5s"><path d="M32 408h92l8 98H24z" fill="#FFEBC6"></path><path d="M32 408l9-12 9 12 9-12 9 12 9-12 10 12 9-12 9 12 9-12 10 12" fill="#FFEBC6"></path><path d="M78 428c16 14 24 26 24 40a24 24 0 0 1-48 0c0-9 5-15 10-21 1 7 4 10 8 11 3-10 2-20 6-30z" fill="#D8421C"></path></g>
       </svg>
-      <div style="position: absolute; left: 28px; top: 64px; display: flex; align-items: center; gap: 8px; color: #FFFFFF">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>
-        <span style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Ember</span>
-      </div>
-      <div class="sheet" style="position: absolute; left: 0; right: 0; bottom: 0; height: 544px; background: #FFFFFF; border-radius: 32px 32px 0 0">
-        <div style="position: absolute; left: 0; right: 0; top: 40px; display: flex; flex-direction: column; align-items: center; padding: 0 32px; text-align: center">
-          <div style="width: 116px; height: 116px; border-radius: 58px; background: #FFF4EC; display: flex; align-items: center; justify-content: center">
-            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#3A1458" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 58V8h24v50"></path><path d="M8 58h48"></path><path d="M30 33v2"></path>
-              <path d="M38 40h16l-2 18H40z" fill="#F76707" stroke="#C2410C"></path><path d="M42 40v-3a4 4 0 0 1 8 0v3" stroke="#C2410C"></path>
-            </svg>
-          </div>
-          <div style="margin-top: 26px; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: #3A1458">No-contact delivery</div>
-          <p style="margin: 12px 0 0; font-size: 16px; line-height: 24px; color: #5A5A60">Turn it on once at checkout. We’ll leave your order at the door and send you a photo when it lands.</p>
-        </div>
-        <button style="position: absolute; left: 24px; right: 24px; bottom: 112px; height: 56px; border: 0; border-radius: 16px; background: #C2410C; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif; box-shadow: 0 10px 24px rgba(194,65,12,0.3)">Order now</button>
-        <button style="position: absolute; left: 24px; right: 24px; bottom: 48px; height: 48px; border: 0; background: transparent; color: #6E6E73; font: 600 15px Inter, system-ui, sans-serif">Not now</button>
+      <h1 class="at g" style="left: 18px; top: 54px; font-size: 96px; line-height: 96px; letter-spacing: -.03em">Ember</h1>
+      <div class="at" style="left: 0; right: 0; top: 540px; bottom: 0; background: #3B1708; color: #FFEBC6">
+        <h2 class="at g" style="left: 23px; top: 2px; font-size: 32px; line-height: 40px; white-space: nowrap">No-contact delivery</h2>
+        <p class="at" style="left: 24px; right: 24px; top: 46px">Turn it on once at checkout. We’ll leave your order at the door and send you a photo when it lands.</p>
+        <div class="{{push}}" style="left: 24px; right: 24px; top: 144px; border-color: #FFEBC6; box-shadow: none; line-height: 57px">Order now</div>
+        <p class="at" style="left: 0; right: 0; top: 228px; text-align: center; font-size: 19px; text-decoration: underline; text-underline-offset: 5px">Not now</p>
       </div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s1}}" hint-placeholder-val="{{ false }}">
-    <div class="scr">
-      <div style="height: 372px; background: #FFF4EC; position: relative; display: flex; align-items: center; justify-content: center">
-        <button aria-label="Back" style="position: absolute; left: 14px; top: 52px; width: 44px; height: 44px; border: 0; border-radius: 22px; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; padding: 0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-        </button>
-        <div style="position: absolute; right: 14px; top: 52px; width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
-          <sc-if value="{{added}}" hint-placeholder-val="{{ false }}">
-            <span class="pop" style="position: absolute; right: 4px; top: 4px; width: 18px; height: 18px; border-radius: 9px; background: #C2410C; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">1</span>
-          </sc-if>
-        </div>
-        <svg width="250" height="210" viewBox="0 0 240 200" role="img" aria-label="Smokehouse Stack burger" style="margin-top: 30px">
-          <ellipse cx="120" cy="188" rx="96" ry="8" fill="rgba(80,30,0,0.10)"></ellipse>
-          <g class="layer" style="animation-delay: .05s"><rect x="40" y="152" width="160" height="28" rx="14" fill="#DE9A52"></rect></g>
-          <g class="layer" style="animation-delay: .15s"><rect x="32" y="126" width="176" height="32" rx="16" fill="#6B3A22"></rect><path d="M46 136h20M84 140h24M126 134h18M160 140h22" stroke="#4E2915" stroke-width="3" stroke-linecap="round"></path></g>
-          <g class="layer" style="animation-delay: .25s"><path d="M34 120h172l-8 14-12-8-12 16-16-12-14 14-16-12-16 12-14-14-16 12-16-14-14 10-12-8z" fill="#F7C23C"></path></g>
-          <g class="layer" style="animation-delay: .35s"><rect x="44" y="106" width="152" height="16" rx="8" fill="#E5482F"></rect></g>
-          <g class="layer" style="animation-delay: .45s"><path d="M28 108c8-12 16-12 22 0s14 12 22 0 14-12 22 0 14 12 22 0 14-12 22 0 14 12 22 0 14-12 22 0 12 10 12 10v6H28z" fill="#6CB33F"></path></g>
-          <g class="layer" style="animation-delay: .6s">
-            <path d="M34 104C34 44 206 44 206 104z" fill="#E89B4C"></path>
-            <path d="M60 70c20-18 70-22 100-8" stroke="#F4BC7A" stroke-width="6" stroke-linecap="round" fill="none"></path>
-            <ellipse cx="88" cy="62" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(-20 88 62)"></ellipse>
-            <ellipse cx="118" cy="54" rx="4" ry="2.4" fill="#FFF2D6"></ellipse>
-            <ellipse cx="148" cy="62" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(20 148 62)"></ellipse>
-            <ellipse cx="104" cy="80" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(-10 104 80)"></ellipse>
-            <ellipse cx="136" cy="80" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(10 136 80)"></ellipse>
-            <ellipse cx="166" cy="84" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(25 166 84)"></ellipse>
-            <ellipse cx="72" cy="84" rx="4" ry="2.4" fill="#FFF2D6" transform="rotate(-25 72 84)"></ellipse>
-          </g>
-        </svg>
-      </div>
-      <div style="position: absolute; left: 0; right: 0; top: 348px; bottom: 0; background: #FFFFFF; border-radius: 28px 28px 0 0; padding: 28px 24px 0">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start">
-          <div style="display: flex; flex-direction: column; gap: 6px">
-            <span style="font-size: 26px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em; color: #3A1458">Smokehouse Stack</span>
-            <span style="align-self: flex-start; padding: 4px 9px; border-radius: 8px; background: #FFF0E6; color: #A33A09; font-size: 12px; font-weight: 700">House favorite</span>
-          </div>
-          <span style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em; color: #3A1458">$10.99</span>
-        </div>
-        <p style="margin: 18px 0 0; font-size: 15px; line-height: 23px; color: #5A5A60">Smashed beef, aged cheddar, charred tomato, crisp greens and smoky sauce on a toasted brioche bun.</p>
-        <div style="margin-top: 18px; display: flex; gap: 8px; flex-wrap: wrap">
-          <span style="padding: 8px 12px; border-radius: 12px; background: #F7F5F2; font-size: 13px; font-weight: 600; color: #3A3A3C">780 cal</span>
-          <span style="padding: 8px 12px; border-radius: 12px; background: #F7F5F2; font-size: 13px; font-weight: 600; color: #3A3A3C">Ready in 15 min</span>
-          <span style="padding: 8px 12px; border-radius: 12px; background: #F7F5F2; font-size: 13px; font-weight: 600; color: #3A3A3C">Contains dairy, gluten</span>
-        </div>
-        <button aria-label="Save to favorites" style="position: absolute; left: 24px; bottom: 28px; width: 56px; height: 56px; border-radius: 16px; border: 1.5px solid #E5E5EA; background: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0">
-          <sc-if value="{{liked}}" hint-placeholder-val="{{ false }}">
-            <svg class="heart" width="24" height="24" viewBox="0 0 24 24" fill="#C2410C" stroke="#C2410C" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"></path></svg>
-          </sc-if>
-          <sc-if value="{{notLiked}}" hint-placeholder-val="{{ true }}">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"></path></svg>
-          </sc-if>
-        </button>
-        <button class="btn" style="position: absolute; left: 92px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 16px; background: {{addBg}}; color: #FFFFFF; font: 600 17px Inter, system-ui, sans-serif">{{addL}}</button>
-      </div>
+  <sc-if value="{{s1}}">
+    <div class="at" style="inset: 0; background: #FFEBC6">
+      <svg class="at" viewBox="0 0 390 430" width="390" height="430" style="left: 0; top: 0" aria-hidden="true"><g fill="none" stroke-width="38"><circle cx="195" cy="292" r="279" stroke="#3B1708"></circle><circle cx="195" cy="292" r="241" stroke="#D8421C"></circle><circle cx="195" cy="292" r="203" stroke="#EE6C2E"></circle><circle cx="195" cy="292" r="165" stroke="#F5B335"></circle></g><path d="M0 418h390v400H0z" fill="#FFEBC6"></path></svg>
+      <svg class="at" viewBox="0 0 320 318" width="318" height="316" style="left: 36px; top: 104px" role="img" aria-label="Smokehouse Stack burger">
+        <path class="lay" d="M30 268h260q0 44-50 44H80q-50 0-50-44z" fill="#E08E2B"></path>
+        <rect class="lay" style="animation-delay: .1s" x="24" y="234" width="272" height="36" rx="18" fill="#5A2611"></rect>
+        <path class="lay" style="animation-delay: .2s" d="M28 222h264l-34 14-26 26-30-24-38 6-24-6-26 22-34-24-40 6z" fill="#FFC23A"></path>
+        <rect class="lay" style="animation-delay: .3s" x="24" y="188" width="272" height="36" rx="18" fill="#5A2611"></rect>
+        <g class="lay" style="animation-delay: .4s"><rect x="34" y="172" width="120" height="19" rx="9.500" fill="#D8421C"></rect><rect x="166" y="172" width="120" height="19" rx="9.500" fill="#D8421C"></rect></g>
+        <path class="lay" style="animation-delay: .5s" d="M22 160q12-20 34-12 18-16 38-2 20-14 40 0 20-14 42 0 20-14 40 0 18-12 36 2 24-8 46 12-6 20-26 14-16 14-34 2-18 12-38 2-20 12-42 0-20 12-42 0-18 10-36-2-18 12-36 0-16 4-22-16z" fill="#8C9A2C"></path>
+        <g class="lay" style="animation-delay: .62s"><path d="M28 146C28 70 88 34 160 34s132 36 132 112q0 10-12 10H40q-12 0-12-10z" fill="#EDA03A"></path><path d="M56 112c10-30 34-48 62-54" fill="none" stroke="#FBC76B" stroke-width="10" stroke-linecap="round"></path><g fill="#FFEBC6"><ellipse cx="150" cy="60" rx="10" ry="6"></ellipse><ellipse cx="198" cy="68" rx="10" ry="6" transform="rotate(20 198 68)"></ellipse><ellipse cx="176" cy="94" rx="10" ry="6" transform="rotate(-14 176 94)"></ellipse><ellipse cx="236" cy="96" rx="10" ry="6" transform="rotate(28 236 96)"></ellipse><ellipse cx="122" cy="94" rx="10" ry="6" transform="rotate(10 122 94)"></ellipse><ellipse cx="212" cy="122" rx="10" ry="6"></ellipse></g></g>
+      </svg>
+      <svg class="at pop" viewBox="0 0 110 110" width="110" height="110" style="left: 268px; top: 64px; animation-delay: 1.2s" aria-hidden="true"><path d="M55 3l11 9 13-6 7 13 15 1-1 15 11 9-8 12 5 14-14 5-3 14-15-1-9 12-12-8-12 8-9-12-15 1-3-14-14-5 5-14-8-12 11-9-1-15 15-1 7-13 13 6z" fill="#FFEBC6"></path><g fill="#3B1708" text-anchor="middle" style="font: 700 17px Rubik, Verdana, sans-serif"><text x="54" y="50">House</text><text x="54" y="70">favorite</text></g></svg>
+      <div class="at" style="left: 22px; right: 24px; top: 440px; display: flex; justify-content: space-between; align-items: flex-end"><h1 class="g" style="font-size: 47px; line-height: 45px">Smokehouse<br>Stack</h1><span class="g" style="font-size: 38px; line-height: 44px; margin-left: -110px">$10.99</span></div>
+      <p class="at" style="left: 24px; right: 22px; top: 544px">Smashed beef, aged cheddar, charred tomato, crisp greens and smoky sauce on a toasted brioche bun.</p>
+      <p class="at" style="left: 24px; right: 22px; top: 630px"><b>780 cal · Ready in 15 min</b><br>Contains dairy, gluten</p>
+      <div class="{{heart}}" style="left: 24px; top: 734px; width: 66px; background: {{heartBg}}"><svg viewBox="0 0 34 34" width="34" height="34" style="margin-top: 13px" aria-hidden="true"><path d="M17 30C6 22 3 16 3 11a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-3 11-14 19z" fill="{{heartFill}}" stroke="#3B1708" stroke-width="3.500" stroke-linejoin="round"></path></svg></div>
+      <div class="{{add}}" style="left: 104px; right: 24px; top: 734px; background: {{addBg}}; color: {{addFg}}">{{addL}}</div>
     </div>
   </sc-if>
 
-  <sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="background: #FFFFFF">
-      <div style="position: absolute; left: 0; right: 0; top: 56px; height: 44px; display: flex; align-items: center; justify-content: center">
-        <button aria-label="Back" style="position: absolute; left: 10px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-        </button>
-        <span style="font-size: 17px; font-weight: 700; color: #3A1458">Checkout</span>
-      </div>
-
-      <div style="position: absolute; left: 24px; right: 24px; top: 116px">
-        <div style="height: 22px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700; color: #3A1458">Deliver to</span><span style="font-size: 13px; font-weight: 700; color: #C2410C">CHANGE</span></div>
-        <div style="height: 52px; display: flex; align-items: center; gap: 12px">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path><path d="M10 20v-5h4v5"></path></svg>
-          <div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Sam Rivera</span><span style="font-size: 13px; color: #6E6E73">214 Elm St, Apt 3 · Rockville, MD</span></div>
-        </div>
-
-        <div style="margin-top: 22px; height: 22px; font-size: 15px; font-weight: 700; color: #3A1458">How should it arrive?</div>
-        <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 0">
-          <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
-            <div class="opt" style="height: 52px; box-sizing: border-box; margin-bottom: 4px; border-radius: 14px; border: 1.5px solid {{m.bd}}; background: {{m.bg}}; padding: 0 12px; display: flex; align-items: center; gap: 12px">
-              <span style="width: 22px; display: flex; justify-content: center; color: {{m.ic}}">
-                <sc-if value="{{m.walk}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"></circle><path d="M9 21l2-6 3 3v3M7 12l3-4h4l2 4M11 15l-1-4"></path></svg></sc-if>
-                <sc-if value="{{m.bike}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.5"></circle><circle cx="18.5" cy="16.5" r="3.5"></circle><path d="M5.5 16.5l4-7h5l4 7M9.5 9.5L8 6h3M14.5 9.5l-2 7"></path></svg></sc-if>
-                <sc-if value="{{m.drone}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="6" height="6" rx="1.5"></rect><path d="M9 9L6 6M15 9l3-3M9 15l-3 3M15 15l3 3"></path><circle cx="5" cy="5" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle></svg></sc-if>
-              </span>
-              <div style="flex: 1; display: flex; flex-direction: column">
-                <span style="font-size: 15px; font-weight: 600; color: {{m.fg}}">{{m.t}}</span>
-                <span style="font-size: 12px; color: #6E6E73">{{m.s}}</span>
-              </div>
-              <span style="font-size: 14px; font-weight: 600; color: {{m.fg}}">{{m.p}}</span>
-              <span style="width: 20px; display: flex; justify-content: center">
-                <sc-if value="{{m.on}}" hint-placeholder-val="{{ false }}"><svg class="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
-              </span>
-            </div>
-          </sc-for>
-        </div>
-
-        <div style="margin-top: 10px; height: 64px; display: flex; align-items: center; gap: 12px">
-          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 15px; font-weight: 700; color: #3A1458">No-contact delivery</span>
-            <span style="font-size: 12px; color: #6E6E73">Left at your door, with a photo on drop-off</span>
-          </div>
-          <button class="trk" aria-label="No-contact delivery" style="width: 52px; height: 32px; border: 0; border-radius: 16px; background: {{trk}}; padding: 2px; display: flex; flex: none">
-            <span class="knob" style="width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.2); transform: translateX({{kx}}px)"></span>
-          </button>
-        </div>
-
-        <div style="margin-top: 12px; height: 22px; display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 700; color: #3A1458">Payment</span><sc-if value="{{card}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #C2410C">CHANGE</span></sc-if></div>
-        <sc-if value="{{noCard}}" hint-placeholder-val="{{ true }}">
-          <div style="margin-top: 6px; height: 52px; box-sizing: border-box; border-radius: 14px; border: 1.5px dashed #F0A57A; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; color: #A33A09">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-            Add credit or debit card
-          </div>
-        </sc-if>
-        <sc-if value="{{card}}" hint-placeholder-val="{{ false }}">
-          <div class="rise" style="margin-top: 6px; height: 52px; display: flex; align-items: center; gap: 12px">
-            <span style="width: 40px; height: 28px; border-radius: 6px; background: #1F1A24; color: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center">VISA</span>
-            <span style="flex: 1; font-size: 15px; font-weight: 600">•••• 4417</span>
-            <span class="pop" style="width: 20px; height: 20px; border-radius: 10px; background: #0B7A3E; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-          </div>
-        </sc-if>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 16px; background: {{placeBg}}; color: {{placeFg}}; font: 600 17px Inter, system-ui, sans-serif">Place order · {{total}}</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="background: #FFFFFF">
-      <button aria-label="Back" style="position: absolute; left: 10px; top: 56px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-      </button>
-      <h1 style="position: absolute; left: 24px; top: 104px; margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: #3A1458">Credit / debit card</h1>
-
-      <div style="position: absolute; left: 24px; right: 24px; top: 158px; height: 204px; perspective: 1000px">
-        <div class="flip" style="position: absolute; inset: 0; transform: rotateY({{flip}}deg)">
-          <div class="face" style="background: #1F1A24; box-shadow: 0 18px 36px rgba(31,26,36,0.35); padding: 22px; box-sizing: border-box; color: #FFFFFF">
-            <div style="position: absolute; width: 260px; height: 260px; border-radius: 130px; background: rgba(255,255,255,0.04); right: -90px; top: -110px"></div>
-            <div style="position: absolute; width: 200px; height: 200px; border-radius: 100px; background: rgba(247,103,7,0.10); left: -70px; bottom: -120px"></div>
-            <div style="position: relative; display: flex; justify-content: space-between; align-items: center">
-              <div style="width: 40px; height: 30px; border-radius: 7px; background: #E9B949"></div>
-              <sc-if value="{{visa}}" hint-placeholder-val="{{ false }}"><span class="pop" style="font-size: 20px; font-weight: 800; font-style: italic; letter-spacing: 0.02em">VISA</span></sc-if>
-            </div>
-            <div style="position: relative; margin-top: 34px; font-size: 21px; font-weight: 600; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; white-space: nowrap">{{cardNum}}</div>
-            <div style="position: relative; margin-top: 22px; display: flex; justify-content: space-between">
-              <div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 0.06em">CARDHOLDER</span><span style="font-size: 14px; font-weight: 600">SAM RIVERA</span></div>
-              <div style="display: flex; flex-direction: column; gap: 3px; align-items: flex-end"><span style="font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 0.06em">EXPIRES</span><span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{cardExp}}</span></div>
-            </div>
-          </div>
-          <div class="face" style="transform: rotateY(180deg); background: #1F1A24; box-shadow: 0 18px 36px rgba(31,26,36,0.35)">
-            <div style="margin-top: 26px; height: 42px; background: #0E0B11"></div>
-            <div style="margin: 20px 22px 0; display: flex; align-items: center; gap: 10px">
-              <div style="flex: 1; height: 38px; border-radius: 6px; background: repeating-linear-gradient(90deg, #E8E4DD 0 6px, #D9D3CA 6px 12px)"></div>
-              <div style="width: 64px; height: 38px; border-radius: 6px; background: #FFFFFF; color: #1D1D1F; font-size: 17px; font-weight: 700; letter-spacing: 0.12em; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums">{{cvcShow}}</div>
-            </div>
-            <div style="margin: 16px 22px 0; font-size: 11px; color: rgba(255,255,255,0.7)">3-digit security code on the back</div>
-          </div>
-        </div>
-      </div>
-
-      <button style="position: absolute; left: 24px; right: 24px; top: 376px; height: 36px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 14px Inter, system-ui, sans-serif; color: #A33A09">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><rect x="7" y="9" width="10" height="6" rx="1"></rect></svg>
-        Scan card instead
-      </button>
-
-      <div style="position: absolute; left: 24px; right: 24px; top: 424px; display: flex; flex-direction: column">
-        <label style="height: 20px; font-size: 12px; font-weight: 600; color: #6E6E73">Name on card</label>
-        <div class="fld" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #E5E5EA; padding: 0 14px; display: flex; align-items: center; font-size: 16px; font-weight: 500">Sam Rivera</div>
-        <label style="margin-top: 14px; height: 20px; font-size: 12px; font-weight: 600; color: #6E6E73">Card number</label>
-        <div class="fld" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid {{numBd}}; box-shadow: {{numSh}}; padding: 0 14px; display: flex; align-items: center; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums">
-          <span style="color: {{numC}}">{{numTxt}}</span>
-          <sc-if value="{{fNum}}" hint-placeholder-val="{{ false }}"><span class="caret" style="width: 2px; height: 20px; margin-left: 1px; background: #C2410C"></span></sc-if>
-          <sc-if value="{{visa}}" hint-placeholder-val="{{ false }}"><span class="pop" style="margin-left: auto; padding: 3px 7px; border-radius: 5px; background: #1F1A24; color: #FFFFFF; font-size: 10px; font-weight: 800; letter-spacing: 0.04em">VISA</span></sc-if>
-        </div>
-        <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-          <div style="display: flex; flex-direction: column">
-            <label style="height: 20px; font-size: 12px; font-weight: 600; color: #6E6E73">Expiry date</label>
-            <div class="fld" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid {{expBd}}; box-shadow: {{expSh}}; padding: 0 14px; display: flex; align-items: center; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums">
-              <span style="color: {{expC}}">{{expTxt}}</span>
-              <sc-if value="{{fExp}}" hint-placeholder-val="{{ false }}"><span class="caret" style="width: 2px; height: 20px; margin-left: 1px; background: #C2410C"></span></sc-if>
-            </div>
-          </div>
-          <div style="display: flex; flex-direction: column">
-            <label style="height: 20px; font-size: 12px; font-weight: 600; color: #6E6E73">CVC</label>
-            <div class="fld" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid {{cvcBd}}; box-shadow: {{cvcSh}}; padding: 0 14px; display: flex; align-items: center; font-size: 16px; font-weight: 500">
-              <span style="color: {{cvcC}}; letter-spacing: 0.12em">{{cvcTxt}}</span>
-              <sc-if value="{{fCvc}}" hint-placeholder-val="{{ false }}"><span class="caret" style="width: 2px; height: 20px; margin-left: 1px; background: #C2410C"></span></sc-if>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="btn" style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 16px; background: {{useBg}}; color: {{useFg}}; font: 600 17px Inter, system-ui, sans-serif">Use this card</button>
-    </div>
-  </sc-if>
-
-  <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
-    <div class="scr" style="background: #FFFFFF; padding: 56px 24px 0">
-      <div style="height: 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #0B6B3A">Order placed · No-contact</div>
-      <h1 style="margin: 6px 0 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.025em; color: #3A1458">Arriving in 12 min</h1>
-      <p style="margin: 4px 0 0; font-size: 15px; color: #6E6E73">By drone · to 214 Elm St, Apt 3</p>
-      <div class="rise" style="position: relative; margin-top: 20px; height: 250px; border-radius: 22px; background: #FFF4EC; overflow: hidden">
-        <svg width="342" height="250" viewBox="0 0 342 250" fill="none" aria-hidden="true" style="position: absolute; inset: 0">
-          <path d="M0 150h342M0 70h342M90 0v250M220 0v250M300 0v250" stroke="#FBE3D2" stroke-width="12"></path>
-          <rect x="110" y="88" width="90" height="50" rx="8" fill="#FBE9DC"></rect>
-          <rect x="236" y="164" width="52" height="70" rx="8" fill="#FBE9DC"></rect>
-          <rect x="16" y="10" width="60" height="44" rx="8" fill="#E4F1D8"></rect>
-          <path d="M48 196 C130 196 150 92 292 58" stroke="#F0A57A" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"></path>
-        </svg>
-        <div style="position: absolute; left: 30px; top: 178px; width: 36px; height: 36px; border-radius: 18px; background: #3A1458; display: flex; align-items: center; justify-content: center">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"></path></svg>
-        </div>
-        <div style="position: absolute; left: 274px; top: 40px; width: 36px; height: 36px">
-          <span class="ping" style="position: absolute; inset: 0; border-radius: 18px; background: #C2410C"></span>
-          <span style="position: absolute; inset: 0; border-radius: 18px; background: #C2410C; display: flex; align-items: center; justify-content: center">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg>
-          </span>
-        </div>
-        <div class="drone" style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px">
-          <div class="bob" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 8px 20px rgba(58,20,88,0.25); display: flex; align-items: center; justify-content: center">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A1458" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#F76707" stroke="#C2410C"></rect><path d="M9 9L6 6M15 9l3-3M9 15l-3 3M15 15l3 3"></path><circle cx="5" cy="5" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle></svg>
-          </div>
-        </div>
-      </div>
-      <div class="rise" style="animation-delay: .15s; margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start">
-        <sc-for list="{{track}}" as="t" hint-placeholder-count="4">
-          <div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
-            <span style="width: 14px; height: 14px; box-sizing: border-box; border-radius: 7px; background: {{t.bg}}; border: 2px solid {{t.bd}}"></span>
-            <span style="font-size: 12px; font-weight: {{t.fw}}; color: {{t.fg}}; text-align: center">{{t.l}}</span>
+  <sc-if value="{{s2}}">
+    <div class="at" style="inset: 0; background: #FFEBC6">
+      <h1 class="at g" style="left: 22px; top: 54px; font-size: 52px; line-height: 58px">Checkout</h1>
+      <div class="at" style="left: 24px; right: 24px; top: 118px; display: flex; justify-content: space-between"><div>Deliver to <b>Sam Rivera</b><br>214 Elm St, Apt 3 · Rockville, MD</div><span style="text-decoration: underline; text-underline-offset: 4px">Change</span></div>
+      <h2 class="at" style="left: 24px; top: 186px; font-size: 23px; line-height: 28px; font-weight: 700; letter-spacing: -.02em">How should it arrive?</h2>
+      <div class="at" style="left: 0; right: 0; top: 226px">
+        <sc-for list="{{modes}}" as="m">
+          <div class="lane" style="width: {{m.w}}px; background: {{m.bg}}; color: {{m.fg}}">
+            <sc-if value="{{m.walk}}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="24" cy="7" r="4.500" fill="currentColor"></circle><path d="M23 15l-4 13 8 6 3 8M19 28l-4 7-7 5M22 17l8 6 6-1M22 17l-8 4-2 7"></path></svg></sc-if>
+            <sc-if value="{{m.bike}}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="10" cy="30" r="8"></circle><circle cx="34" cy="30" r="8"></circle><path d="M10 30l7-14h12l5 14M17 16l8 14 4-14M29 16l-2-6h6M13 12h8"></path></svg></sc-if>
+            <sc-if value="{{m.drone}}"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 11h14M27 11h14M10 11v7h24v-7M15 18v7h14v-7M17 25v5M27 25v5M15 30h14v10H15z"></path></svg></sc-if>
+            <div style="flex: 1; font-size: 16px; line-height: 21px; white-space: nowrap"><b>{{m.t}}</b>{{m.s}}</div><b style="font-size: 20px">{{m.p}}</b>
           </div>
         </sc-for>
       </div>
-      <div class="rise" style="animation-delay: .25s; margin-top: 18px; background: #F7F5F2; border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; font-size: 14px; line-height: 20px; color: #3A3A3C">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-        <span>We’ll leave it at your door and send a photo the moment it lands.</span>
-      </div>
-      <button style="position: absolute; left: 24px; right: 24px; bottom: 28px; height: 56px; border: 0; border-radius: 16px; background: #F2EEE9; color: #3A1458; font: 600 17px Inter, system-ui, sans-serif">Done</button>
+      <div class="at" style="left: 24px; right: 24px; top: 474px; display: flex; justify-content: space-between; align-items: center"><div style="width: 240px"><b style="font-size: 19px">No-contact delivery</b><br>Left at your door, with a photo on drop-off</div><div class="{{tog}}"><i></i></div></div>
+      <div class="at" style="left: 24px; right: 24px; top: 570px; display: flex; justify-content: space-between"><b style="font-size: 19px">Payment</b><sc-if value="{{card}}"><span style="text-decoration: underline; text-underline-offset: 4px">Change</span></sc-if></div>
+      <sc-if value="{{noCard}}"><div class="at" style="left: 24px; right: 24px; top: 604px; height: 68px; box-sizing: border-box; border: 4px dashed #3B1708; border-radius: 20px; font-weight: 700; font-size: 18px; line-height: 60px; text-align: center">Add credit or debit card</div></sc-if>
+      <sc-if value="{{card}}"><div class="at in" style="left: 24px; right: 24px; top: 602px; display: flex; align-items: center; gap: 16px; font-size: 20px">
+        <svg viewBox="0 0 342 208" width="112" height="68" style="border-radius: 9px" aria-hidden="true"><path d="M0 0h342v208H0z" fill="#3B1708"></path><g fill="none" stroke-width="40"><circle cx="342" cy="0" r="168" stroke="#D8421C"></circle><circle cx="342" cy="0" r="129" stroke="#EE6C2E"></circle><circle cx="342" cy="0" r="90" stroke="#F5B335"></circle></g></svg><b>Visa •••• 4417</b></div></sc-if>
+      <div class="{{place}}" style="left: 24px; right: 24px; top: 734px">Place order · {{total}}</div>
     </div>
   </sc-if>
 
-  <div class="cursor" aria-hidden="true" style="position: absolute; left: {{cl}}px; top: {{ct}}px; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 22px; background: {{cbg}}; border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: scale({{cs}}); pointer-events: none; box-sizing: border-box"></div>
+  <sc-if value="{{s3}}">
+    <div class="at" style="inset: 0; background: #F5B335">
+      <h1 class="at g" style="left: 23px; top: 58px; font-size: 36px; line-height: 44px; white-space: nowrap">Credit / debit card</h1>
+      <div class="at" style="inset: 0; perspective: 1100px"><div class="turn" style="transform: rotateY({{flip}}deg)">
+        <div class="face"><svg class="at" viewBox="0 0 342 208" width="342" height="208" style="left: 0; top: 0" aria-hidden="true"><g fill="none" stroke-width="22"><circle cx="342" cy="0" r="86" stroke="#D8421C"></circle><circle cx="342" cy="0" r="64.500" stroke="#EE6C2E"></circle><circle cx="342" cy="0" r="43" stroke="#F5B335"></circle></g></svg>
+          <sc-if value="{{visa}}"><b class="at pop" style="left: 22px; top: 18px; font-size: 24px; letter-spacing: -.02em">Visa</b></sc-if>
+          <b class="at" style="left: 22px; top: 112px; font-size: 24px; line-height: 30px; white-space: pre; font-variant-numeric: tabular-nums">{{cardNum}}</b>
+          <span class="at" style="left: 22px; bottom: 16px; font-size: 18px">Sam Rivera</span><span class="at" style="right: 22px; bottom: 16px; font-size: 18px">{{cardExp}}</span></div>
+        <div class="face" style="transform: rotateY(180deg)"><div class="at" style="left: 0; right: 0; top: 26px; height: 42px; background: #EE6C2E; box-shadow: 0 -14px 0 #D8421C, 0 14px 0 #F5B335"></div><b class="at" style="left: 206px; top: 104px; width: 112px; height: 48px; border-radius: 24px; background: #FFEBC6; color: #3B1708; text-align: center; font-size: 25px; line-height: 48px; letter-spacing: .06em">{{cvcShow}}</b><span class="at" style="left: 22px; bottom: 16px">3-digit security code on the back</span></div>
+      </div></div>
+      <p class="at" style="right: 24px; top: 340px; text-decoration: underline; text-underline-offset: 4px">Scan card instead</p>
+      <div class="fld" style="left: 24px; right: 24px; top: 384px"><span>Name on card</span><b>Sam Rivera</b></div>
+      <div class="{{fNumC}}" style="left: 24px; right: 24px; top: 474px"><span>Card number</span><b style="color: {{numC}}">{{numTxt}}<sc-if value="{{fNum}}"><i class="caret"></i></sc-if></b></div>
+      <div class="{{fExpC}}" style="left: 24px; width: 160px; top: 564px"><span>Expiry date</span><b style="color: {{expC}}">{{expTxt}}<sc-if value="{{fExp}}"><i class="caret"></i></sc-if></b></div>
+      <div class="{{fCvcC}}" style="right: 24px; width: 160px; top: 564px"><span>CVC</span><b style="color: {{cvcC}}">{{cvcTxt}}<sc-if value="{{fCvc}}"><i class="caret"></i></sc-if></b></div>
+      <div class="{{use}}" style="left: 24px; right: 24px; top: 734px">Use this card</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{s4}}">
+    <div class="at" style="inset: 0; background: #FFEBC6">
+      <div class="at" style="left: 0; right: 0; top: 0; height: 532px; background: #F5B335"></div>
+      <p class="at" style="left: 24px; top: 60px">Order placed · No-contact</p>
+      <h1 class="at g" style="left: 21px; top: 86px; font-size: 64px; line-height: 60px">Arriving<br>in 12 min</h1>
+      <p class="at" style="left: 24px; top: 216px">By drone · to 214 Elm St, Apt 3</p>
+      <svg class="at" viewBox="0 0 390 292" width="390" height="292" style="left: 0; top: 240px" role="img" aria-label="The drone on its way from the kitchen to the door">
+        <g fill="none" stroke-width="20"><path d="M-10 232H108A40 40 0 0 0 148 192V174A60 60 0 0 1 208 114H400" stroke="#3B1708"></path><path d="M-10 252H108A60 60 0 0 0 168 192V174A40 40 0 0 1 208 134H400" stroke="#D8421C"></path><path d="M-10 272H108A80 80 0 0 0 188 192V174A20 20 0 0 1 208 154H400" stroke="#EE6C2E"></path></g>
+        <path d="M250 208l76-50 76 50v84H250z" fill="#3B1708"></path><path d="M300 292v-46a26 26 0 0 1 52 0v46z" fill="#FFEBC6"></path><circle cx="341" cy="262" r="4" fill="#3B1708"></circle><path d="M290 286h72v8h-72z" fill="#EE6C2E"></path>
+        <path d="M0 176h66v66H0z" fill="#3B1708"></path><path d="M-8 160h84v20q-7 10-14 0-7 10-14 0-7 10-14 0-7 10-14 0-7 10-14 0-7 10-14 0z" fill="#D8421C"></path><path d="M12 200h40v26H12z" fill="#F5B335"></path>
+        <g class="fly"><path d="M-46-16h40M6-16h40" stroke="#FFEBC6" stroke-width="7" stroke-linecap="round" class="rotor"></path><path d="M-26-14v12h52v-12" fill="none" stroke="#3B1708" stroke-width="5"></path><rect x="-22" y="-8" width="44" height="18" rx="9" fill="#3B1708"></rect><path d="M-12 10v8M12 10v8" stroke="#3B1708" stroke-width="3.500"></path><path d="M-16 18h32l3 30h-38z" fill="#FFEBC6"></path><path d="M0 24c5 4 8 8 8 12a8 8 0 0 1-16 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 1-5 2-8z" fill="#D8421C"></path></g>
+      </svg>
+      <svg class="at" viewBox="0 0 390 30" width="390" height="30" style="left: 0; top: 562px" aria-hidden="true"><path d="M37 15h314" stroke="#3B1708" stroke-width="5"></path><path d="M37 15h193" stroke="#D8421C" stroke-width="13"></path><circle cx="37" cy="15" r="13" fill="#D8421C"></circle><circle cx="133" cy="15" r="13" fill="#D8421C"></circle><circle cx="230" cy="15" r="11" fill="#F5B335" stroke="#D8421C" stroke-width="6"></circle><circle cx="351" cy="15" r="10" fill="#FFEBC6" stroke="#3B1708" stroke-width="5"></circle></svg>
+      <svg class="at" viewBox="0 0 390 24" width="390" height="24" style="left: 0; top: 598px" role="img" aria-label="Preparing and packed are done. The order is in the air, then at your door."><g fill="#3B1708" style="font: 500 16px Rubik, Verdana, sans-serif"><text x="24" y="17">Preparing</text><text x="136" y="17" text-anchor="middle">Packed</text><text x="230" y="17" text-anchor="middle" style="font-weight: 700">In the air</text><text x="374" y="17" text-anchor="end">At your door</text></g></svg>
+      <p class="at" style="left: 24px; right: 22px; top: 652px">We’ll leave it at your door and send a photo the moment it lands.</p>
+      <div class="push" style="left: 24px; right: 24px; top: 734px">Done</div>
+    </div>
+  </sc-if>
+
+  <div class="touch" aria-hidden="true" style="left: {{cx}}px; top: {{cy}}px; transform: scale({{cs}})"></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) {
-    super(props);
-    this.state = { i: 0 };
-    this.frames = this.build();
-  }
   build() {
-    const fr = [];
-    const s = { scr: 0, liked: false, added: false, mode: 1, cl: false, card: false, focus: '', num: '', exp: '', cvc: '', cx: 300, cy: 920, down: false };
-    const snap = (d) => fr.push(Object.assign({}, s, { dur: d }));
-    const tap = (x, y, fn, wait) => { s.cx = x; s.cy = y; s.down = false; snap(700); s.down = true; snap(170); fn(); s.down = false; snap(wait || 600); };
-    snap(2600);
-    tap(195, 704, () => { s.scr = 1; }, 1800);
-    tap(52, 788, () => { s.liked = true; }, 700);
-    tap(240, 788, () => { s.added = true; }, 1200);
-    tap(240, 788, () => { s.scr = 2; }, 1300);
-    tap(195, 382, () => { s.mode = 2; }, 900);
-    tap(334, 450, () => { s.cl = true; }, 900);
-    tap(195, 560, () => { s.scr = 3; }, 1200);
-    tap(195, 550, () => { s.focus = 'num'; }, 250);
-    '4532781900454417'.split('').forEach((d) => { s.num += d; snap(60); });
-    snap(250);
-    tap(110, 632, () => { s.focus = 'exp'; }, 200);
-    '0829'.split('').forEach((d) => { s.exp += d; snap(90); });
-    snap(200);
-    tap(285, 632, () => { s.focus = 'cvc'; }, 450);
-    '318'.split('').forEach((d) => { s.cvc += d; snap(130); });
-    snap(700);
-    tap(195, 788, () => { s.focus = ''; s.scr = 2; s.card = true; }, 1400);
-    tap(195, 788, () => { s.scr = 4; }, 500);
-    s.cx = 300; s.cy = 920; snap(5200);
-    return fr;
-  }
-  componentDidMount() { this.alive = true; this.run(); }
-  componentWillUnmount() { this.alive = false; clearTimeout(this.t); }
-  run() {
-    const f = this.frames[this.state.i];
-    this.t = setTimeout(() => {
-      if (!this.alive) return;
-      this.setState({ i: (this.state.i + 1) % this.frames.length }, () => this.run());
-    }, f.dur);
+    return this.timeline({ scr: 0, liked: false, added: false, mode: 1, nc: false, card: false, focus: '', num: '', exp: '', cvc: '' }, ({ s, snap, tap, leave }) => {
+      const type = (key, text, ms) => text.split('').forEach((d) => { s[key] += d; snap(ms); });
+      snap(3000);
+      tap(338, 718, () => { s.scr = 1; }, 2700);
+      tap(57, 768, () => { s.liked = true; }, 800);
+      tap(346, 768, () => { s.added = true; }, 1300);
+      tap(346, 768, () => { s.scr = 2; }, 1700);
+      tap(238, 408, () => { s.mode = 2; }, 1100);
+      tap(332, 510, () => { s.nc = true; }, 900);
+      tap(330, 640, () => { s.scr = 3; }, 1300);
+      tap(330, 522, () => { s.focus = 'num'; }, 250);
+      type('num', '4532781900454417', 65); snap(250);
+      tap(150, 612, () => { s.focus = 'exp'; }, 200);
+      type('exp', '0829', 100); snap(200);
+      tap(336, 612, () => { s.focus = 'cvc'; }, 750);
+      type('cvc', '318', 140); snap(900);
+      tap(330, 768, () => { s.focus = ''; s.scr = 2; s.card = true; }, 1700);
+      tap(330, 768, () => { s.scr = 4; }, 500);
+      leave(); snap(5600);
+    });
   }
   renderVals() {
-    const f = this.frames[this.state.i] || this.frames[0];
-    const org = '#C2410C';
-    const ring = '0 0 0 4px rgba(194,65,12,0.12)';
-    const raw = [
-      { t: 'Pick it up myself', s: 'Ready in 15 min · 0.6 mi', p: 'Free', k: 'walk', price: 0 },
-      { t: 'Courier', s: '25–35 min', p: '$2.99', k: 'bike', price: 2.99 },
-      { t: 'Drone', s: '12 min · fastest', p: '$4.99', k: 'drone', price: 4.99 }
+    const f = this.frame;
+    const down = (y) => (f.down && Math.abs(f.cy - y) < 45 ? ' down' : '');
+    const modes = [
+      { t: 'Pick it up myself', s: 'Ready in 15 min · 0.6 mi', p: 'Free', k: 'walk', price: 0, c: '#F5B335' },
+      { t: 'Courier', s: '25–35 min', p: '$2.99', k: 'bike', price: 2.99, c: '#F3943A' },
+      { t: 'Drone', s: '12 min · fastest', p: '$4.99', k: 'drone', price: 4.99, c: '#EE6C2E' }
     ];
-    const modes = raw.map((m, idx) => {
-      const on = idx === f.mode;
-      return { t: m.t, s: m.s, p: m.p, on, walk: m.k === 'walk', bike: m.k === 'bike', drone: m.k === 'drone',
-        bd: on ? org : '#EDEDF0', bg: on ? '#FFF6F0' : '#FFFFFF', fg: on ? '#A33A09' : '#1D1D1F', ic: on ? org : '#3A1458' };
-    });
-    const total = '$' + (10.99 + raw[f.mode].price).toFixed(2);
-    const groups = [0, 1, 2, 3].map((g) => {
-      const part = f.num.slice(g * 4, g * 4 + 4);
-      return part + '••••'.slice(part.length);
-    });
-    const numFmt = (f.num.match(/.{1,4}/g) || []).join(' ');
-    const expFmt = f.exp.length > 2 ? f.exp.slice(0, 2) + '/' + f.exp.slice(2) : f.exp;
+    const num = (f.num.match(/.{1,4}/g) || []).join(' ');
+    const exp = f.exp.length > 2 ? f.exp.slice(0, 2) + '/' + f.exp.slice(2) : f.exp;
     const complete = f.num.length === 16 && f.exp.length === 4 && f.cvc.length === 3;
-    const track = [['Preparing', 2], ['Packed', 2], ['In the air', 1], ['At your door', 0]].map(([l, st]) => ({
-      l, bg: st === 2 ? '#0B7A3E' : '#FFFFFF', bd: st === 2 ? '#0B7A3E' : (st === 1 ? org : '#D1D1D6'),
-      fg: st ? '#1D1D1F' : '#6E6E73', fw: st === 1 ? 700 : 500
-    }));
+    const fld = (k) => (f.focus === k ? 'fld on' : 'fld');
+    const faint = '#7A4A12', ink = '#3B1708';
     return {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2, s3: f.scr === 3, s4: f.scr === 4,
-      liked: f.liked, notLiked: !f.liked, added: f.added,
-      addBg: f.added ? '#3A1458' : org,
-      addL: f.added ? 'Added · Go to checkout' : 'Add to bag · $10.99',
-      modes, total,
-      trk: f.cl ? org : '#E5E5EA', kx: f.cl ? 20 : 0,
-      card: f.card, noCard: !f.card,
-      placeBg: f.card ? org : '#EFEDEA', placeFg: f.card ? '#FFFFFF' : '#8E8E93',
-      flip: f.focus === 'cvc' ? 180 : 0,
-      visa: f.num.charAt(0) === '4',
-      cardNum: groups.join('  '),
-      cardExp: expFmt.length ? (expFmt + 'MM/YY'.slice(expFmt.length)) : 'MM/YY',
-      cvcShow: f.cvc + '•••'.slice(f.cvc.length),
+      push: 'push' + down(718),
+      heart: 'push' + (f.cx < 100 ? down(768) : ''), add: 'push' + (f.cx > 100 ? down(768) : ''),
+      heartBg: f.liked ? '#F5B335' : '#FFEBC6', heartFill: f.liked ? '#D8421C' : 'none',
+      addL: f.added ? 'Go to checkout' : 'Add to bag · $10.99', addBg: f.added ? '#3B1708' : '#D8421C', addFg: '#fff',
+      modes: modes.map((m, i) => ({ ...m, walk: m.k === 'walk', bike: m.k === 'bike', drone: m.k === 'drone', w: i === f.mode ? 384 : 344, bg: i === f.mode ? ink : m.c, fg: i === f.mode ? '#FFEBC6' : ink })),
+      total: '$' + (10.99 + modes[f.mode].price).toFixed(2),
+      tog: f.nc ? 'tog on' : 'tog', card: f.card, noCard: !f.card,
+      place: f.card ? 'push' + down(768) : 'push off', use: complete ? 'push' + down(768) : 'push off',
+      flip: f.focus === 'cvc' ? 180 : 0, visa: f.num.charAt(0) === '4',
+      cardNum: [0, 1, 2, 3].map((g) => f.num.slice(g * 4, g * 4 + 4).padEnd(4, '•')).join('  '),
+      cardExp: exp ? exp + 'MM/YY'.slice(exp.length) : 'MM/YY',
+      cvcShow: f.cvc.padEnd(3, '•'),
       fNum: f.focus === 'num', fExp: f.focus === 'exp', fCvc: f.focus === 'cvc',
-      numTxt: numFmt || '1234 5678 9012 3456', numC: numFmt ? '#1D1D1F' : '#AEAEB2',
-      numBd: f.focus === 'num' ? org : '#E5E5EA', numSh: f.focus === 'num' ? ring : 'none',
-      expTxt: expFmt || 'MM/YY', expC: expFmt ? '#1D1D1F' : '#AEAEB2',
-      expBd: f.focus === 'exp' ? org : '#E5E5EA', expSh: f.focus === 'exp' ? ring : 'none',
-      cvcTxt: f.cvc ? '•'.repeat(f.cvc.length) : '123', cvcC: f.cvc ? '#1D1D1F' : '#AEAEB2',
-      cvcBd: f.focus === 'cvc' ? org : '#E5E5EA', cvcSh: f.focus === 'cvc' ? ring : 'none',
-      useBg: complete ? org : '#EFEDEA', useFg: complete ? '#FFFFFF' : '#8E8E93',
-      track,
-      cl: f.cx, ct: f.cy,
-      cs: f.down ? 0.78 : 1,
-      cbg: f.down ? 'rgba(29,29,31,0.34)' : 'rgba(29,29,31,0.16)'
+      fNumC: fld('num'), fExpC: fld('exp'), fCvcC: fld('cvc'),
+      numTxt: num || '1234 5678 9012 3456', numC: num ? ink : faint,
+      expTxt: exp || 'MM/YY', expC: exp ? ink : faint,
+      cvcTxt: f.cvc ? '•'.repeat(f.cvc.length) : '123', cvcC: f.cvc ? ink : faint,
+      cx: f.cx, cy: f.cy, cs: f.down ? 0.8 : 1
     };
   }
 }
