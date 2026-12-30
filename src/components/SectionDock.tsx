@@ -18,8 +18,6 @@ export function SectionDock({ items }: { items: DockItem[] }) {
   /** Whether chips are scrolled out of sight on either side; those edges fade instead of cutting a word. */
   const [more, setMore] = useState({ left: false, right: false });
   const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
 
   // Follow the scroll position. The active section is the last one to have passed the middle of the
   // screen, so it stays right in parts of the page the dock doesn't list, and wherever the reader
@@ -115,17 +113,29 @@ export function SectionDock({ items }: { items: DockItem[] }) {
                 </button>
               ))}
             </div>
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-x-5 bottom-[3px] h-[2px] origin-left rounded-full"
-              style={{
-                scaleX: progress,
-                background: "linear-gradient(90deg, var(--brand-yellow), var(--brand-red), var(--brand-green), var(--brand-blue))",
-              }}
-            />
+            <ReadingLine />
           </div>
         </motion.nav>
       )}
     </AnimatePresence>
+  );
+}
+
+/**
+ * Reading progress along the dock's lower edge. It mounts together with the dock: a spring started
+ * while the dock is still hidden stays at zero after a reload or Back, until the next scroll.
+ */
+function ReadingLine() {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  return (
+    <motion.span
+      aria-hidden="true"
+      className="absolute inset-x-5 bottom-[3px] h-[2px] origin-left rounded-full"
+      style={{
+        scaleX: progress,
+        background: "linear-gradient(90deg, var(--brand-yellow), var(--brand-red), var(--brand-green), var(--brand-blue))",
+      }}
+    />
   );
 }
