@@ -32,7 +32,7 @@ b{font-weight:700}
 .leaf i{display:block;height:29px;background:#1B1712;color:#FFFCF4;font:700 17px/28px "Zilla Slab",Georgia,serif}
 .leaf.on{background:#9E380A;border-color:#9E380A;color:#FFFCF4;animation:tear .22s steps(3) both}
 .leaf.on i{background:#6F2404}
-.stamp{position:absolute;box-sizing:border-box;border:6px double #9E380A;border-width:10px;color:#9E380A;font:700 84px/84px "Zilla Slab",Georgia,serif;letter-spacing:-.03em;padding:4px 18px 12px;mix-blend-mode:multiply;transform:rotate(-13deg);animation:thump .2s cubic-bezier(.5,0,1,.6) both}
+.stamp{position:absolute;box-sizing:border-box;border:6px double #9E380A;border-width:9px;color:#9E380A;font:700 64px/64px "Zilla Slab",Georgia,serif;letter-spacing:-.03em;padding:2px 13px 8px;mix-blend-mode:multiply;transform:rotate(-13deg);animation:thump .2s cubic-bezier(.5,0,1,.6) both}
 .jolt{animation:jolt .24s .18s linear}
 .land{animation:land .46s cubic-bezier(.5,0,.9,.5) both}
 .touch{position:absolute;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;box-sizing:border-box;border:2.5px solid #1B1712;background:rgba(255,249,236,.72);pointer-events:none;transition:left .6s cubic-bezier(.5,0,.2,1),top .6s cubic-bezier(.5,0,.2,1),transform .12s}
@@ -110,7 +110,7 @@ b{font-weight:700}
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 2px; font-weight: 700; font-size: 32px; line-height: 42px; letter-spacing: -.02em"><span>Total</span><span>{{total}}</span></div>
         </div>
       </div>
-      <sc-if value="{{paid}}"><div class="stamp" style="left: 74px; top: 470px" aria-hidden="true">Paid</div></sc-if>
+      <sc-if value="{{paid}}"><div class="stamp" style="left: 131px; top: 497px" aria-hidden="true">Paid</div></sc-if>
       <div class="{{goCls}}" style="top: 742px">{{payL}}</div>
     </div>
   </sc-if>

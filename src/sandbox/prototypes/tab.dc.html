@@ -182,7 +182,7 @@ class Component extends DCLogic {
   build() {
     return this.timeline({ scr: 0, sel: '', a: { m: [], b: [], s: [], t: [] }, paid: false }, ({ s, snap, tap, leave }) => {
       snap(3000);
-      tap(195, 629, () => { s.scr = 1; }, 1300);
+      tap(322, 629, () => { s.scr = 1; }, 1300);
       tap(195, 193, () => { s.sel = 'm'; });
       tap(170, 268, () => { s.a.m.push('m'); });
       tap(170, 412, () => { s.a.s.push('m'); });
@@ -191,8 +191,8 @@ class Component extends DCLogic {
       tap(170, 484, () => { s.a.t.push('l'); });
       tap(95, 193, () => { s.sel = 'y'; });
       tap(170, 412, () => { s.a.s.push('y'); }, 1500);
-      tap(195, 662, () => { s.scr = 2; s.sel = ''; }, 2600);
-      tap(195, 742, () => { s.scr = 3; }, 600);
+      tap(322, 634, () => { s.scr = 2; s.sel = ''; }, 2600);
+      tap(322, 742, () => { s.scr = 3; }, 600);
       leave(); snap(1300);
       s.paid = true; snap(3000);
     });
@@ -216,7 +216,7 @@ class Component extends DCLogic {
       s0: f.scr === 0, s1: f.scr === 1, s2: f.scr === 2, s3: f.scr === 3,
       bill: f.scr < 2, billH: f.scr === 0 ? 700 : 732, torn: f.scr >= 2,
       receipt: items.map((it) => ({ n: it.n, price: money(it.p) })),
-      people: ids.map((id) => ({ n: P[id].n, c: P[id].c, lift: f.sel === id ? 1 : 0.2, amt: money(total(id)), ac: total(id) ? '#1B1917' : '#8A837B' })),
+      people: ids.map((id) => ({ n: P[id].n, c: P[id].c, lift: f.sel === id ? 1 : 0.2, amt: money(total(id)), ac: total(id) ? '#1B1917' : '#756E66' })),
       rows: items.map((it) => {
         const w = f.a[it.k];
         return {

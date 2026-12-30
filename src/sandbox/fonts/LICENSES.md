@@ -1,6 +1,8 @@
-# Typefaces in the Sandbox prototypes
+# Typefaces in the Sandbox
 
-Each file is an unmodified Latin subset from Fontsource, used under the SIL Open Font License 1.1.
+Each file is a reduced version of the Latin subset from Fontsource, with only the characters and weights the
+Sandbox uses. All are under the SIL Open Font License 1.1. Two of them reserve their name, so their reduced
+versions are called something else here: Ferry Sans is made from Josefin Sans, Haven Serif from Gilda Display.
 
 - **DM Mono**: Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono)
 - **B612**: Copyright 2012 The B612 Project Authors (https://github.com/polarsys/b612)

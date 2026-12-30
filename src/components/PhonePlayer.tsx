@@ -43,8 +43,6 @@ interface PhonePlayerProps {
   screen: string;
   /** The flow it plays, in order. The step on screen is marked, and choosing one jumps to it. */
   steps: string[];
-  /** The study is about to scroll into view, so its typefaces are worth fetching. */
-  near: boolean;
 }
 
 /**
@@ -53,7 +51,7 @@ interface PhonePlayerProps {
  * into view). With reduced motion requested it starts paused. The two parts are
  * laid out by the poster they sit in (see sandbox/posters.css).
  */
-export function PhonePlayer({ file, label, screen, steps, near }: PhonePlayerProps) {
+export function PhonePlayer({ file, label, screen, steps }: PhonePlayerProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const [shadow, setShadow] = useState<ShadowRoot | null>(null);
@@ -90,10 +88,10 @@ export function PhonePlayer({ file, label, screen, steps, near }: PhonePlayerPro
     };
   }, []);
 
-  // Fetch the prototype's typefaces a little before it comes into view, so its first frame is already set in them.
+  // Fetch the prototype's typefaces ahead, so its first frame is already set in them.
   useEffect(() => {
-    if (near) proto?.fonts.forEach(({ face, text }) => void document.fonts.load(face, text));
-  }, [near, proto]);
+    proto?.fonts.forEach(({ face, text }) => void document.fonts.load(face, text));
+  }, [proto]);
 
   // A fresh control and component per run, so Replay (and scrolling back into view) starts over.
   const { control, Prototype } = useMemo(() => {
@@ -107,6 +105,12 @@ export function PhonePlayer({ file, label, screen, steps, near }: PhonePlayerPro
   useEffect(() => {
     if (control) setPaused(control, paused);
   }, [control, paused]);
+
+  function playFrom(i: number) {
+    control?.goTo?.(i);
+    // A paused screen would stop at the start of its entrance. With reduced motion there is none to wait for, so it can stay still.
+    if (!prefersReducedMotion()) setPausedState(false);
+  }
 
   return (
     <figure className="contents">
@@ -140,7 +144,7 @@ export function PhonePlayer({ file, label, screen, steps, near }: PhonePlayerPro
         <ol className="steps" aria-label={`Steps of the ${label} prototype`}>
           {steps.map((name, i) => (
             <li key={name}>
-              <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => control?.goTo?.(i)}>
+              <button type="button" aria-current={i === step ? "step" : undefined} onClick={() => playFrom(i)}>
                 {name}
               </button>
             </li>

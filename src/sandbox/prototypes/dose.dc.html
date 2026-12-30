@@ -129,7 +129,7 @@ class Component extends DCLogic {
   build() {
     return this.timeline({ scr: 0, stage: 1, otw: false }, ({ s, snap, tap, leave }) => {
       snap(2800);
-      tap(306, 624, () => { s.scr = 1; }, 2600);
+      tap(272, 624, () => { s.scr = 1; }, 2600);
       tap(316, 772, () => { s.scr = 2; }, 500);
       leave(); snap(1000);
       s.stage = 2; snap(1200);
